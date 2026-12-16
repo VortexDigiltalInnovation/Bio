@@ -1,4 +1,4 @@
-const CACHE = 'neura-pages-2';
+const CACHE = 'neura-pages-6';
 const PRECACHE = [
   './',
   './index.html',
@@ -38,7 +38,7 @@ self.addEventListener('fetch', (e) => {
           return res;
         })
         .catch(() => cached || caches.match('./index.html'));
-      return cached || network;
+      return network;
     })
   );
 });
