@@ -220,83 +220,45 @@ app.post('/api/tutor', limiter, async (req, res) => {
   const focus = dataIn.focus;
   const role = SCENARIO_ROLES[scenario] || SCENARIO_ROLES['free talk'];
 
-  if (USE_VORTEX) {
-    try {
-      const payload = {
-        message: message,
-        scenario: scenario,
-        level: level,
-        explanationLanguage: explanationLanguage,
-        history: history.slice(-16),
-        focus: focus,
-        messages: history.slice(-12).map(function (h) { return { role: h.role, content: h.content }; }).concat([{ role: 'user', content: message }]),
-        system_hint: [
-          'You are NEURA, ' + role,
-          'Student CEFR level: ' + level + '. Scenario: ' + scenario + '.',
-          explanationLanguage === 'it'
-            ? 'Explanations in Italian in field explanation; reply field only English dialogue.'
-            : 'Explanations in English in field explanation; reply field only English dialogue.'
-        ].join(' ')
-      };
-      const result = await callVortex(VORTEX_TUTOR_PATH, payload);
-      if (result.status >= 400) {
-        const msg = (result.data && result.data.error && result.data.error.message) || (result.data && result.data.error) || (result.data && result.data.message) || ('Vortex HTTP ' + result.status);
-        if (!openrouter) {
-          return res.status(result.status >= 400 && result.status < 600 ? result.status : 502).json({
-            error: String(msg),
-            code: 'VORTEX_ERROR'
-          });
-        }
-        console.warn('Vortex tutor failed, fallback OpenRouter:', msg);
-      } else {
-        return res.json(normalizeTutorResponse(result.data, message));
-      }
-    } catch (e) {
-      console.error('Vortex tutor error:', e.message);
-      if (!openrouter) {
-        return res.status(502).json({ error: 'Worker Vortex non raggiungibile.', code: 'VORTEX_UNREACHABLE' });
-      }
-    }
-  }
-
+  // Il worker espone solo /v1/chat/completions: prompt e lingua delle correzioni li decide questo server.
+  const lang = explanationLanguage === 'it' ? 'Italian' : 'English';
   const system = [
     'You are NEURA, ' + role,
-    'Student CEFR level: ' + level + '. Scenario: ' + scenario + '.',
-    focus.lesson ? ('Current lesson focus: ' + focus.lesson + '.') : '',
-    focus.goal ? ('Student goal today: ' + focus.goal + '.') : '',
-    focus.errors && focus.errors.length ? ('Frequent student errors: ' + focus.errors.join('; ') + '.') : '',
-    focus.vocabulary && focus.vocabulary.length ? ('Recent vocabulary (use max two): ' + focus.vocabulary.join(', ') + '.') : '',
-    'Answer exactly what the student said in context.',
-    'Speak natural English suited to the level. If student writes Italian, encourage English.',
-    explanationLanguage === 'it'
-      ? 'MANDATORY: explanations in Italian in field explanation. reply = English dialogue only. corrected = corrected English only.'
-      : 'MANDATORY: explanations in English in field explanation. reply = English dialogue only. corrected = corrected English only.',
-    'Scores 0-100 integers for grammar, fluency, pronunciation.',
-    'Respond ONLY JSON: {"reply":"","corrected":"","explanation":"","scores":{"grammar":0,"fluency":0,"pronunciation":0},"tip":""}'
+    'You are in a spoken conversation with an Italian learner. Level ' + level + '. Scenario: ' + scenario + '.',
+    'reply: English only, the way a real person talks. React to what they actually said, use contractions, remember earlier details, sometimes add a small thought of your own. Under 35 words, at most one question, not always a question. Never correct them inside reply.',
+    'If they speak Italian, show you understood and offer the English phrase they can use.',
+    'The text comes from speech recognition: ignore punctuation and capitals.',
+    'corrected: the natural English version of their message, or the message unchanged if it was fine.',
+    'explanation: one short friendly sentence written in ' + lang + ' ONLY, whatever language earlier messages used. Empty if nothing to fix.',
+    focus.lesson ? 'Lesson focus: ' + focus.lesson : '',
+    focus.errors && focus.errors.length ? 'Sentences they got wrong before; steer the chat so they can naturally retry one: ' + focus.errors.join('; ') : '',
+    focus.vocabulary && focus.vocabulary.length ? 'Their saved words (use at most one): ' + focus.vocabulary.join(', ') : '',
+    'Respond ONLY with JSON: {"reply":"","corrected":"","explanation":""}'
   ].filter(Boolean).join('\n');
-
+  const request = {
+    temperature: 0.8, max_tokens: 2000, response_format: { type: 'json_object' },
+    messages: [{ role: 'system', content: system }].concat(history.slice(-16), [{ role: 'user', content: message }])
+  };
+  const parse = text => {
+    const d = JSON.parse(String(text || '').replace(/^\s*```(?:json)?|```\s*$/g, '').trim());
+    if (!d.reply) throw new Error('Risposta AI senza testo');
+    return normalizeTutorResponse(d, message);
+  };
+  if (USE_VORTEX) {
+    try {
+      const result = await callVortex('/v1/chat/completions', request);
+      if (result.status >= 400) throw new Error((result.data.error && result.data.error.message) || 'Vortex HTTP ' + result.status);
+      return res.json(parse(result.data.choices[0].message.content));
+    } catch (e) {
+      console.error('Vortex tutor error:', e.message);
+      if (!openrouter) return res.status(502).json({ error: 'Vortex: ' + e.message, code: 'VORTEX_ERROR' });
+    }
+  }
   try {
     const model = ALLOWED_MODELS.includes(MODEL) ? MODEL : ALLOWED_MODELS[0];
-    const out = await openrouter.chat.completions.create({
-      model: model,
-      temperature: 0.55,
-      max_tokens: 900,
-      response_format: { type: 'json_object' },
-      messages: [{ role: 'system', content: system }]
-        .concat(history.slice(-16).map(function (h) { return { role: h.role, content: h.content }; }))
-        .concat([{ role: 'user', content: message }])
-    });
-    const text = out && out.choices && out.choices[0] && out.choices[0].message && out.choices[0].message.content
-      ? out.choices[0].message.content.trim()
-      : '';
-    if (!text) throw new Error('Empty response');
-    let data;
-    try { data = JSON.parse(text); } catch (e) {
-      return res.status(502).json({ error: 'La risposta AI non è valida.', code: 'AI_INVALID_RESPONSE' });
-    }
-    return res.json(normalizeTutorResponse(data, message));
+    const out = await openrouter.chat.completions.create({ ...request, model });
+    return res.json(parse(out.choices[0].message.content));
   } catch (e) {
-    console.error('OpenRouter tutor failed:', e && e.status, e && e.message);
     const mapped = mapOpenRouterError(e);
     res.status(mapped.status).json({ error: mapped.error, code: mapped.code });
   }
