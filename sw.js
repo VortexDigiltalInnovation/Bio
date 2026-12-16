@@ -1,4 +1,4 @@
-const CACHE = 'neura-pages-1';
+const CACHE = 'neura-pages-2';
 const PRECACHE = [
   './',
   './index.html',
