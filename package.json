@@ -1,1 +1,7 @@
-{"name": "neura", "version": "21.0.0", "private": true, "scripts": {"start": "node server.js", "build": "echo ok"}, "engines": {"node": ">=18"}}
+{
+  "name": "neura",
+  "version": "11.0.0",
+  "private": true,
+  "scripts": { "start": "node server.js", "build": "echo ok" },
+  "engines": { "node": ">=18" }
+}
