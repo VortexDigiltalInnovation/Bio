@@ -1,4 +1,5 @@
 # NEURA · versioni
+- 12: nuova grafica homepage e chat con card fotografiche, avatar Neura, chip rapidi, sfera vocale viola
 - 11: risposte più leggere, tempo di risposta visibile
 - 10: scheda Tu vuota, riparazione dei dati salvati
 - 9: deploy su Render corretto

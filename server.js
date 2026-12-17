@@ -1,7 +1,7 @@
 // Server statico minimo per Render. Nessuna dipendenza e nessun segreto.
 const http = require('http'), fs = require('fs'), path = require('path');
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png' };
-const PUBLIC = /^\/(index\.html|sw\.js|manifest\.json|icons\/[\w.-]+\.png)$/;
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg' };
+const PUBLIC = /^\/(index\.html|sw\.js|manifest\.json|icons\/[\w.-]+\.png|assets\/[\w.-]+\.(png|jpg))$/;
 http.createServer((req, res) => {
   let url = req.url.split('?')[0];
   if (url === '/api/health') { res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end('{"ok":true}'); }
