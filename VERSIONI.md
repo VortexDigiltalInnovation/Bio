@@ -1,4 +1,6 @@
 # NEURA · versioni
+- 21: aumentato lo storico inviato in conversazione a 14 messaggi (e fino a 24 salvati per la ripresa) e portato max_tokens a 2000
+- 20: ridotta la pausa di fine dettatura (1600ms su A0–A2, 1300ms su B1–C1) e snelliti prompt, storico e max_tokens per ridurre la latenza
 - 19: corretto conflitto long-press/click su audio, resa meno invasiva la gesture sul bordo sinistro, aggiunte frasi modello in inglese alla pressione degli obiettivi e allineate le versioni dei file
 - 18: gesture Android (swipe orizzontale tra le schede, swipe dal bordo sinistro in conversazione per tornare indietro, pressione prolungata su pulsanti audio per ascolto lento)
 - 17: ampliati gli obiettivi per ogni scenario (5 obiettivi ciascuno, inclusa la scena inventata)
