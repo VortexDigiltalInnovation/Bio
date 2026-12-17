@@ -1,4 +1,5 @@
 # NEURA · versioni
+- 11: risposte più leggere, tempo di risposta visibile
 - 10: scheda Tu vuota, riparazione dei dati salvati
 - 9: deploy su Render corretto
 - 8: installazione sul telefono
