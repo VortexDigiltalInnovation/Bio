@@ -1,4 +1,4 @@
-const CACHE = 'neura-pages-23';
+const CACHE = 'neura-pages-14';
 const PRECACHE = [
   './',
   './index.html',
@@ -11,7 +11,12 @@ const PRECACHE = [
   './assets/card_stazione.png',
   './assets/card_aeroporto.png',
   './assets/card_ristorante.png',
-  './assets/card_hotel.png'
+  './assets/card_hotel.png',
+  './assets/card_grammatica.jpg',
+  './assets/card_viaggi.jpg',
+  './assets/card_lavoro.jpg',
+  './assets/card_quotidiano.jpg',
+  './assets/card_esami.jpg'
 ];
 
 self.addEventListener('install', (e) => {

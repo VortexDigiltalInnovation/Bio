@@ -1,14 +1,6 @@
 # NEURA · versioni
-- 23: ricentrate immagini delle card e avatar per una migliore inquadratura
-- 22: grafica della scheda Lezioni ridisegnata con card riepilogativa viola, percorsi espandibili con avanzamento, badge CEFR e dettaglio lezione più leggibile
-- 21: aumentato lo storico inviato in conversazione a 14 messaggi (e fino a 24 salvati per la ripresa) e portato max_tokens a 2000
-- 20: ridotta la pausa di fine dettatura (1600ms su A0–A2, 1300ms su B1–C1) e snelliti prompt, storico e max_tokens per ridurre la latenza
-- 19: corretto conflitto long-press/click su audio, resa meno invasiva la gesture sul bordo sinistro, aggiunte frasi modello in inglese alla pressione degli obiettivi e allineate le versioni dei file
-- 18: gesture Android (swipe orizzontale tra le schede, swipe dal bordo sinistro in conversazione per tornare indietro, pressione prolungata su pulsanti audio per ascolto lento)
-- 17: ampliati gli obiettivi per ogni scenario (5 obiettivi ciascuno, inclusa la scena inventata)
-- 16: lezioni potenziate con ascolto esempi, drill interattivi, salvataggio rapido parole nel ripasso e feedback dettagliato nei quiz
-- 15: aggiunte 8 lezioni ad hoc basate su syllabus CEFR/Cambridge/IELTS ed errori tipici degli italofoni
-- 14: centratura migliorata delle immagini (volti e avatar) e nomi italiani per le località nei dialoghi
+- 14: pagina Lezioni come da mockup, nuove foto
+- 13: nuova pagina Lezioni con card fotografiche per categoria e barra di avanzamento
 - 12: nuova grafica homepage e chat con card fotografiche, avatar Neura, chip rapidi, sfera vocale viola
 - 11: risposte più leggere, tempo di risposta visibile
 - 10: scheda Tu vuota, riparazione dei dati salvati
