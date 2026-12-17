@@ -1,4 +1,5 @@
 # NEURA · versioni
+- 10: scheda Tu vuota, riparazione dei dati salvati
 - 9: deploy su Render corretto
 - 8: installazione sul telefono
 - 7: nuova barra inferiore, Incolla token, parole cancellabili, due blocchi corretti
