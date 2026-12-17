@@ -1,4 +1,6 @@
 # NEURA · versioni
+- 15: aggiunte 8 lezioni ad hoc basate su syllabus CEFR/Cambridge/IELTS ed errori tipici degli italofoni
+- 14: centratura migliorata delle immagini (volti e avatar) e nomi italiani per le località nei dialoghi
 - 12: nuova grafica homepage e chat con card fotografiche, avatar Neura, chip rapidi, sfera vocale viola
 - 11: risposte più leggere, tempo di risposta visibile
 - 10: scheda Tu vuota, riparazione dei dati salvati
