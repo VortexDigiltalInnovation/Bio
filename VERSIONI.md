@@ -1,4 +1,7 @@
 # NEURA · versioni
+- 18: gesture Android (swipe orizzontale tra le schede, swipe dal bordo sinistro in conversazione per tornare indietro, pressione prolungata su pulsanti audio per ascolto lento)
+- 17: ampliati gli obiettivi per ogni scenario (5 obiettivi ciascuno, inclusa la scena inventata)
+- 16: lezioni potenziate con ascolto esempi, drill interattivi, salvataggio rapido parole nel ripasso e feedback dettagliato nei quiz
 - 15: aggiunte 8 lezioni ad hoc basate su syllabus CEFR/Cambridge/IELTS ed errori tipici degli italofoni
 - 14: centratura migliorata delle immagini (volti e avatar) e nomi italiani per le località nei dialoghi
 - 12: nuova grafica homepage e chat con card fotografiche, avatar Neura, chip rapidi, sfera vocale viola
