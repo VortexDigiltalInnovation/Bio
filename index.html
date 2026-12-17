@@ -127,7 +127,44 @@ let ses={n:0,fix:[],done:false};
 function start(id,opener){ses={n:0,fix:[],done:false};busy=false;stop();scene=id;const v=SC[id];document.documentElement.style.setProperty('--h',v[3]);$('#face').src='./assets/avatar_neura.png';$('#who').textContent=v[4].split(',')[0];$('#where').textContent=v[0];$('#goals').innerHTML=v[5].map(g=>`<button type="button" data-starter="${esc(g)}">${esc(g)}</button>`).join('');$('#hints').innerHTML='';hints=[];chat.innerHTML='';const o=opener||v[1];add(esc(o)+tools(o));hist=[{role:'assistant',content:o}];$('#talk').classList.add('on')}
 $('#v0').onclick=e=>{if(e.target.closest('[data-resume]')&&!busy){const l=S.last;if(l.custom){SC.custom=l.custom.sc;ROLES.custom=l.custom.role}start(l.scene);lesson=l.lesson||'';chat.innerHTML='';hist=l.hist.slice();hist.forEach(m=>add(esc(m.content)+(m.role==='user'?'':tools(m.content)),m.role==='user'?'b me':'b'));return}const b=e.target.closest('[data-s]');if(b&&!busy){lesson='';start(b.dataset.s);say(SC[scene][1],idle)}};
 $('#v0').onsubmit=e=>{e.preventDefault();const t=$('#cs').value.trim();if(!t||busy)return;SC.custom=['La tua scena','Okay, we’re there. Go ahead, you start!','✨',285,'Neura',['Spiega cosa ti serve','Fai una domanda','Chiedi un dettaglio','Conferma l’accordo','Saluta e chiudi']];ROLES.custom='the other person in this situation described by the learner: '+t;lesson='';start('custom');say(SC.custom[1],idle)};
-$('#back').onclick=()=>{if(!ses.n||ses.done||busy)return go(0);stop();ses.done=true;const g=$('#goals');add('<b>Com’è andata</b><br>'+ses.n+(ses.n===1?' frase detta':' frasi dette')+', '+g.querySelectorAll('.ok').length+' missioni su '+g.children.length+(ses.fix.length?'<br><br>Da ricordare:<br>'+ses.fix.slice(-3).map(esc).join('<br>'):'<br>Nessuna correzione.')+'<div class="tools"><button data-end="1">Torna ai luoghi</button></div>')};$('#goals').onclick=e=>{const b=e.target.closest('[data-starter]');if(!b||busy)return;stop();$('#type').classList.add('on');$('#tx').value=b.dataset.starter;$('#tx').focus()};
+$('#back').onclick=()=>{if(!ses.n||ses.done||busy)return go(0);stop();ses.done=true;const g=$('#goals');add('<b>Com’è andata</b><br>'+ses.n+(ses.n===1?' frase detta':' frasi dette')+', '+g.querySelectorAll('.ok').length+' missioni su '+g.children.length+(ses.fix.length?'<br><br>Da ricordare:<br>'+ses.fix.slice(-3).map(esc).join('<br>'):'<br>Nessuna correzione.')+'<div class="tools"><button data-end="1">Torna ai luoghi</button></div>')};const STARTERS={
+'Racconta la tua giornata':'Today I woke up early and…',
+'Fai una domanda a Neura':'What do you like doing on weekends?',
+'Dì cosa farai domani':'Tomorrow I’m going to…',
+'Condividi un’opinione':'I think learning English is…',
+'Chiedi un consiglio':'Can you give me a tip to improve my speaking?',
+'Proponi un biglietto':'I’d like a ticket to Roma Termini, please.',
+'Dì il prezzo':'How much is a single ticket?',
+'Indica il binario':'The train leaves from platform 4.',
+'Controlla l’orario di partenza':'What time does the next train leave?',
+'Chiedi se serve un cambio':'Do I need to change trains?',
+'Dì la destinazione':'I’m flying to Milano today.',
+'Parla del bagaglio':'I have one checked bag and a small backpack.',
+'Chiedi il posto':'Could I have a window seat, please?',
+'Chiedi l’orario d’imbarco':'What time does boarding start?',
+'Chiedi informazioni sul gate':'Which gate is it, and when should I go?',
+'Chiedi un tavolo':'A table for two, please.',
+'Ordina un piatto':'I’d like the pasta, please.',
+'Chiedi il conto':'Could we have the bill, please?',
+'Chiedi una bevanda':'Can I get some sparkling water?',
+'Segnala un’allergia o preferenza':'I’m allergic to nuts, just so you know.',
+'Fai il check-in':'Hi, I have a reservation under Mirra.',
+'Chiedi del Wi-Fi':'What’s the Wi-Fi password?',
+'Chiedi la colazione':'What time is breakfast served?',
+'Chiedi l’orario di check-out':'What time is check-out?',
+'Chiedi un consiglio in zona':'Can you recommend a nice place to eat nearby?',
+'Presentati':'Hi, I’m glad to be here. I have experience in…',
+'Racconta un punto di forza':'One of my main strengths is staying calm under pressure.',
+'Fai una domanda sul lavoro':'What does a typical week look like in this role?',
+'Spiega un progetto svolto':'Recently I worked on a project where I…',
+'Parla della tua disponibilità':'I’m available to start next month.',
+'Spiega cosa ti serve':'I need help with…',
+'Fai una domanda':'Could you tell me how this works?',
+'Chiedi un dettaglio':'How long does it usually take?',
+'Conferma l’accordo':'Okay, that sounds good to me.',
+'Saluta e chiudi':'Thanks a lot for your help. Have a great day!'
+};
+$('#goals').onclick=e=>{const b=e.target.closest('[data-starter]');if(!b||busy)return;stop();$('#type').classList.add('on');const g=b.dataset.starter;$('#tx').value=STARTERS[g]||'';$('#tx').placeholder='Obiettivo: '+g+' (scrivi o modifica)';$('#tx').focus()};
 $('#kb').onclick=()=>{stop();$('#type').classList.toggle('on')};
 $('#help').onclick=async()=>{const box=$('#hints'),mine=ses,last=[...hist].reverse().find(m=>m.role==='assistant');box.innerHTML='<div class="sk"></div>';let h;
 try{h=(await quick('An English learner (level '+S.level+') must answer this line. JSON only: {"hints":["","",""]} with 3 short English answers, easy to harder.',last?.content||'Hello')).hints.slice(0,3)}catch(_){h=['Can you say that again, please?','I’m not sure. Can you help me?']}
@@ -156,12 +193,12 @@ $('#v2').onclick=ev=>{const d=ev.target.dataset;if(d.show){ev.preventDefault();e
 if(d.k!==undefined){const e=S.errors[d.k];e.box=(e.box||0)+1;if(e.box>3)e.ok=1;else e.due=later([1,3,7][e.box-1]);save();review();badge()}
 if(d.ko!==undefined){const [e]=S.errors.splice(+d.ko,1);e.box=0;e.due='';S.errors.push(e);save();review();badge()}};
 $('#v2').onsubmit=e=>{e.preventDefault();const f=e.target;S.words.push({en:f.en.value.trim(),it:f.it.value.trim()});save();review();badge()};
-function me(){$('#v3').innerHTML=`<h1>Tu</h1><div class="card">${S.turns} battute dette<small>${S.errors.filter(e=>e.ok).length} frasi recuperate, ${S.words.length} parole salvate</small></div><label class="mute" for="lv">Livello</label><select id="lv">${['A0','A1','A2','B1','B2','C1'].map(l=>`<option ${l===S.level?'selected':''}>${l}</option>`).join('')}</select><br><br><div class="row lg"></div>`;$('#v3 h1').insertAdjacentHTML('afterend','<form class="card" id="tkf"><label for="tk"><b>Token Vortex</b><small>Incollalo qui e tocca Salva. Resta solo su questo dispositivo.</small></label><input id="tk" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="background:var(--bg);-webkit-text-security:disc;margin:10px 0"><div class="row"><button class="pri">Salva token</button><button type="button" id="pst">Incolla e salva</button></div><small id="tks" role="status"></small><small>Versione 18 · 17 dicembre 2026</small></form>');
+function me(){$('#v3').innerHTML=`<h1>Tu</h1><div class="card">${S.turns} battute dette<small>${S.errors.filter(e=>e.ok).length} frasi recuperate, ${S.words.length} parole salvate</small></div><label class="mute" for="lv">Livello</label><select id="lv">${['A0','A1','A2','B1','B2','C1'].map(l=>`<option ${l===S.level?'selected':''}>${l}</option>`).join('')}</select><br><br><div class="row lg"></div>`;$('#v3 h1').insertAdjacentHTML('afterend','<form class="card" id="tkf"><label for="tk"><b>Token Vortex</b><small>Incollalo qui e tocca Salva. Resta solo su questo dispositivo.</small></label><input id="tk" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="background:var(--bg);-webkit-text-security:disc;margin:10px 0"><div class="row"><button class="pri">Salva token</button><button type="button" id="pst">Incolla e salva</button></div><small id="tks" role="status"></small><small>Versione 19 · 17 dicembre 2026</small></form>');
 $('#tk').value=S.token||'';if(S.token)$('#tks').textContent='✅ Token salvato';
 $('#pst').onclick=async()=>{try{$('#tk').value=await navigator.clipboard.readText();$('#tkf').requestSubmit()}catch(_){$('#tks').textContent='Incolla a mano nel campo e tocca Salva'}};
 $('#tkf').onsubmit=e=>{e.preventDefault();S.token=$('#tk').value.trim().replace(/^Bearer\s+/i,'');save();let ok=false;try{ok=JSON.parse(localStorage.getItem('neura7')).token===S.token}catch(_){}$('#tks').textContent=!S.token?'Il campo è vuoto':ok?'✅ Token salvato':'⚠️ Il browser non permette di salvare (navigazione privata?). Vale finché l’app resta aperta.'};$('#v3').insertAdjacentHTML('beforeend','<br><br><label class="mute" for="vc">Voce di NEURA</label><select id="vc"><option value="">Automatica</option>'+(window.speechSynthesis?speechSynthesis.getVoices():[]).filter(v=>/^en/i.test(v.lang)).map(v=>`<option value="${esc(v.voiceURI)}" ${v.voiceURI===S.voice?'selected':''}>${esc(v.name)} (${v.lang})</option>`).join('')+'</select>');$('#vc').onchange=e=>{S.voice=e.target.value;save();say('Hi, this is how I sound.',idle)};langs();$('#lv').onchange=e=>{S.level=e.target.value;save()}}
 const TABS=[['Parla','M4 5h16v11H9l-5 4z'],['Lezioni','M4 4h7v16H4zM13 4h7v16h-7z'],['Ripasso','M20 12a8 8 0 1 1-3-6M18 2v5h-5'],['Tu','M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4 21c1-8 15-8 16 0']];
-const VERS=[[18,'Gesture Android: swipe orizzontale tra le schede, swipe dal bordo per tornare indietro e pressione prolungata per ascolto lento'],[17,'Aggiunti più obiettivi (5 per ogni scenario, inclusa la scena personalizzata)'],[16,'Lezioni potenziate: ascolto esempi, drill vocale, salvataggio rapido parole e feedback quiz'],[15,'Aggiunte 8 lezioni mirate (CEFR A2–C1 e false friends per italofoni)'],[14,'Centratura migliorata delle immagini e nomi italiani per le località nei dialoghi'],[13,'Inclusi tutti gli asset grafici e le icone nello zip'],[12,'Nuova grafica homepage e chat con card fotografiche, avatar Neura, chip rapidi e sfera vocale viola'],[11,'Risposte più leggere e tempo di risposta visibile'],[10,'Scheda Tu vuota: riparazione dei dati salvati'],[9,'Deploy su Render corretto'],[8,'Installazione sul telefono'],[7,'Nuova barra inferiore, Incolla token, parole cancellabili, correzione di due blocchi'],[6,'Ripresa della conversazione, backup dei progressi, storico versioni'],[5,'Personaggio animato, scena inventata, obiettivo di oggi'],[4,'Campo token in cima con conferma'],[3,'Resoconto, ripasso a intervalli, percorsi, scelta voce'],[2,'Nuova grafica, missioni, Aiutami, Ripetila'],[1,'Prima versione per GitHub Pages']];
+const VERS=[[19,'Corretti conflitto long-press/click, soglia swipe e frasi guida in inglese sugli obiettivi'],[18,'Gesture Android: swipe orizzontale tra le schede, swipe dal bordo per tornare indietro e pressione prolungata per ascolto lento'],[17,'Aggiunti più obiettivi (5 per ogni scenario, inclusa la scena personalizzata)'],[16,'Lezioni potenziate: ascolto esempi, drill vocale, salvataggio rapido parole e feedback quiz'],[15,'Aggiunte 8 lezioni mirate (CEFR A2–C1 e false friends per italofoni)'],[14,'Centratura migliorata delle immagini e nomi italiani per le località nei dialoghi'],[13,'Inclusi tutti gli asset grafici e le icone nello zip'],[12,'Nuova grafica homepage e chat con card fotografiche, avatar Neura, chip rapidi e sfera vocale viola'],[11,'Risposte più leggere e tempo di risposta visibile'],[10,'Scheda Tu vuota: riparazione dei dati salvati'],[9,'Deploy su Render corretto'],[8,'Installazione sul telefono'],[7,'Nuova barra inferiore, Incolla token, parole cancellabili, correzione di due blocchi'],[6,'Ripresa della conversazione, backup dei progressi, storico versioni'],[5,'Personaggio animato, scena inventata, obiettivo di oggi'],[4,'Campo token in cima con conferma'],[3,'Resoconto, ripasso a intervalli, percorsi, scelta voce'],[2,'Nuova grafica, missioni, Aiutami, Ripetila'],[1,'Prima versione per GitHub Pages']];
 function extras(){const p=S.perf;if(p)$('#v3 h1').insertAdjacentHTML('afterend','<div class="card"><b>Ultima risposta: '+esc(p.s)+' s</b><small>Modello: '+esc(p.model)+'</small>'+(p.failed||[]).map(x=>'<small>Fallito prima: '+esc(String(x).slice(0,140))+'</small>').join('')+'</div>');$('#v3').insertAdjacentHTML('beforeend','<br><br><div class="card"><b>Backup</b><small>Parole, correzioni e progressi. Il token non è incluso.</small><div class="tools"><button id="exp">Salva backup</button><label for="imp" style="min-height:44px;padding:10px 14px;border-radius:16px;background:var(--soft);font-size:14px">Ripristina</label><input id="imp" type="file" accept=".json,application/json" hidden></div><small id="bks" role="status"></small></div><details class="card"><summary style="min-height:44px"><b>Versioni</b></summary>'+VERS.map(v=>'<p><b>Versione '+v[0]+'</b><small>'+(v[0]>6?17:16)+' dicembre 2026 · '+v[1]+'</small></p>').join('')+'</details>');
 $('#exp').onclick=()=>{const {token,...d}=S,a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.download='neura-backup-'+today()+'.json';a.click()};
 $('#imp').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.words)||!Array.isArray(d.errors))throw 0;S={...S,...d,token:S.token};save();me();extras();$('#bks').textContent='✅ Progressi ripristinati'}catch(_){$('#bks').textContent='File non valido: scegli un backup di NEURA'}}}
@@ -181,15 +218,16 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt_=e;installC
 addEventListener('appinstalled',()=>{prompt_=null;document.querySelectorAll('.inst').forEach(x=>x.remove())});
 document.addEventListener('click',async e=>{if(e.target.dataset.install&&prompt_){const p=prompt_;prompt_=null;p.prompt();await p.userChoice;installCard()}else if(e.target.closest('#nav button,#back,[data-end]'))setTimeout(installCard)});
 installCard();if(!S.token)go(3);
-(()=>{let sx=0,sy=0,st=0,lp=null,moved=false;
+(()=>{let sx=0,sy=0,st=0,lp=null,moved=false,longPressedAt=0;
 const navIndex=()=>[...document.querySelectorAll('.view')].findIndex(v=>v.classList.contains('on'));
+document.addEventListener('click',e=>{if(Date.now()-longPressedAt<700){e.preventDefault();e.stopImmediatePropagation()}},true);
 document.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();moved=false;
-const sayBtn=e.target.closest('[data-say]');if(sayBtn){clearTimeout(lp);lp=setTimeout(()=>{if(!moved){stop();say(sayBtn.dataset.say,idle,.65)}},550)}},{passive:true});
+const sayBtn=e.target.closest('[data-say]');if(sayBtn){clearTimeout(lp);lp=setTimeout(()=>{if(!moved){longPressedAt=Date.now();navigator.vibrate?.(15);stop();say(sayBtn.dataset.say,idle,.65)}},550)}},{passive:true});
 document.addEventListener('touchmove',e=>{if(!e.touches.length)return;const t=e.touches[0];if(Math.hypot(t.clientX-sx,t.clientY-sy)>10){moved=true;clearTimeout(lp)}},{passive:true});
 document.addEventListener('touchend',e=>{clearTimeout(lp);if(!e.changedTouches.length||moved)return;const t=e.changedTouches[0];const dx=t.clientX-sx,dy=t.clientY-sy,dt=Date.now()-st;
 if(e.target.closest('.chips,input,select,textarea,#chat'))return;
-if(dt<650&&Math.abs(dx)>72&&Math.abs(dx)>Math.abs(dy)*1.55){
-if($('#talk').classList.contains('on')){if(dx>85&&sx<48)$('#back').click();return}
+if(dt<650&&Math.abs(dx)>84&&Math.abs(dx)>Math.abs(dy)*1.75){
+if($('#talk').classList.contains('on')){if(dx>110&&sx<28&&!ses.n)$('#back').click();return}
 const cur=navIndex();if(cur<0)return;
 if(dx<0&&cur<TABS.length-1)go(cur+1);
 else if(dx>0&&cur>0)go(cur-1);

@@ -1,4 +1,5 @@
 # NEURA · versioni
+- 19: corretto conflitto long-press/click su audio, resa meno invasiva la gesture sul bordo sinistro, aggiunte frasi modello in inglese alla pressione degli obiettivi e allineate le versioni dei file
 - 18: gesture Android (swipe orizzontale tra le schede, swipe dal bordo sinistro in conversazione per tornare indietro, pressione prolungata su pulsanti audio per ascolto lento)
 - 17: ampliati gli obiettivi per ogni scenario (5 obiettivi ciascuno, inclusa la scena inventata)
 - 16: lezioni potenziate con ascolto esempi, drill interattivi, salvataggio rapido parole nel ripasso e feedback dettagliato nei quiz
