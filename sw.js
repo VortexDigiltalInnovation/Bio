@@ -1,4 +1,4 @@
-const CACHE = 'neura-pages-8';
+const CACHE = 'neura-pages-9';
 const PRECACHE = [
   './',
   './icons/icon-maskable.png',
