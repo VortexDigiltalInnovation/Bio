@@ -1,4 +1,10 @@
 # NEURA · versioni
+- 19.2: UX fine — toast animati, accessibilità (aria/live), micro-copy più chiara
+- 19.1: Fix Ascolto (handler eventi), cache SW aggiornata, package 19.1
+- 19: Ascolto & Continuità (Step 4) — dialoghi con comprensione, streak reale, obiettivo 5/10/20, export parole leggibile
+- 18: Conversazione & Storico (Step 3) — repeat() con ordine e forme simili, toast missioni complete, storico sessioni in Tu
+- 17: Esercizi nelle lezioni (Step 2) — quiz con opzioni randomizzate e feedback, mini-regole contrastive, drill vocale attivo
+- 16: Vocabolario SRS (Step 1 roadmap) — flashcard fronte/retro con intervalli 1-3-7, +Salva nelle lezioni con traduzione reale, modifica parole, badge unificato
 - 15: corsia veloce del worker, nuovo tentativo automatico, errore di timeout distinto
 - 14: pagina Lezioni come da mockup, nuove foto
 - 13: nuova pagina Lezioni con card fotografiche per categoria e barra di avanzamento
