@@ -1,4 +1,5 @@
 # NEURA · versioni
+- 15: corsia veloce del worker, nuovo tentativo automatico, errore di timeout distinto
 - 14: pagina Lezioni come da mockup, nuove foto
 - 13: nuova pagina Lezioni con card fotografiche per categoria e barra di avanzamento
 - 12: nuova grafica homepage e chat con card fotografiche, avatar Neura, chip rapidi, sfera vocale viola
