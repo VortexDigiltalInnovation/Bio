@@ -1,6 +1,7 @@
-const CACHE = 'neura-pages-7';
+const CACHE = 'neura-pages-8';
 const PRECACHE = [
   './',
+  './icons/icon-maskable.png',
   './index.html',
   './manifest.json',
   './icons/icon-192.png',

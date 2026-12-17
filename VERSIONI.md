@@ -1,4 +1,5 @@
 # NEURA · versioni
+- 8: installazione sul telefono
 - 7: nuova barra inferiore, Incolla token, parole cancellabili, due blocchi corretti
 - 6: ripresa della conversazione, backup dei progressi, storico versioni
 - 5: personaggio animato, scena inventata, obiettivo di oggi
