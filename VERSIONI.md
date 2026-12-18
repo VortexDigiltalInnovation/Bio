@@ -1,4 +1,10 @@
 # NEURA · versioni
+- 21.7: Ripasso (max 10 parole nuove al giorno, carte sbagliate in fondo alla coda, IT→EN dal livello 3), storage persistente e promemoria backup, server con compressione/cache/CSP, service worker corretto, toast senza innerHTML, summary valido
+- 21.6: Voce più reattiva — il TTS parte al primo pezzo senza aspettare gli altri (con ripiego sul telefono per il resto se un pezzo fallisce), prefetch della battuta successiva nei dialoghi di Ascolto
+- 21.5: Errori → lezioni → ripasso — categoria dell'errore in ogni correzione, "Da rinforzare" in Tu, lezione consigliata in Home, errori dei quiz nel Ripasso, max_tokens 600
+- 21.4: Ripetila con allineamento parola per parola (segnala la parola sbagliata), lezione completata solo con quiz finito o chat, punteggi quiz salvati, lezioni ordinate per livello, doppione "Dal medico" eliminato, dati ripuliti dopo l'importazione backup, versione unica (VERSION)
+- 21.3: Grammatica approfondita — +23 lezioni A1–C1 orientate agli errori tipici degli italofoni (continuous, modali, perfect vs past, relative, reported speech, wish, tags, cleft, mixed conditionals)
+- 21.2: Risposte più naturali (25–55 parole, meno schematiche); correzioni più rigorose con esempi nel prompt (Thanks you → Thank you)
 - 21.1: SRS approfondito — intervalli 1·2·4·7·14·30, fallimento soft (−1 livello), voti Ancora no / Bene / Facile, stats oggi/nuove/in corso/imparate, etichette stato sulle parole
 - 21: Errori in SRS (pulsante ➕ Ripasso sulle correzioni), memoria conversazione più lunga + fatti personali, velocità voce impostabile, timeline progressi 7 giorni in Tu, 10 nuove lezioni, empty state e messaggi offline migliorati, cache TTS più pulita
 - 20: livello Groq dalla v12 — voce naturale e riconoscimento Whisper tramite il worker (ripiego automatico sul telefono), Ripetila con “ho sentito”, dialoghi di Ascolto a due voci, impostazioni Voce e microfono, motore mostrato in Tu
