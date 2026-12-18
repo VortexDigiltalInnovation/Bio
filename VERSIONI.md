@@ -1,4 +1,6 @@
 # NEURA · versioni
+- 21.1: SRS approfondito — intervalli 1·2·4·7·14·30, fallimento soft (−1 livello), voti Ancora no / Bene / Facile, stats oggi/nuove/in corso/imparate, etichette stato sulle parole
+- 21: Errori in SRS (pulsante ➕ Ripasso sulle correzioni), memoria conversazione più lunga + fatti personali, velocità voce impostabile, timeline progressi 7 giorni in Tu, 10 nuove lezioni, empty state e messaggi offline migliorati, cache TTS più pulita
 - 20: livello Groq dalla v12 — voce naturale e riconoscimento Whisper tramite il worker (ripiego automatico sul telefono), Ripetila con “ho sentito”, dialoghi di Ascolto a due voci, impostazioni Voce e microfono, motore mostrato in Tu
 - 19.2: UX fine — toast animati, accessibilità (aria/live), micro-copy più chiara
 - 19.1: Fix Ascolto (handler eventi), cache SW aggiornata, package 19.1

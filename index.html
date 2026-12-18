@@ -2,6 +2,8 @@
 <style>
 
 
+
+
 :root{color-scheme:light dark;--h:255;--bg:hsl(var(--h) 45% 96%);--card:#fff;--ink:hsl(var(--h) 40% 13%);--mute:hsl(var(--h) 14% 42%);--acc:#4a22b0;--on:#fff;--soft:#ebe5fc;--spark:#ffd15c}
 @media(prefers-color-scheme:dark){:root{--bg:hsl(var(--h) 30% 8%);--card:hsl(var(--h) 24% 15%);--ink:hsl(var(--h) 40% 95%);--mute:hsl(var(--h) 16% 70%);--acc:hsl(var(--h) 85% 74%);--on:hsl(var(--h) 45% 10%);--soft:hsl(var(--h) 35% 24%)}}
 #talk,body{--bg2:var(--bg)}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:100%;height:100dvh;margin:0;overflow:hidden}body{background:var(--bg);color:var(--ink);font:16px/1.45 ui-rounded,"SF Pro Rounded",system-ui,sans-serif;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
@@ -73,6 +75,19 @@ button:disabled{opacity:.55;cursor:default}
 .week i.on{box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 35%,transparent)}
 
 
+
+.timeline{display:flex;align-items:flex-end;gap:6px;height:48px;margin:12px 0 6px}
+.tl-day{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.tl-bar{width:100%;max-width:28px;background:var(--acc);border-radius:6px 6px 2px 2px;min-height:4px;opacity:.85}
+.tl-day small{font-size:10px;color:var(--mute)}
+
+
+.srs-stats{margin-bottom:12px}
+.srs-row{display:flex;justify-content:space-between;gap:8px;text-align:center}
+.srs-row span{flex:1}
+.srs-row b{display:block;font-size:1.35rem;line-height:1.2}
+.srs-row small{color:var(--mute);font-size:11px}
+
 </style></head><body>
 <main>
 <section class="view on" id="v0"></section><section class="view" id="v1"></section><section class="view" id="v2"></section><section class="view" id="v3"></section>
@@ -81,6 +96,8 @@ button:disabled{opacity:.55;cursor:default}
 <div class="sr-only" id="status-live" aria-live="polite"></div>
 <div id="talk"><div class="head"><button id="back" aria-label="Indietro">‹</button><img class="head-avatar" id="face" src="./assets/avatar_neura.png" alt="Neura"><div class="meta"><b id="who"></b><small class="mute" id="where"></small></div><div class="row lg"></div></div><div class="chips goals" id="goals"></div><div id="chat" aria-live="polite"></div><div class="chips" id="hints"></div><p id="st" role="status" aria-live="polite"></p><div class="dock"><button id="help">💡 Aiutami</button><button id="orb" aria-label="Parla o interrompi"></button><button id="kb">⌨️ Scrivi</button></div><form class="row" id="type"><input id="tx" placeholder="Scrivi in inglese…" autocomplete="off" aria-label="Messaggio"><button class="pri">Invia</button></form></div>
 <script>
+
+
 
 
 
@@ -116,6 +133,17 @@ const lessons=[
 {id:16,path:'travel',tag:'B1 · CITY',title:'Chiedere indicazioni',text:'Direzioni chiare in città.',examples:['How do I get to the station?','Go straight and turn left.','It’s next to the bank.'],vocab:['straight','turn left','next to','opposite'],drill:['Go straight','turn left','next to','opposite'],quiz:[['Go ___ and turn left.','straight','street','strait',0],['It’s ___ to the bank.','next','near','beside',0]]},
 {id:17,path:'work',tag:'B2 · EMAIL',title:'Email formali',text:'Aprire, spiegare e chiudere un’email professionale.',examples:['Dear Mr Smith,','I am writing to enquire about…','I look forward to hearing from you.'],vocab:['enquire','look forward','regarding','attached'],drill:['I am writing to','look forward to','regarding'],quiz:[['I look ___ to hearing from you.','forward','forwards','forth',0],['Please find the file ___.','attached','attach','attachment',0]]},
 {id:18,path:'exam',tag:'B2 · CAMBRIDGE',title:'Cambridge B2 speaking',text:'Confrontare foto e esprimere opinioni.',examples:['In the first picture…','Both pictures show…','I’d rather… because…'],vocab:['both','rather','whereas','similar'],drill:['In the first picture','Both pictures show','I’d rather'],quiz:[['___ pictures show people working.','Both','Either','Neither',0],['I’d ___ stay home.','rather','prefer','like',0]]}
+,
+{id:14,path:'daily',tag:'A2 · SALUTE',title:'Dal medico',text:'Descrivi sintomi semplici e capisci consigli di base. «I have a sore throat», «It hurts when…». Non serve linguaggio medico avanzato.',examples:['I have a headache.','My stomach hurts.','I need an appointment.'],vocab:['headache','sore throat','appointment','medicine','hurt'],drill:['I have a headache','My throat hurts','I need medicine'],quiz:[['I have a ___.','headache','head','hurt',0],['I need an ___.','appointment','appoint','meeting',0]]},
+{id:19,path:'work',tag:'A2 · UFFICIO',title:'In riunione',text:'Frasi utili per riunioni semplici: concordare, chiedere chiarimenti, proporre. «Can we move on?», «Just to clarify…».',examples:['Can we start?','I agree with you.','Sorry, could you repeat that?'],vocab:['meeting','agenda','agree','clarify','deadline'],drill:['I agree','Could you repeat that','What is the deadline'],quiz:[['I ___ with you.','agree','agreement','agreed',0],['What is the ___?','deadline','dead line','finish',0]]},
+{id:20,path:'travel',tag:'A1 · VIAGGI',title:'In taxi',text:'Chiedere una corsa, dare indicazioni e pagare. Frasi corte e chiare: «To the station, please», «How much is it?».',examples:['To the airport, please.','How much is it?','Can you stop here?'],vocab:['taxi','airport','station','fare','stop'],drill:['To the station please','How much is it','Can you stop here'],quiz:[['___ the airport, please.','To','At','In',0],['How ___ is it?','much','many','price',0]]},
+{id:21,path:'grammar',tag:'A2',title:'Comparativi e superlativi',text:'Comparativi: adjective + -er / more + adjective. Superlativi: the + -est / the most. Irregolari: good→better→best, bad→worse→worst.',examples:['This hotel is cheaper.','She is the best student.','It is more expensive than before.'],vocab:['cheaper','better','best','more expensive','worse'],drill:['cheaper','better','the best','more expensive'],quiz:[['This is ___ than that.','cheaper','cheap','cheapest',0],['She is the ___ student.','best','better','good',0]]},
+{id:22,path:'daily',tag:'B1 · CASA',title:'Problemi in casa',text:'Segnalare un guasto o chiedere aiuto: «The sink is leaking», «The wifi is not working». Utile anche in hotel.',examples:['The wifi is not working.','There is no hot water.','Can you fix it today?'],vocab:['leak','broken','wifi','heating','repair'],drill:['The wifi is not working','There is no hot water','Can you fix it'],quiz:[['The wifi is not ___.','working','work','works',0],['There is no hot ___.','water','waters','watering',0]]},
+{id:23,path:'exam',tag:'B1 · SPEAKING',title:'Descrivere una foto',text:'Struttura semplice per Speaking: posizione, persone, azioni, ipotesi. «In the foreground…», «It looks like…», «They might be…».',examples:['In the picture I can see…','It looks like a park.','They might be friends.'],vocab:['foreground','background','looks like','might be','probably'],drill:['In the picture I can see','It looks like','They might be'],quiz:[['It ___ like a park.','looks','look','looking',0],['They ___ be friends.','might','may be','must',0]]},
+{id:24,path:'work',tag:'B1 · TELEFONO',title:'Al telefono',text:'Rispondere, chiedere di ripetere, lasciare un messaggio. «Who is calling?», «Can I leave a message?», «I will call you back».',examples:['Who is calling, please?','Can I leave a message?','I will call you back.'],vocab:['calling','message','hold','call back','available'],drill:['Who is calling','Can I leave a message','I will call you back'],quiz:[['Can I leave a ___?','message','mess','call',0],['I will call you ___.','back','again','return',0]]},
+{id:25,path:'grammar',tag:'B2',title:'Passive voice',text:'Forma passiva: be + past participle. Si usa quando l’azione conta più di chi la fa: «The report was sent yesterday».',examples:['The email was sent.','English is spoken here.','The problem has been solved.'],vocab:['was sent','is spoken','has been','by','solved'],drill:['was sent','is spoken','has been solved'],quiz:[['The email ___ sent.','was','were','is',0],['English ___ spoken here.','is','are','was',0]]},
+{id:26,path:'travel',tag:'B2 · RECLAMO',title:'Fare un reclamo',text:'Esprimere un problema in modo educato ma fermo: «I am not satisfied with…», «I would like a refund».',examples:['I am not happy with the room.','There is a problem with my order.','I would like a refund, please.'],vocab:['complaint','refund','satisfied','delay','manager'],drill:['I am not satisfied','I would like a refund','Can I speak to the manager'],quiz:[['I would like a ___.','refund','refuse','return',0],['I am not ___ with the service.','satisfied','satisfy','satisfaction',0]]},
+{id:27,path:'daily',tag:'A1 · SHOPPING',title:'Al negozio',text:'Chiedere prezzi, taglie e provare vestiti. «How much is this?», «Do you have it in medium?», «Can I try it on?».',examples:['How much is this?','Do you have it in blue?','Can I try it on?'],vocab:['price','size','medium','try on','fit'],drill:['How much is this','Do you have it in medium','Can I try it on'],quiz:[['How ___ is this?','much','many','price',0],['Can I ___ it on?','try','tried','trying',0]]}
 ];
 
 const $=s=>document.querySelector(s),esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -128,7 +156,7 @@ const SC={'free talk':['Due chiacchiere','Hey, good to hear you! How was your da
 let S={lang:'it',level:'A2',words:[],errors:[],turns:0,done:{}};
 try{const o=localStorage.getItem('neura7');if(o)S={...S,...JSON.parse(o)};else{const p=JSON.parse(localStorage.getItem('neura6')||'{}');S.words=p.words||JSON.parse(localStorage.getItem('neura-vocab')||'[]');S.level=p.level||'A2'}}catch(e){}
 const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{},arr=x=>Array.isArray(x)?x:[];
-S=obj(S);S.errors=arr(S.errors).filter(e=>e&&typeof e.good==='string');S.words=arr(S.words).filter(w=>w&&w.en).map(w=>({en:String(w.en),it:String(w.it||''),box:+w.box||0,due:w.due||'',ok:!!w.ok}));S.done=obj(S.done);S.count=obj(S.count);S.days=arr(S.days);S.turns=+S.turns||0;S.sessions=arr(S.sessions).slice(-20);if(![5,10,20].includes(+S.goal))S.goal=10;
+S=obj(S);S.errors=arr(S.errors).filter(e=>e&&typeof e.good==='string');S.words=arr(S.words).filter(w=>w&&w.en).map(w=>({en:String(w.en),it:String(w.it||''),box:+w.box||0,due:w.due||'',ok:!!w.ok}));S.done=obj(S.done);S.count=obj(S.count);S.days=arr(S.days);S.turns=+S.turns||0;S.sessions=arr(S.sessions).slice(-20);if(![5,10,20].includes(+S.goal))S.goal=10;S.facts=arr(S.facts).filter(f=>typeof f==='string').slice(-12);if(![0.85,1,1.15].includes(+S.rate))S.rate=1;
 if(!['A0','A1','A2','B1','B2','C1'].includes(S.level))S.level='A2';if(S.lang!=='en')S.lang='it';if(typeof S.token!=='string')S.token='';if(S.tts!=='phone')S.tts='auto';if(S.stt!=='phone')S.stt='auto';
 if(!(S.last&&Array.isArray(S.last.hist)&&S.last.hist.length&&S.last.hist.every(m=>m&&typeof m.content==='string')))delete S.last;
 const save=()=>{try{localStorage.setItem('neura7',JSON.stringify(S))}catch(e){}};
@@ -148,7 +176,7 @@ const hdr=()=>({Authorization:'Bearer '+S.token});
 const useCloudTTS=()=>S.tts!=='phone'&&!!S.token&&!!window.Audio&&Date.now()>ttsOff;
 const useWhisper=()=>S.stt!=='phone'&&!!S.token&&!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)&&!!window.MediaRecorder&&Date.now()>sttOff;
 const VOICE={'free talk':'hannah','train station':'austin','airport check-in':'diana','restaurant':'troy','hotel reception':'autumn','job interview':'daniel',custom:'hannah'};
-const TTSC=new Map();
+const TTSC=new Map();const ttsPut=(k,v)=>{if(TTSC.size>40){const f=TTSC.keys().next().value;const old=TTSC.get(f);if(old&&typeof old==='string'&&old.startsWith('blob:'))try{URL.revokeObjectURL(old)}catch(_){}TTSC.delete(f)}TTSC.set(k,v)};
 function chunks(t){const s=t.replace(/\s+/g,' ').trim().match(/[^.!?…]+[.!?…]+["”’)]*\s*|[^.!?…]+$/g)||[t],o=[];let c='';for(const x of s){if((c+x).length>190&&c){o.push(c.trim());c=x}else c+=x}if(c.trim())o.push(c.trim());return o.flatMap(x=>x.length>190?(x.match(/.{1,190}(\s|$)/g)||[x]).map(y=>y.trim()):[x])}
 function fetchTTS(text,voice){const k=voice+'|'+text;if(TTSC.has(k))return TTSC.get(k);
 const p=fetch(WORKER+'/v1/audio/speech',{method:'POST',signal:AbortSignal.timeout(25000),headers:{...hdr(),'Content-Type':'application/json'},body:JSON.stringify({input:text,voice})}).then(async r=>{
@@ -159,7 +187,7 @@ function stopAudio(){try{AU.onended=AU.onerror=null;AU.pause()}catch(_){}window.
 function phoneSay(text,then,rate,id){if(!window.speechSynthesis){then&&then();return}const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=rate;const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));const best=vs.find(v=>v.voiceURI===S.voice)||vs.find(v=>/natural|neural|premium|enhanced/i.test(v.name))||vs.find(v=>/google|samantha|serena/i.test(v.name));if(best)u.voice=best;u.onend=u.onerror=()=>id===turn&&then&&then();speechSynthesis.speak(u)}
 async function cloudSay(text,rate,id,then,vo){const voice=vo||VOICE[scene]||'hannah',urls=await Promise.all(chunks(text).map(c=>fetchTTS(c,voice)));if(id!==turn)return true;let i=0;
 return await new Promise(res=>{const next=()=>{if(id!==turn)return res(true);if(i>=urls.length){res(true);return then&&then()}AU.onerror=()=>res(false);AU.onended=next;AU.src=urls[i++];AU.playbackRate=rate;AU.play().catch(()=>res(false))};next()})}
-function say(text,then,rate,vo){stopAudio();const id=++turn,r=rate||(S.level<'B'?.9:1);state('talk','NEURA parla. Tocca per rispondere subito');
+function say(text,then,rate,vo){stopAudio();const id=++turn,r=rate||(+S.rate||(S.level<'B'?.9:1));state('talk','NEURA parla — tocca la sfera per interrompere');
 if(useCloudTTS())cloudSay(text,r,id,then,vo).then(ok=>{if(!ok&&id===turn){stopAudio();phoneSay(text,then,r,id)}}).catch(()=>{if(id===turn)phoneSay(text,then,r,id)});else phoneSay(text,then,r,id)}
 const idle=()=>state('',live?'Tocca di nuovo la sfera per riprendere':'Tocca la sfera e parla');
 // Registrazione con rilevamento del silenzio: finisce da sola quando smetti di parlare (o al tocco della sfera)
@@ -204,8 +232,8 @@ const WORKER='https://bitter-lab-755f.vortexdigitalinnovation.workers.dev';
 const ROLES={'free talk':'a friendly English-speaking friend','train station':'a traveler; the learner works at the ticket office','airport check-in':'the check-in agent','restaurant':'the waiter','hotel reception':'the receptionist','job interview':'the interviewer'};
 async function ask(msg){if(!S.token)throw new Error('Manca il token: inseriscilo nella scheda Tu');
 const lang=S.lang==='it'?'Italian':'English';
-const system=['You are NEURA, playing '+ROLES[scene]+'.','You are in a spoken conversation with an Italian learner, level '+S.level+'.','reply: English only, like a real person. React to what they said, use contractions, remember details, sometimes add a small thought. Under 35 words, at most one question, not always a question. Never correct them inside reply.','If they speak Italian, show you understood and offer the English phrase.','Input comes from speech recognition: ignore punctuation and capitals.','corrected: natural English version of their message, unchanged if fine.','done: indexes of these learner goals achieved by their latest message: '+SC[scene][5].map((g,i)=>i+' = '+g).join(', ')+'.','explanation: one short friendly sentence in '+lang+' ONLY, whatever earlier messages used. Empty if nothing to fix.',lesson?'Lesson focus: '+lesson:'','Sentences to let them retry naturally: '+S.errors.filter(e=>!e.ok).slice(-4).map(e=>e.good).join('; '),'Saved words (use at most one): '+S.words.slice(-6).map(w=>w.en).join(', '),'Respond ONLY with JSON: {"reply":"","corrected":"","explanation":"","done":[]}'].filter(Boolean).join('\n');
-const t0=Date.now();let r;for(let n=0;;n++){try{r=await fetch(WORKER+'/v1/chat/completions',{method:'POST',signal:AbortSignal.timeout(60000),headers:{'Content-Type':'application/json',Authorization:'Bearer '+S.token},body:JSON.stringify({prefer:'fast',temperature:.8,max_tokens:3000,response_format:{type:'json_object'},messages:[{role:'system',content:system},...hist.slice(-8),{role:'user',content:msg}]})});break}catch(e){if(e.name==='TimeoutError')throw new Error('NEURA ci sta mettendo troppo a rispondere');if(n)throw new Error('Worker non raggiungibile: controlla la connessione');await new Promise(k=>setTimeout(k,1200))}}
+const system=['You are NEURA, playing '+ROLES[scene]+'.','You are in a spoken conversation with an Italian learner, level '+S.level+'.','reply: English only, like a real person. React to what they said, use contractions, remember details, sometimes add a small thought. Under 35 words, at most one question, not always a question. Never correct them inside reply.','If they speak Italian, show you understood and offer the English phrase.','Input comes from speech recognition: ignore punctuation and capitals.','corrected: natural English version of their message, unchanged if fine.','done: indexes of these learner goals achieved by their latest message: '+SC[scene][5].map((g,i)=>i+' = '+g).join(', ')+'.','explanation: one short friendly sentence in '+lang+' ONLY, whatever earlier messages used. Empty if nothing to fix.',lesson?'Lesson focus: '+lesson:'','Sentences to let them retry naturally: '+S.errors.filter(e=>!e.ok).slice(-4).map(e=>e.good).join('; '),'Saved words (use at most one): '+S.words.slice(-6).map(w=>w.en).join(', '),'Known facts about the learner (use naturally): '+(S.facts||[]).slice(-8).join('; ')+'.','If they share a stable personal fact (job, city, family, hobby), put short English phrases in the facts array.','Respond ONLY with JSON: {"reply":"","corrected":"","explanation":"","done":[],"facts":[]}'].filter(Boolean).join('\n');
+const t0=Date.now();let r;for(let n=0;;n++){try{r=await fetch(WORKER+'/v1/chat/completions',{method:'POST',signal:AbortSignal.timeout(60000),headers:{'Content-Type':'application/json',Authorization:'Bearer '+S.token},body:JSON.stringify({prefer:'fast',temperature:.8,max_tokens:3000,response_format:{type:'json_object'},messages:[{role:'system',content:system},...hist.slice(-12),{role:'user',content:msg}]})});break}catch(e){if(e.name==='TimeoutError')throw new Error('NEURA ci sta mettendo troppo a rispondere');if(n)throw new Error('NEURA è offline o il worker non risponde. Controlla la connessione e riprova');await new Promise(k=>setTimeout(k,1200))}}
 if(r.status===401)throw new Error('Token non valido: controllalo nella scheda Tu');
 if(r.status===403)throw new Error('Aggiungi '+location.origin+' ad ALLOWED_ORIGIN nel worker');
 const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error?.message||'Errore del worker '+r.status);
@@ -215,21 +243,51 @@ if(!d?.reply)throw new Error('Risposta AI non valida');return d}
 async function send(msg){if(busy)return;busy=true;const mine=ses;add(esc(msg),'b me');const sk=add('','sk');state('think','NEURA ci pensa…');
 try{const d=await ask(msg);if(mine!==ses)return;sk.remove();
 const n=s=>String(s).toLowerCase().replace(/[^a-z0-9 ]/g,'').trim();
-if(d.corrected&&n(d.corrected)!==n(msg)){const x=add('<button>✏️ '+(S.lang==='it'?'Si può dire meglio':'A better way to say it')+'</button><div><b>'+esc(d.corrected)+'</b><br>'+esc(d.explanation)+'<br><button data-rep="'+esc(d.corrected)+'">🎙️ Ripetila</button></div>','fix');ses.fix.push(d.corrected);x.firstChild.onclick=()=>x.classList.toggle('open');if(!S.errors.some(e=>e.good===d.corrected))S.errors.push({bad:msg,good:d.corrected,why:d.explanation||'',ok:0});S.errors=S.errors.slice(-60)}
+if(d.corrected&&n(d.corrected)!==n(msg)){const x=add('<button>✏️ '+(S.lang==='it'?'Si può dire meglio':'A better way to say it')+'</button><div><b>'+esc(d.corrected)+'</b><br>'+esc(d.explanation)+'<br><button data-rep="'+esc(d.corrected)+'">🎙️ Ripetila</button> <button data-srs="'+esc(d.corrected)+'" type="button">➕ Ripasso</button></div>','fix');ses.fix.push(d.corrected);x.firstChild.onclick=()=>x.classList.toggle('open');if(!S.errors.some(e=>e.good===d.corrected))S.errors.push({bad:msg,good:d.corrected,why:d.explanation||'',ok:0,box:0,due:today()});S.errors=S.errors.slice(-60)}
 else S.errors.forEach(e=>{if(n(msg).includes(n(e.good)))e.ok=1});
 add(esc(d.reply)+tools(d.reply,d.translation));hints=Array.isArray(d.hints)?d.hints.slice(0,3):[];$('#hints').innerHTML='';[].concat(d.done||[]).forEach(i=>$('#goals').children[i]?.classList.add('ok'));
 // feedback when last mission closes
 const gEl=$('#goals'),totalM=gEl?gEl.children.length:0,doneM=gEl?gEl.querySelectorAll('.ok').length:0;
 if(totalM&&doneM===totalM&&!ses.allDone){ses.allDone=true;toast('Tutte le missioni completate!',{icon:'🎯',success:true,ms:3200})}
-day();ses.n++;ses.done=false;hist.push({role:'user',content:msg},{role:'assistant',content:String(d.reply).slice(0,2000)});S.last={scene,lesson,custom:scene==='custom'?{sc:SC.custom,role:ROLES.custom}:null,hist:hist.slice(-16)};S.turns++;save();busy=false;say(d.reply,listen)}
+day();ses.n++;ses.done=false;hist.push({role:'user',content:msg},{role:'assistant',content:String(d.reply).slice(0,2000)});if(Array.isArray(d.facts)&&d.facts.length){S.facts=arr(S.facts);d.facts.forEach(f=>{const t=String(f).trim();if(t&&t.length<80&&!S.facts.some(x=>x.toLowerCase()===t.toLowerCase()))S.facts.push(t)});S.facts=S.facts.slice(-12)};S.last={scene,lesson,custom:scene==='custom'?{sc:SC.custom,role:ROLES.custom}:null,hist:hist.slice(-24)};S.turns++;save();busy=false;say(d.reply,listen)}
 catch(e){if(mine!==ses)return;sk.remove();busy=false;live=false;add(esc(e.message)+'. Il messaggio è nel campo: tocca Invia per riprovare.');$('#tx').value=msg;idle()}}
 $('#type').onsubmit=e=>{e.preventDefault();const t=$('#tx').value.trim();if(t&&!busy){stop();$('#tx').value='';send(t)}};
 let hints=[];
 const tools=(t,tr)=>'<div class="tools"><button data-say="'+esc(t)+'">🔊 Riascolta</button><button data-say="'+esc(t)+'" data-slow="1">🐢 Lento</button>'+'<button data-tr="'+esc(t)+'">Traduci</button>'+'</div>';
 const today=(n=0)=>new Date(Date.now()-n*864e5).toLocaleDateString('sv');
 const later=n=>new Date(Date.now()+n*864e5).toLocaleDateString('sv');
+const INTERVALS=[1,2,4,7,14,30];
 const wordDue=w=>!w.ok&&(!w.due||w.due<=today());
 const errDue=e=>!e.ok&&(!e.due||e.due<=today());
+function srsAdvance(item,grade){
+  item.box=+item.box||0;
+  if(grade===0){
+    item.box=Math.max(0,item.box-1);
+    item.ok=0;
+    item.due=today();
+    return;
+  }
+  const jump=grade===2?2:1;
+  item.box=Math.min(INTERVALS.length,item.box+jump);
+  if(item.box>=INTERVALS.length){item.ok=1;item.due='';}
+  else item.due=later(INTERVALS[item.box]);
+}
+function srsLabel(item){
+  if(item.ok)return 'imparata';
+  const b=+item.box||0;
+  if(!item.due||item.due<=today())return b===0?'nuova':'da ripassare';
+  const days=Math.max(0,Math.round((new Date(item.due+'T12:00:00')-new Date(today()+'T12:00:00'))/864e5));
+  return 'tra '+days+'g';
+}
+function srsStats(){
+  const w=S.words,e=S.errors;
+  return {
+    due:w.filter(wordDue).length+e.filter(errDue).length,
+    learning:w.filter(x=>!x.ok&&(+x.box||0)>0).length+e.filter(x=>!x.ok&&(+x.box||0)>0).length,
+    new:w.filter(x=>!x.ok&&!(+x.box)).length,
+    mastered:w.filter(x=>x.ok).length+e.filter(x=>x.ok).length
+  };
+}
 function toast(msg,opts={}){
   const wrap=$('#toasts');if(!wrap)return;
   const el=document.createElement('div');
@@ -369,7 +427,7 @@ try{h=(await quick('An English learner (level '+S.level+') must answer this line
 if(mine===ses)box.innerHTML=h.map(t=>`<button data-h="${esc(t)}">${esc(t)}</button>`).join('')};
 async function quick(system,text){const r=await fetch(WORKER+'/v1/chat/completions',{method:'POST',signal:AbortSignal.timeout(40000),headers:{'Content-Type':'application/json',Authorization:'Bearer '+S.token},body:JSON.stringify({prefer:'fast',temperature:.3,max_tokens:1000,response_format:{type:'json_object'},messages:[{role:'system',content:system},{role:'user',content:text}]})});const j=await r.json();return JSON.parse(j.choices[0].message.content.replace(/^\s*```(?:json)?|```\s*$/g,'').trim())}
 $('#hints').onclick=e=>{const t=e.target.dataset.h;if(t){stop();say(t,idle)}};
-chat.onclick=e=>{const d=e.target.dataset;if(d.end)return go(0);if(d.say){stop();say(d.say,idle,d.slow?.6:0)}if(d.tr){const b=e.target;b.disabled=true;b.textContent='Traduco…';quick('Translate into natural Italian. JSON only: {"it":""}',d.tr).then(j=>b.replaceWith(Object.assign(document.createElement('small'),{textContent:j.it,className:'mute'}))).catch(()=>{b.disabled=false;b.textContent='Traduci (riprova)'})}if(d.rep)repeat(d.rep,e.target)};
+chat.onclick=e=>{const d=e.target.dataset;if(d.end)return go(0);if(d.say){stop();say(d.say,idle,d.slow?.6:0)}if(d.tr){const b=e.target;b.disabled=true;b.textContent='Traduco…';quick('Translate into natural Italian. JSON only: {"it":""}',d.tr).then(j=>b.replaceWith(Object.assign(document.createElement('small'),{textContent:j.it,className:'mute'}))).catch(()=>{b.disabled=false;b.textContent='Traduci (riprova)'})}if(d.rep)repeat(d.rep,e.target);if(d.srs){const phrase=d.srs.trim();if(phrase&&!S.words.some(w=>w.en.toLowerCase()===phrase.toLowerCase())){S.words.push({en:phrase,it:'',box:0,due:today(),ok:false});save();toast(S.lang==='it'?'Aggiunta al ripasso':'Added to review',{icon:'➕',success:true});e.target.textContent='✓ In ripasso';e.target.disabled=true}else{toast(S.lang==='it'?'Già in lista':'Already saved',{icon:'ℹ️'})}}};
 const normR=t=>t.toLowerCase().replace(/[^a-z'\s]/g,' ').replace(/\s+/g,' ').trim();
 const wordsR=t=>normR(t).split(' ').filter(Boolean);
 const stemR=w=>w.replace(/(ing|ed|es|s)$/,'');
@@ -505,8 +563,16 @@ if(d.addv){
 };
 function review(){
 const dueW=S.words.filter(wordDue),dueE=S.errors.filter(errDue),laterW=S.words.filter(w=>!w.ok&&w.due&&w.due>today()).length,laterE=S.errors.filter(e=>!e.ok&&e.due&&e.due>today()).length;
+const st=srsStats();
 const v=$('#v2');
 let html='<h1>Ripasso</h1>';
+html+=`<div class="card srs-stats"><div class="srs-row">
+  <span><b>${st.due}</b><small>oggi</small></span>
+  <span><b>${st.new}</b><small>nuove</small></span>
+  <span><b>${st.learning}</b><small>in corso</small></span>
+  <span><b>${st.mastered}</b><small>imparate</small></span>
+</div>
+<small class="mute">Intervalli: ${INTERVALS.join(' · ')} giorni · Ancora no abbassa di 1 livello</small></div>`;
 if(dueW.length){
   const w=dueW[0],k=S.words.indexOf(w);
   html+=`<p class="mute">${dueW.length} parole in scadenza oggi</p>
@@ -516,9 +582,11 @@ if(dueW.length){
     <p class="mute" id="fc-it" hidden><b>${esc(w.it||'(senza traduzione)')}</b></p>
     <div class="tools" id="fc-tools" hidden>
       <button data-wsay="${esc(w.en)}">🔊 Ascolta</button>
-      <button data-wko="${k}">Ancora no</button>
-      <button class="pri" data-wok="${k}">La sapevo ✓</button>
+      <button data-wko="${k}" data-grade="0">Ancora no</button>
+      <button data-wok="${k}" data-grade="1">Bene</button>
+      <button class="pri" data-wok="${k}" data-grade="2">Facile ✓</button>
     </div>
+    <small class="mute" id="fc-meta" hidden>livello ${(+w.box||0)+1}/${INTERVALS.length}</small>
     <button class="pri" id="fc-flip" style="margin-top:10px">Rivela</button>
   </div>`;
 }else{
@@ -535,9 +603,11 @@ if(dueE.length){
       <p><b>${esc(e.good)}</b><small>${esc(e.why)}</small></p>
       <div class="tools">
         <button data-rep="${esc(e.good)}">🎙️ Ripetila</button>
-        <button data-ko="${k}">Ancora no</button>
-        <button class="pri" data-k="${k}">La sapevo ✓</button>
+        <button data-ko="${k}" data-grade="0">Ancora no</button>
+        <button data-k="${k}" data-grade="1">Bene</button>
+        <button class="pri" data-k="${k}" data-grade="2">Facile ✓</button>
       </div>
+      <small class="mute">livello ${(+e.box||0)+1}/${INTERVALS.length}</small>
     </details>
   </div>`;
 }else{
@@ -553,13 +623,13 @@ html+=S.words.map((w,i)=>`<div class="card row" data-wi="${i}">
   <span style="flex:1;cursor:pointer" data-edit="${i}">
     <b>${esc(w.en)}</b>
     <small>${esc(w.it||'— tocca per tradurre')}</small>
-    ${w.ok?'<small style="color:var(--acc)">✓ imparata</small>':(w.due?`<small class="mute">prossima: ${w.due}</small>`:'')}
+    ${w.ok?'<small style="color:var(--acc)">✓ imparata</small>':`<small class="mute">${srsLabel(w)}${w.due&&w.due>today()?' · '+w.due:''}</small>`}
   </span>
   <button data-say="${esc(w.en)}" aria-label="Ascolta">🔊</button>
   <button data-del="${i}" aria-label="Elimina">✕</button>
 </div>`).join('');
 v.innerHTML=html;
-const flip=()=>{const it=$('#fc-it'),tools=$('#fc-tools'),btn=$('#fc-flip');if(!it)return;it.hidden=false;tools.hidden=false;if(btn)btn.hidden=true};
+const flip=()=>{const it=$('#fc-it'),tools=$('#fc-tools'),btn=$('#fc-flip'),meta=$('#fc-meta');if(!it)return;it.hidden=false;tools.hidden=false;if(meta)meta.hidden=false;if(btn)btn.hidden=true};
 if($('#fc-flip'))$('#fc-flip').onclick=flip;
 if($('#fc'))$('#fc').onclick=e=>{if(e.target.closest('button'))return;flip()};
 v.onclick=ev=>{
@@ -568,10 +638,10 @@ v.onclick=ev=>{
   if(d.rep)repeat(d.rep,ev.target);
   if(d.say||d.wsay)say(d.say||d.wsay,idle);
   if(d.del!==undefined){S.words.splice(+d.del,1);save();review();badge()}
-  if(d.k!==undefined){const e=S.errors[+d.k];e.box=(e.box||0)+1;if(e.box>3)e.ok=1;else e.due=later([1,3,7][e.box-1]);save();review();badge()}
-  if(d.ko!==undefined){const [e]=S.errors.splice(+d.ko,1);e.box=0;e.due='';e.ok=0;S.errors.push(e);save();review();badge()}
-  if(d.wok!==undefined){const w=S.words[+d.wok];w.box=(w.box||0)+1;if(w.box>3)w.ok=1;else w.due=later([1,3,7][w.box-1]);save();review();badge()}
-  if(d.wko!==undefined){const w=S.words[+d.wko];w.box=0;w.due='';w.ok=0;save();review();badge()}
+  if(d.k!==undefined){srsAdvance(S.errors[+d.k],+d.grade||1);save();review();badge()}
+  if(d.ko!==undefined){srsAdvance(S.errors[+d.ko],0);save();review();badge()}
+  if(d.wok!==undefined){srsAdvance(S.words[+d.wok],+d.grade||1);save();review();badge()}
+  if(d.wko!==undefined){srsAdvance(S.words[+d.wko],0);save();review();badge()}
   if(d.edit!==undefined){
     const w=S.words[+d.edit],span=ev.target.closest('[data-edit]');
     if(!span||span.querySelector('input'))return;
@@ -599,7 +669,10 @@ v.onsubmit=e=>{
 }
 function me(){
   const sess=arr(S.sessions).slice().reverse().slice(0,8);
-  const sessHtml=sess.length?`<h2 style="margin-top:1.2rem">Le tue ultime chat</h2>`+sess.map(s=>{
+  const days7=[0,1,2,3,4,5,6].map(i=>{const d=today(i),n=(S.count||{})[d]||0;return{d,n,label:i===0?'Oggi':i===1?'Ieri':d.slice(5)}});
+  const maxN=Math.max(1,...days7.map(x=>x.n));
+  const timeline=`<div class="card"><b>Ultimi 7 giorni</b><div class="timeline" role="img" aria-label="Attività degli ultimi 7 giorni">`+days7.slice().reverse().map(x=>`<div class="tl-day"><div class="tl-bar" style="height:${Math.max(4,Math.round(28*x.n/maxN))}px" title="${x.n} frasi"></div><small>${x.label}</small></div>`).join('')+`</div><small class="mute">${days7.reduce((a,x)=>a+x.n,0)} frasi in totale · streak ${streak()}</small></div>`;
+const sessHtml=sess.length?`<h2 style="margin-top:1.2rem">Le tue ultime chat</h2>`+sess.map(s=>{
     const label=(SC[s.scene]&&SC[s.scene][0])||s.scene||'Conversazione';
     const miss=s.missionsTotal?`${s.missionsDone}/${s.missionsTotal} missioni`:'';
     return `<div class="card"><b>${esc(label)}</b> <small class="mute">${esc(s.date||'')}</small>
@@ -607,20 +680,20 @@ function me(){
       ${s.doneList&&s.doneList.length?`<small style="display:block;margin-top:4px">✓ ${s.doneList.map(esc).join(' · ')}</small>`:''}
       ${s.fixes&&s.fixes.length?`<small class="mute" style="display:block">Da rivedere: ${s.fixes.map(esc).join(' · ')}</small>`:''}
     </div>`;
-  }).join(''):'<p class="mute" style="margin-top:1rem">Dopo una conversazione vedrai qui il riepilogo.</p>';
-  $('#v3').innerHTML=`<h1>Tu</h1><div class="card">${S.turns} battute in inglese<small>${S.errors.filter(e=>e.ok).length} frasi consolidate, ${S.words.length} parole in lista</small></div><label class="mute" for="lv">Livello</label><select id="lv">${['A0','A1','A2','B1','B2','C1'].map(l=>`<option ${l===S.level?'selected':''}>${l}</option>`).join('')}</select>
+  }).join(''):'<div class="card" style="margin-top:1rem"><b>Nessuna chat ancora</b><small>Scegli una scena dalla Home e parla un po\'. Qui vedrai il riepilogo delle sessioni.</small></div>';
+  $('#v3').innerHTML=`<h1>Tu</h1><div class="card">${S.turns} battute in inglese<small>${S.errors.filter(e=>e.ok).length} frasi consolidate, ${S.words.length} parole in lista${(S.facts&&S.facts.length)?' · '+S.facts.length+' fatti ricordati':''}</small></div><label class="mute" for="lv">Livello</label><select id="lv">${['A0','A1','A2','B1','B2','C1'].map(l=>`<option ${l===S.level?'selected':''}>${l}</option>`).join('')}</select>
 <label class="mute" for="gl" style="margin-top:12px;display:block">Frasi al giorno</label>
 <select id="gl">${[5,10,20].map(g=>`<option value="${g}" ${+S.goal===g?'selected':''}>${g} frasi</option>`).join('')}</select>
-${sessHtml}<br><div class="row lg"></div>`;$('#v3 h1').insertAdjacentHTML('afterend','<form class="card" id="tkf"><label for="tk"><b>Token Vortex</b><small>Incolla il token e salva. Resta solo su questo dispositivo.</small></label><input id="tk" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="background:var(--bg);-webkit-text-security:disc;margin:10px 0"><div class="row"><button class="pri">Salva token</button><button type="button" id="pst">Incolla e salva</button></div><small id="tks" role="status"></small><small>Versione 20 · 18 dicembre 2026 · Voce Groq</small></form>');
+${timeline}${sessHtml}<br><div class="row lg"></div>`;$('#v3 h1').insertAdjacentHTML('afterend','<form class="card" id="tkf"><label for="tk"><b>Token Vortex</b><small>Incolla il token e salva. Resta solo su questo dispositivo.</small></label><input id="tk" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="background:var(--bg);-webkit-text-security:disc;margin:10px 0"><div class="row"><button class="pri">Salva token</button><button type="button" id="pst">Incolla e salva</button></div><small id="tks" role="status"></small><small>Versione 21.1 · 18 dicembre 2026 · SRS approfondito</small></form>');
 $('#tk').value=S.token||'';if(S.token)$('#tks').textContent='✅ Token salvato';
 $('#pst').onclick=async()=>{try{$('#tk').value=await navigator.clipboard.readText();$('#tkf').requestSubmit()}catch(_){$('#tks').textContent='Incolla a mano nel campo e tocca Salva'}};
-$('#tkf').onsubmit=e=>{e.preventDefault();S.token=$('#tk').value.trim().replace(/^Bearer\s+/i,'');save();let ok=false;try{ok=JSON.parse(localStorage.getItem('neura7')).token===S.token}catch(_){}$('#tks').textContent=!S.token?'Il campo è vuoto':ok?'✅ Token salvato':'⚠️ Il browser non permette di salvare (navigazione privata?). Vale finché l’app resta aperta.'};$('#v3').insertAdjacentHTML('beforeend','<br><br><div class="card"><b>Voce e microfono</b><small>Con il token, NEURA usa il worker (Groq): voce più naturale e riconoscimento più preciso. Se non risponde, usa quelli del telefono.</small><label class="mute" for="vk" style="margin-top:10px">Voce di NEURA</label><select id="vk"><option value="auto">Naturale (worker)</option><option value="phone">Del telefono</option></select><label class="mute" for="sk" style="margin-top:10px">Riconoscimento del parlato</label><select id="sk"><option value="auto">Whisper (worker)</option><option value="phone">Del telefono</option></select><div class="tools"><button type="button" id="vtest">🔊 Prova la voce</button></div><small id="vks" role="status"></small></div>');
-$('#vk').value=S.tts==='phone'?'phone':'auto';$('#sk').value=S.stt==='phone'?'phone':'auto';$('#vk').onchange=e=>{S.tts=e.target.value;ttsOff=0;save()};$('#sk').onchange=e=>{S.stt=e.target.value;sttOff=0;save()};
+$('#tkf').onsubmit=e=>{e.preventDefault();S.token=$('#tk').value.trim().replace(/^Bearer\s+/i,'');save();let ok=false;try{ok=JSON.parse(localStorage.getItem('neura7')).token===S.token}catch(_){}$('#tks').textContent=!S.token?'Il campo è vuoto':ok?'✅ Token salvato':'⚠️ Il browser non permette di salvare (navigazione privata?). Vale finché l’app resta aperta.'};$('#v3').insertAdjacentHTML('beforeend','<br><br><div class="card"><b>Voce e microfono</b><small>Con il token, NEURA usa il worker (Groq): voce più naturale e riconoscimento più preciso. Se non risponde, usa quelli del telefono.</small><label class="mute" for="vk" style="margin-top:10px">Voce di NEURA</label><select id="vk"><option value="auto">Naturale (worker)</option><option value="phone">Del telefono</option></select><label class="mute" for="sk" style="margin-top:10px">Riconoscimento del parlato</label><select id="sk"><option value="auto">Whisper (worker)</option><option value="phone">Del telefono</option></select><label class="mute" for="rk" style="margin-top:10px">Velocità della voce</label><select id="rk"><option value="0.85">Più lenta (0.85×)</option><option value="1">Normale (1×)</option><option value="1.15">Più veloce (1.15×)</option></select><div class="tools"><button type="button" id="vtest">🔊 Prova la voce</button></div><small id="vks" role="status"></small></div>');
+$('#vk').value=S.tts==='phone'?'phone':'auto';$('#sk').value=S.stt==='phone'?'phone':'auto';$('#rk').value=String(+S.rate||1);$('#vk').onchange=e=>{S.tts=e.target.value;ttsOff=0;save()};$('#sk').onchange=e=>{S.stt=e.target.value;sttOff=0;save()};$('#rk').onchange=e=>{S.rate=+e.target.value;save()};
 $('#vtest').onclick=async()=>{unlockAudio();ttsOff=0;const m=$('#vks');if(!S.token){m.textContent='Inserisci prima il token Vortex';return}S.ttsErr='';m.textContent='Provo la voce…';stopAudio();const id=++turn;
 try{const ok=await cloudSay('Hi, this is Neura. Nice to meet you!',1,id);m.textContent=ok?'✅ Voce naturale attiva':'Il browser ha bloccato l’audio: tocca di nuovo'}catch(e){m.textContent='Voce naturale non disponibile: '+(S.ttsErr||e.message)+'. Uso quella del telefono.'}};
 $('#v3').insertAdjacentHTML('beforeend','<br><br><label class="mute" for="vc">Voce del telefono</label><select id="vc"><option value="">Automatica</option>'+(window.speechSynthesis?speechSynthesis.getVoices():[]).filter(v=>/^en/i.test(v.lang)).map(v=>`<option value="${esc(v.voiceURI)}" ${v.voiceURI===S.voice?'selected':''}>${esc(v.name)} (${v.lang})</option>`).join('')+'</select>');$('#vc').onchange=e=>{S.voice=e.target.value;save();say('Hi, this is how I sound.',idle)};langs();$('#lv').onchange=e=>{S.level=e.target.value;save()};const gl=$('#gl');if(gl)gl.onchange=e=>{S.goal=+e.target.value;save()}}
 const TABS=[['Parla','M4 5h16v11H9l-5 4z'],['Lezioni','M4 4h7v16H4zM13 4h7v16h-7z'],['Ripasso','M20 12a8 8 0 1 1-3-6M18 2v5h-5'],['Tu','M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4 21c1-8 15-8 16 0']];
-const VERS=[[20,'Livello Groq portato da v12: voce naturale, riconoscimento Whisper con ripiego sul telefono, Ripetila con “ho sentito”, dialoghi di Ascolto a due voci'],[15,'Risposte dalla corsia veloce e secondo tentativo automatico se la rete cade'],[14,'Pagina Lezioni ridisegnata con nuove foto'],[13,'Lezioni con card fotografiche e avanzamento'],[12,'Nuova grafica homepage e chat con card fotografiche, avatar Neura, chip rapidi e sfera vocale viola'],[11,'Risposte più leggere e tempo di risposta visibile'],[10,'Scheda Tu vuota: riparazione dei dati salvati'],[9,'Deploy su Render corretto'],[8,'Installazione sul telefono'],[7,'Nuova barra inferiore, Incolla token, parole cancellabili, correzione di due blocchi'],[6,'Ripresa della conversazione, backup dei progressi, storico versioni'],[5,'Personaggio animato, scena inventata, obiettivo di oggi'],[4,'Campo token in cima con conferma'],[3,'Resoconto, ripasso a intervalli, percorsi, scelta voce'],[2,'Nuova grafica, missioni, Aiutami, Ripetila'],[1,'Prima versione per GitHub Pages']];
+const VERS=[[21.1,'SRS approfondito: intervalli 1-2-4-7-14-30, Ancora no soft, Bene/Facile, stats oggi/nuove/in corso/imparate'],[21,'Errori in SRS, memoria più lunga + fatti personali, velocità voce, timeline 7 giorni, nuove lezioni, empty state e offline migliorati'],[20,'Livello Groq portato da v12: voce naturale, riconoscimento Whisper con ripiego sul telefono, Ripetila con “ho sentito”, dialoghi di Ascolto a due voci'],[15,'Risposte dalla corsia veloce e secondo tentativo automatico se la rete cade'],[14,'Pagina Lezioni ridisegnata con nuove foto'],[13,'Lezioni con card fotografiche e avanzamento'],[12,'Nuova grafica homepage e chat con card fotografiche, avatar Neura, chip rapidi e sfera vocale viola'],[11,'Risposte più leggere e tempo di risposta visibile'],[10,'Scheda Tu vuota: riparazione dei dati salvati'],[9,'Deploy su Render corretto'],[8,'Installazione sul telefono'],[7,'Nuova barra inferiore, Incolla token, parole cancellabili, correzione di due blocchi'],[6,'Ripresa della conversazione, backup dei progressi, storico versioni'],[5,'Personaggio animato, scena inventata, obiettivo di oggi'],[4,'Campo token in cima con conferma'],[3,'Resoconto, ripasso a intervalli, percorsi, scelta voce'],[2,'Nuova grafica, missioni, Aiutami, Ripetila'],[1,'Prima versione per GitHub Pages']];
 function extras(){const p=S.perf;if(p)$('#v3 h1').insertAdjacentHTML('afterend','<div class="card"><b>Ultima risposta: '+esc(p.s)+' s</b><small>Motore: '+esc((p.provider?p.provider+' · ':'')+p.model)+'</small>'+(p.failed||[]).map(x=>'<small>Fallito prima: '+esc(String(x).slice(0,140))+'</small>').join('')+'</div>');$('#v3').insertAdjacentHTML('beforeend','<br><br><div class="card"><b>Backup</b><small>Parole, correzioni e progressi. Il token non è incluso.</small><div class="tools"><button id="exp">Scarica backup</button><button id="expw" type="button">Esporta lista parole</button><label for="imp" style="min-height:44px;padding:10px 14px;border-radius:16px;background:var(--soft);font-size:14px">Importa backup</label><input id="imp" type="file" accept=".json,application/json" hidden></div><small id="bks" role="status"></small></div><details class="card"><summary style="min-height:44px"><b>Versioni</b></summary>'+VERS.map(v=>'<p><b>Versione '+v[0]+'</b><small>'+(v[0]>6?17:16)+' dicembre 2026 · '+v[1]+'</small></p>').join('')+'</details>');
 $('#exp').onclick=()=>{const {token,...d}=S,a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.download='neura-backup-'+today()+'.json';a.click()};
 $('#expw').onclick=()=>{
@@ -650,6 +723,8 @@ addEventListener('appinstalled',()=>{prompt_=null;document.querySelectorAll('.in
 document.addEventListener('click',async e=>{if(e.target.dataset.install&&prompt_){const p=prompt_;prompt_=null;p.prompt();await p.userChoice;installCard()}else if(e.target.closest('#nav button,#back,[data-end]'))setTimeout(installCard)});
 installCard();if(!S.token)go(3);
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+
+
 
 
 
