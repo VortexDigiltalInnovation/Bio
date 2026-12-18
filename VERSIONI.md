@@ -1,4 +1,5 @@
 # NEURA · versioni
+- 20: livello Groq dalla v12 — voce naturale e riconoscimento Whisper tramite il worker (ripiego automatico sul telefono), Ripetila con “ho sentito”, dialoghi di Ascolto a due voci, impostazioni Voce e microfono, motore mostrato in Tu
 - 19.2: UX fine — toast animati, accessibilità (aria/live), micro-copy più chiara
 - 19.1: Fix Ascolto (handler eventi), cache SW aggiornata, package 19.1
 - 19: Ascolto & Continuità (Step 4) — dialoghi con comprensione, streak reale, obiettivo 5/10/20, export parole leggibile
