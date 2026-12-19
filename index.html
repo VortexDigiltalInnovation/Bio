@@ -79,11 +79,17 @@
         .shell { display: flex; flex-direction: column; min-height: 100vh; }
         .sidebar { display: none; }
         .topbar-mobile {
-            display: none !important;
+            position: sticky; top: 0; z-index: 25;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
+            background: var(--panel-strong);
+            backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 10px 28px -16px rgba(0,0,0,0.75);
         }
         @media (display-mode: standalone), (display-mode: fullscreen) {
-            .topbar-mobile { display: none !important; }
-            .main { padding-top: calc(14px + env(safe-area-inset-top, 0px)) !important; }
+            .topbar-mobile { padding-top: calc(12px + env(safe-area-inset-top, 0px)); }
+            .main { padding-top: 14px !important; }
         }
         .main { flex: 1; padding: calc(14px + env(safe-area-inset-top, 0px)) 14px 108px; width: 100%; }
         .container { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
@@ -98,7 +104,7 @@
         }
         @media (min-width: 860px) {
             .shell { flex-direction: row; }
-            .topbar-mobile, .bottom-nav { display: none !important; }
+            .topbar-mobile, .bottom-nav, .bottom-nav-toggle { display: none !important; }
             .sidebar {
                 display: flex; flex-direction: column; position: fixed; top: 14px; bottom: 14px; left: 14px; width: 268px; z-index: 30;
                 border-radius: 24px;
@@ -488,6 +494,7 @@
             <nav id="desktop-nav" style="flex:1;padding:12px;" class="stack"></nav>
             <div style="padding:12px;border-top:1px solid var(--border-subtle);" class="stack">
                 <button type="button" id="pwa-install-btn" class="btn btn-accent font-mono hidden" onclick="triggerPwaInstall()">⬇️ Installa App</button>
+                <button type="button" class="btn font-mono" onclick="openQuickStart(3)">📖 Guida PWA &amp; Uso</button>
                 <button type="button" class="btn font-mono" onclick="window.print()">🖨️ Stampa / PDF</button>
                 <button type="button" class="btn font-mono row" onclick="toggleTheme()">
                     <span id="theme-lbl-d">☀️ Cryo-Glass Light</span>
@@ -498,18 +505,22 @@
 
         <!-- HEADER MOBILE -->
         <header class="topbar-mobile no-print">
-            <div class="row-gap">
-                <div class="logo-orb font-mono" style="width:36px;height:36px;font-size:13px;"><img src="./icon-192.png" alt="Bio logo" /></div>
+            <div class="row-gap" style="gap:8px;">
+                <div class="logo-orb font-mono" style="width:34px;height:34px;font-size:12px;"><img src="./icon-192.png" alt="Bio logo" /></div>
                 <div>
-                    <div style="font-size:14px;font-weight:800;display:flex;align-items:center;gap:4px;">Piano Invernale <span class="ver-tag font-mono" style="margin-left:0;">v3.6</span><span id="net-dot-m" style="color:var(--accent);">●</span></div>
-                    <div class="muted font-mono" style="font-size:10px;">BIO-OS 2090</div>
+                    <div style="font-size:13px;font-weight:800;display:flex;align-items:center;gap:5px;">
+                        <span>Piano Invernale</span>
+                        <span class="ver-tag font-mono" style="margin-left:0;">v3.6</span>
+                        <span id="net-dot-m" style="color:var(--accent);">●</span>
+                    </div>
+                    <div class="muted font-mono" style="font-size:10px;">BIO-OS 2090 · AUDIT</div>
                 </div>
             </div>
-            <div class="row-gap">
-                <button type="button" class="btn font-mono" style="padding:6px 11px;" onclick="openQuickStart()">⚡ Avvio</button>
-                <button type="button" class="btn font-mono" style="padding:6px 11px;" onclick="openPalette()">⌘K</button>
-                <button type="button" class="btn icon-btn" onclick="window.print()" aria-label="Stampa">🖨️</button>
-                <button type="button" class="btn btn-accent icon-btn" id="theme-btn-m" onclick="toggleTheme()" aria-label="Tema">☀️</button>
+            <div class="row-gap" style="gap:5px;">
+                <button type="button" class="btn font-mono" style="padding:5px 9px;font-size:11px;" onclick="openQuickStart(3)">📖 Guida</button>
+                <button type="button" class="btn font-mono" style="padding:5px 9px;font-size:11px;" onclick="openQuickStart(1)">⚡</button>
+                <button type="button" class="btn icon-btn" style="width:32px;height:32px;" onclick="window.print()" aria-label="Stampa">🖨️</button>
+                <button type="button" class="btn btn-accent icon-btn" style="width:32px;height:32px;" id="theme-btn-m" onclick="toggleTheme()" aria-label="Tema">☀️</button>
             </div>
         </header>
 
@@ -2307,7 +2318,7 @@ NON sei un medico, dietologo o biologo nutrizionista abilitato: non fai diagnosi
         });
 
         window.addEventListener('DOMContentLoaded', () => {
-            document.querySelectorAll('.topbar-mobile').forEach(el => el.classList.add('hidden'));
+            // topbar-mobile visible on mobile with version & guide
             setTimeout(refreshInstallPromptUI, 250);
         });
 
