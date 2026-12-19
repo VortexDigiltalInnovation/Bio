@@ -1,12 +1,12 @@
 {
- "name": "NEURA \u2014 AI English Tutor",
+ "name": "NEURA — AI English Tutor",
  "short_name": "NEURA",
- "description": "Tutor di inglese AI per italofoni. Lezioni A0\u2013C1, drill, quiz, conversazione, SRS e feedback intelligente.",
+ "description": "Tutor di inglese AI per italofoni. Lezioni A0–C1, drill, quiz, conversazione, SRS e feedback intelligente.",
  "start_url": "./index.html",
  "display": "standalone",
  "orientation": "portrait-primary",
- "background_color": "#05070f",
- "theme_color": "#05070f",
+ "background_color": "#14110D",
+ "theme_color": "#14110D",
  "lang": "it",
  "categories": [
   "education",
@@ -32,7 +32,7 @@
    "purpose": "maskable"
   }
  ],
- "version": "21.7.0",
+ "version": "22.2.0",
  "id": "./",
  "scope": "./"
 }

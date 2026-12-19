@@ -1,4 +1,4 @@
-const CACHE = 'neura-pages-21.7';
+const CACHE = 'neura-pages-22.2';
 const PRECACHE = [
   './',
   './index.html',
@@ -6,17 +6,17 @@ const PRECACHE = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable.png',
-  './assets/avatar_neura.png',
-  './assets/card_due_chiacchiere.png',
-  './assets/card_stazione.png',
-  './assets/card_aeroporto.png',
-  './assets/card_ristorante.png',
-  './assets/card_hotel.png',
-  './assets/card_grammatica.jpg',
-  './assets/card_viaggi.jpg',
-  './assets/card_lavoro.jpg',
-  './assets/card_quotidiano.jpg',
-  './assets/card_esami.jpg'
+  './assets/avatar_neura.webp',
+  './assets/card_due_chiacchiere.webp',
+  './assets/card_stazione.webp',
+  './assets/card_aeroporto.webp',
+  './assets/card_ristorante.webp',
+  './assets/card_hotel.webp',
+  './assets/card_grammatica.webp',
+  './assets/card_viaggi.webp',
+  './assets/card_lavoro.webp',
+  './assets/card_quotidiano.webp',
+  './assets/card_esami.webp'
 ];
 
 self.addEventListener('install', (e) => {

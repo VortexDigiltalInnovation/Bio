@@ -1,4 +1,7 @@
 # NEURA · versioni
+- 22.2: Un solo file — npm run build crea dist/index.html con immagini, icone e manifest incorporati; immagini in WebP (da 950 a 280 KB); service worker opzionale
+- 22.1: Trappole italiano→inglese — trappola del giorno in Home, allenamento da 5, 46 falsi amici e calchi, errori nel Ripasso, categorie false_friend/calque nelle correzioni, NEURA dà occasioni per usare le parole sbagliate più spesso
+- 22.0: Nuova identità — carta e inchiostro con rosso pomodoro e verde basilico, inglese in serif e italiano in sans, correzioni a penna rossa, logo (N di nodi) e icone nuove, sfera vocale con onde, Home con le scene in primo piano e la settimana dentro l'obiettivo
 - 21.7: Ripasso (max 10 parole nuove al giorno, carte sbagliate in fondo alla coda, IT→EN dal livello 3), storage persistente e promemoria backup, server con compressione/cache/CSP, service worker corretto, toast senza innerHTML, summary valido
 - 21.6: Voce più reattiva — il TTS parte al primo pezzo senza aspettare gli altri (con ripiego sul telefono per il resto se un pezzo fallisce), prefetch della battuta successiva nei dialoghi di Ascolto
 - 21.5: Errori → lezioni → ripasso — categoria dell'errore in ogni correzione, "Da rinforzare" in Tu, lezione consigliata in Home, errori dei quiz nel Ripasso, max_tokens 600
