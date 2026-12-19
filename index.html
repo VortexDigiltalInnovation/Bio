@@ -574,6 +574,10 @@ $('#back').onclick=()=>{if(!ses.n||ses.done||busy)return go(0);stop();ses.done=t
   summary+=(ses.fix.length?'<br><br>Da rivedere:<br>'+ses.fix.slice(-3).map(esc).join('<br>'):'<br>Nessuna correzione questa volta. Ottimo.');
   summary+='<div class="tools"><button data-end="1">Torna alla home</button></div>';
   add(summary,'b it');
+  // v22.3: consiglio dell'allenatore scritto dall'AI sulla sessione appena finita
+  if(S.token&&ses.n>=2){const box=add('<span class="mute">NEURA prepara un consiglio…</span>','b it'),mine=ses,L=S.lang==='it'?'Italian':'English',
+    said=hist.filter(m=>m.role==='user').map(m=>m.content).slice(-10).join(' | ').slice(0,900);
+    quick('You are an English coach for an Italian learner (level '+S.level+'). Read what the learner said in a practice conversation and the corrections made. Reply in '+L+'. JSON only: {"good":"one specific thing they did well, one sentence","focus":"the single most useful thing to work on next, one sentence with a short English example","next":"one concrete 5-minute exercise for tomorrow, one sentence"}','Learner said: '+said+'\nCorrections: '+(ses.fix.slice(-5).join(' | ')||'none')).then(j=>{if(mine!==ses||!box.isConnected)return;const t=k=>esc(String(j[k]||'').slice(0,300));if(!t('good')&&!t('focus'))throw 0;box.innerHTML='<b>Il consiglio di NEURA</b><br>👍 '+t('good')+'<br><br>🎯 '+t('focus')+'<br><br>📅 '+t('next')}).catch(()=>{if(box.isConnected)box.remove()})}
 };$('#goals').onclick=e=>{const b=e.target.closest('[data-starter]');if(!b||busy)return;stop();$('#type').classList.add('on');$('#tx').value=b.dataset.starter;$('#tx').focus()};
 $('#kb').onclick=()=>{stop();$('#type').classList.toggle('on')};
 $('#help').onclick=async()=>{const box=$('#hints'),mine=ses,last=[...hist].reverse().find(m=>m.role==='assistant');box.innerHTML='<div class="sk"></div>';let h;
