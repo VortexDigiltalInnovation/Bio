@@ -79,15 +79,13 @@
         .shell { display: flex; flex-direction: column; min-height: 100vh; }
         .sidebar { display: none; }
         .topbar-mobile {
-            position: sticky; top: 0; z-index: 30;
-            display: flex; align-items: center; justify-content: space-between; gap: 8px;
-            padding: 12px 14px;
-            background: var(--panel-strong);
-            backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-            border-bottom: 1px solid var(--border);
-            box-shadow: 0 8px 26px -18px rgba(0,0,0,0.8);
+            display: none !important;
         }
-        .main { flex: 1; padding: 14px 14px 108px; width: 100%; }
+        @media (display-mode: standalone), (display-mode: fullscreen) {
+            .topbar-mobile { display: none !important; }
+            .main { padding-top: calc(14px + env(safe-area-inset-top, 0px)) !important; }
+        }
+        .main { flex: 1; padding: calc(14px + env(safe-area-inset-top, 0px)) 14px 108px; width: 100%; }
         .container { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
         .bottom-nav {
             position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 30;
@@ -2245,6 +2243,7 @@ NON sei un medico, dietologo o biologo nutrizionista abilitato: non fai diagnosi
         });
 
         window.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.topbar-mobile').forEach(el => el.classList.add('hidden'));
             setTimeout(refreshInstallPromptUI, 250);
         });
 
