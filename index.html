@@ -2,7 +2,7 @@
 <html lang="it" class="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Bio — Piano Invernale</title>
     <meta name="theme-color" content="#0b191c" />
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -36,7 +36,27 @@
             --grid: rgba(212, 168, 92, 0.055);
             --glow: 0 0 22px rgba(224, 168, 86, 0.18);
             --glow-strong: 0 0 18px rgba(232, 188, 110, 0.38);
-            --radius: 22px;
+            --radius: 18px;
+            --radius-lg: 22px;
+            --space-1: 4px;
+            --space-2: 8px;
+            --space-3: 12px;
+            --space-4: 16px;
+            --space-5: 20px;
+            --pad-x: max(6px, env(safe-area-inset-left, 0px));
+            --pad-x-r: max(6px, env(safe-area-inset-right, 0px));
+            --touch: 44px;
+            --fs-xs: 10px;
+            --fs-sm: 12px;
+            --fs-md: 14px;
+            --fs-lg: 16px;
+            --fs-xl: 18px;
+        }
+        @media (min-width: 400px) {
+            :root { --radius: 20px; --pad-x: max(8px, env(safe-area-inset-left, 0px)); --pad-x-r: max(8px, env(safe-area-inset-right, 0px)); }
+        }
+        @media (min-width: 640px) {
+            :root { --radius: 22px; --fs-sm: 12.5px; --fs-md: 14.5px; --fs-lg: 17px; --fs-xl: 20px; }
         }
         html:not(.dark) {
             --bg: #f4f1ea;
@@ -60,6 +80,9 @@
 
         html, body {
             margin: 0; padding: 0; min-height: 100vh;
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
             background-color: var(--bg);
             color: var(--text);
             font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -77,28 +100,52 @@
         .hidden { display: none !important; }
         .muted { color: var(--muted); }
 
-        /* === LAYOUT SHELL === */
-        .shell { display: flex; flex-direction: column; min-height: 100vh; }
+        /* === LAYOUT SHELL (full-bleed mobile) === */
+        .shell { display: flex; flex-direction: column; min-height: 100vh; width: 100%; max-width: 100vw; overflow-x: hidden; }
         .sidebar { display: none; }
         .topbar-mobile {
             position: sticky; top: 0; z-index: 25;
             display: flex; align-items: center; justify-content: space-between;
-            padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
+            padding: calc(10px + env(safe-area-inset-top, 0px)) max(8px, env(safe-area-inset-right, 0px)) 10px max(8px, env(safe-area-inset-left, 0px));
             background: var(--panel-strong);
             backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
             border-bottom: 1px solid var(--border);
             box-shadow: 0 10px 28px -16px rgba(0,0,0,0.75);
+            width: 100%;
         }
         @media (display-mode: standalone), (display-mode: fullscreen) {
             .topbar-mobile { padding-top: calc(12px + env(safe-area-inset-top, 0px)); }
-            .main { padding-top: 14px !important; }
+            .main { padding-top: 10px !important; }
         }
-        .main { flex: 1; padding: calc(14px + env(safe-area-inset-top, 0px)) 14px 108px; width: 100%; }
-        .container { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+        /* Mobile: almost edge-to-edge — only safe-area + 6px */
+        .main {
+            flex: 1;
+            width: 100%;
+            max-width: 100%;
+            padding:
+                calc(10px + env(safe-area-inset-top, 0px))
+                max(6px, env(safe-area-inset-right, 0px))
+                calc(96px + env(safe-area-inset-bottom, 0px))
+                max(6px, env(safe-area-inset-left, 0px));
+            box-sizing: border-box;
+        }
+        .container {
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-sizing: border-box;
+        }
         .bottom-nav {
-            position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 30;
+            position: fixed;
+            left: max(6px, env(safe-area-inset-left, 0px));
+            right: max(6px, env(safe-area-inset-right, 0px));
+            bottom: max(6px, env(safe-area-inset-bottom, 0px));
+            z-index: 30;
             display: flex; justify-content: space-around; align-items: center;
-            padding: 6px 6px; border-radius: 22px;
+            padding: 6px 4px; border-radius: 22px;
             background: var(--panel-strong);
             backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
             border: 1px solid var(--border-strong);
@@ -115,7 +162,8 @@
                 border: 1px solid var(--border);
                 box-shadow: 0 18px 40px -20px rgba(0,0,0,0.8), var(--glow);
             }
-            .main { padding: 20px 26px 48px 306px; }
+            .main { padding: 20px 26px 48px 306px; max-width: none; }
+            .container { max-width: 1120px; margin: 0 auto; gap: 14px; }
         }
 
 
@@ -199,7 +247,11 @@
             backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
             border: 1px solid var(--border);
             border-radius: var(--radius);
-            padding: 16px;
+            padding: var(--space-3);
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
+            min-width: 0;
             box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 14px 32px -20px rgba(0,0,0,0.75);
         }
         @media (min-width: 640px) { .panel { padding: 20px; } }
@@ -240,11 +292,22 @@
         .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
         .row-gap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
         .stack { display: flex; flex-direction: column; gap: 12px; }
-        .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
-        .grid-3 { display: grid; grid-template-columns: 1fr; gap: 12px; }
-        @media (min-width: 720px) {
+        .grid-2, .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-3);
+            width: 100%;
+            min-width: 0;
+        }
+        @media (min-width: 520px) {
             .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (min-width: 720px) {
             .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        @media (min-width: 980px) {
+            .grid-2 { gap: var(--space-4); }
+            .grid-3 { gap: var(--space-4); }
         }
 
         /* === CONTROLLI, BOTTONI & PILL === */
@@ -375,6 +438,199 @@
             box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.35);
         }
 
+        /* === RESPONSIVE SYSTEM === */
+        .row, .row-gap, .stack, .panel, .container, .main, .shell { min-width: 0; }
+        .row { gap: var(--space-2); }
+        .stack { gap: var(--space-3); }
+
+        /* Protocol / control clusters: full width stack on narrow phones */
+        .controls-cluster {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+            width: 100%;
+        }
+        .controls-cluster > .input,
+        .controls-cluster > select.input {
+            flex: 1 1 100%;
+            min-width: 0;
+            width: 100%;
+            max-width: 100%;
+        }
+        @media (min-width: 420px) {
+            .controls-cluster > .input,
+            .controls-cluster > select.input {
+                flex: 1 1 auto;
+                width: auto;
+            }
+        }
+
+        /* Diet selector always usable */
+        #diet-selector, select.input {
+            max-width: 100%;
+            min-width: 0;
+        }
+        @media (max-width: 419px) {
+            #diet-selector { width: 100%; border-radius: 14px; }
+            .pill-group { width: 100%; justify-content: stretch; }
+            .pill-group .pill-btn { flex: 1; text-align: center; min-height: 40px; }
+            .row-gap > .btn { flex: 1 1 auto; }
+        }
+
+        /* Touch-friendly bottom nav */
+        .mob-nav-btn {
+            min-height: var(--touch);
+            min-width: 0;
+            padding: 8px 2px;
+            font-size: clamp(9px, 2.6vw, 11px);
+        }
+        .mob-nav-btn .nav-ico { font-size: clamp(14px, 4vw, 18px); line-height: 1; }
+
+        /* Topbar: prevent overflow of title + actions */
+        .topbar-mobile {
+            gap: 8px;
+            min-height: 52px;
+        }
+        .topbar-mobile .row-gap { flex-shrink: 1; min-width: 0; }
+        .topbar-mobile h1, .topbar-mobile .font-mono {
+            overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        }
+
+        /* Bento / KPI rings scale down on very small screens */
+        @media (max-width: 380px) {
+            .bento-ring-wrap { width: 112px; height: 112px; }
+            .bento-freq-row { grid-template-columns: 72px 1fr 36px; gap: 6px; font-size: 11px; }
+            .panel { padding: 10px; border-radius: 16px; }
+            .btn { padding: 8px 10px; font-size: 11px; }
+        }
+
+        @media (min-width: 381px) and (max-width: 519px) {
+            .bento-ring-wrap { width: 124px; height: 124px; }
+        }
+
+        /* Intermediate tablet: 2-col bento earlier */
+        @media (min-width: 560px) {
+            .bento-hero { grid-template-columns: 140px 1fr; gap: 16px; }
+        }
+        @media (min-width: 680px) {
+            .bento-hero { grid-template-columns: 168px 1fr; gap: 22px; }
+        }
+
+        /* Day strip: edge fade + full width */
+        .day-strip {
+            width: 100%;
+            gap: 6px;
+            margin: 0 calc(-1 * var(--space-1));
+            padding: 2px var(--space-1) 6px;
+            -webkit-overflow-scrolling: touch;
+            scroll-snap-type: x proximity;
+        }
+        .day-chip {
+            scroll-snap-align: start;
+            min-height: 40px;
+            padding: 8px 14px;
+        }
+        @media (max-width: 380px) {
+            .day-chip { padding: 8px 12px; font-size: 11px; }
+        }
+
+        /* Tables: horizontal scroll shell on small screens */
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border-radius: var(--radius);
+            margin: 0;
+        }
+        .table-scroll table {
+            min-width: 560px;
+        }
+        @media (max-width: 519px) {
+            table { font-size: 12px; }
+            th, td { padding: 10px 10px; }
+        }
+
+        /* Modals → bottom sheet on mobile */
+        .modal {
+            padding: 0;
+            align-items: flex-end;
+            justify-content: center;
+        }
+        .modal-card {
+            width: 100%;
+            max-width: 100%;
+            max-height: min(92vh, 100%);
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+            margin: 0;
+            padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        }
+        @media (min-width: 560px) {
+            .modal {
+                padding: 16px;
+                align-items: center;
+            }
+            .modal-card {
+                max-width: 540px;
+                border-radius: var(--radius-lg);
+                margin: auto;
+                padding-bottom: 0;
+            }
+        }
+
+        /* IF window inputs: wrap cleanly */
+        #if-168-inputs, #if-box .row-gap {
+            width: 100%;
+        }
+        #if-168-inputs label {
+            display: inline-flex; align-items: center; gap: 6px;
+            flex: 1 1 auto; min-width: 0;
+        }
+        #if-168-inputs input[type="time"] {
+            min-width: 0;
+            flex: 1;
+            max-width: 100%;
+        }
+
+        /* Long text / coach alerts */
+        .coach-alert, .muted, p {
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        /* Landscape phones: reduce vertical chrome */
+        @media (max-height: 480px) and (orientation: landscape) {
+            .topbar-mobile { padding-top: 6px; padding-bottom: 6px; min-height: 0; }
+            .main { padding-top: 8px; padding-bottom: 72px; }
+            .bottom-nav { padding: 4px; }
+            .mob-nav-btn { min-height: 36px; padding: 4px 2px; }
+            .bento-ring-wrap { width: 96px; height: 96px; }
+        }
+
+        /* Large phones / small tablets */
+        @media (min-width: 600px) and (max-width: 859px) {
+            .main {
+                padding-left: max(12px, env(safe-area-inset-left, 0px));
+                padding-right: max(12px, env(safe-area-inset-right, 0px));
+            }
+            .container { gap: 14px; }
+            .panel { padding: 16px; }
+        }
+
+        /* Desktop refinements */
+        @media (min-width: 860px) {
+            :root { --radius: 22px; }
+            .panel { border-radius: var(--radius-lg); }
+        }
+        @media (min-width: 1200px) {
+            .container { max-width: 1180px; }
+        }
+
+        /* Prefer reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
         /* === TABELLA SETTIMANALE === */
         table { width: 100%; border-collapse: collapse; font-size: 13px; }
         th {
@@ -472,7 +728,7 @@
 </head>
 <body>
     <div id="diag-banner" class="hidden" role="alert"></div>
-    <div id="sw-update-banner" class="hidden no-print" role="status" style="position:fixed;left:12px;right:12px;bottom:76px;z-index:120;max-width:520px;margin:0 auto;padding:12px 14px;border-radius:14px;border:1px solid var(--border-strong);background:linear-gradient(135deg,rgba(224,168,86,0.18),rgba(18,43,48,0.95));backdrop-filter:blur(12px);box-shadow:0 12px 32px rgba(0,0,0,0.45);display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+    <div id="sw-update-banner" class="hidden no-print" role="status" style="position:fixed;left:max(6px,env(safe-area-inset-left,0px));right:max(6px,env(safe-area-inset-right,0px));bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:120;max-width:520px;margin:0 auto;padding:12px 14px;border-radius:14px;border:1px solid var(--border-strong);background:linear-gradient(135deg,rgba(224,168,86,0.18),rgba(18,43,48,0.95));backdrop-filter:blur(12px);box-shadow:0 12px 32px rgba(0,0,0,0.45);display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
         <div class="stack" style="gap:2px;min-width:180px;">
             <div class="font-mono" style="font-size:12px;font-weight:800;color:var(--accent);">Aggiornamento disponibile</div>
             <div class="muted" style="font-size:12px;">Nuova versione di Bio pronta. Ricarica per attivarla.</div>
@@ -497,7 +753,7 @@
                     <div>
                         <div class="row-gap" style="gap:4px;align-items:baseline;">
                             <h1 style="font-size:16px;font-weight:800;">Piano Invernale</h1>
-                            <span class="ver-tag font-mono">v3.7</span>
+                            <span class="ver-tag font-mono">v3.7.1</span>
                         </div>
                         <div class="muted font-mono" style="font-size:11px;">BIO-OS 2090 · AUDIT</div>
                     </div>
@@ -522,7 +778,7 @@
                 <div>
                     <div style="font-size:13px;font-weight:800;display:flex;align-items:center;gap:5px;">
                         <span>Piano Invernale</span>
-                        <span class="ver-tag font-mono" style="margin-left:0;">v3.7</span>
+                        <span class="ver-tag font-mono" style="margin-left:0;">v3.7.1</span>
                         <span id="net-dot-m" style="color:var(--accent);">●</span>
                     </div>
                     <div class="muted font-mono" style="font-size:10px;">BIO-OS 2090 · AUDIT</div>
@@ -569,9 +825,9 @@
 
                 <!-- BARRA PROTOCOLLI SCIENTIFICI + COACH & ERRORI -->
                 <div class="panel no-print stack">
-                    <div class="row">
-                        <div class="row-gap">
-                            <span class="muted font-mono" style="font-size:11px;text-transform:uppercase;">Protocollo:</span>
+                    <div class="stack" style="gap:10px;">
+                        <div class="muted font-mono" style="font-size:11px;text-transform:uppercase;">Protocollo:</div>
+                        <div class="controls-cluster">
                             <select id="diet-selector" class="input font-mono" onchange="setDietMode(this.value)">
                                 <option value="standard">standard (Base Invernale)</option>
                                 <option value="vegetariana">vegetariana (Ovo-Lacto)</option>
@@ -579,27 +835,27 @@
                                 <option value="if_5_2">if_5_2 (Digiuno 5:2)</option>
                                 <option value="veg_if_16_8">veg_if_16_8 (Vegetariana + 16:8)</option>
                             </select>
-                            <div class="pill-group">
+                            <div class="pill-group" style="flex:1 1 auto;">
                                 <button type="button" id="goal-dimagrimento" class="pill-btn" onclick="setGoal('dimagrimento')">Dimagrimento</button>
                                 <button type="button" id="goal-mantenimento" class="pill-btn" onclick="setGoal('mantenimento')">Mantenimento</button>
                             </div>
-                        </div>
-                        <div class="row-gap">
-                            <button type="button" id="btn-view-day" class="btn font-mono" onclick="setPlanView('day')">Giorno</button>
-                            <button type="button" id="btn-view-week" class="btn font-mono" onclick="setPlanView('week')">Griglia 7 gg</button>
+                            <div class="row-gap" style="flex:1 1 auto; justify-content:flex-end;">
+                                <button type="button" id="btn-view-day" class="btn font-mono" onclick="setPlanView('day')">Giorno</button>
+                                <button type="button" id="btn-view-week" class="btn font-mono" onclick="setPlanView('week')">Griglia 7 gg</button>
+                            </div>
                         </div>
                     </div>
 
                     <!-- Pannello IF 16:8 / 5:2 -->
-                    <div id="if-control-box" class="hidden stack" style="padding:12px 14px;border-radius:16px;border:1px solid var(--border);background:rgba(2,10,8,0.38);">
-                        <div class="row">
+                    <div id="if-control-box" class="hidden stack" style="padding:12px;border-radius:16px;border:1px solid var(--border);background:rgba(2,10,8,0.38);">
+                        <div class="row" style="align-items:flex-start;">
                             <div class="row-gap font-mono" style="font-size:12px;">
                                 <span id="if-status-badge" class="badge badge-pesce">IF LIVE</span>
-                                <strong id="if-live-timer" style="color:var(--accent);">--:--:--</strong>
+                                <strong id="if-live-timer" style="color:var(--accent); font-size:clamp(14px,4vw,18px);">--:--:--</strong>
                             </div>
-                            <div id="if-168-inputs" class="row-gap font-mono" style="font-size:11px;">
-                                <label>Inizio <input type="time" id="if-start" class="input" style="width:auto;padding:4px 10px;" onchange="updateIfWindow()"></label>
-                                <label>Fine <input type="time" id="if-end" class="input" style="width:auto;padding:4px 10px;" onchange="updateIfWindow()"></label>
+                            <div id="if-168-inputs" class="row-gap font-mono" style="font-size:11px; width:100%; justify-content:flex-end;">
+                                <label>Inizio <input type="time" id="if-start" class="input" style="width:auto;min-width:7.5rem;padding:6px 10px;" onchange="updateIfWindow()"></label>
+                                <label>Fine <input type="time" id="if-end" class="input" style="width:auto;min-width:7.5rem;padding:6px 10px;" onchange="updateIfWindow()"></label>
                             </div>
                         </div>
                         <div class="muted font-mono" style="font-size:11px;">💧 Idratazione finestra digiuno: acqua, tè/caffè amari, elettroliti (no calorie).</div>
@@ -708,8 +964,8 @@
                     </div>
 
                     <div id="plan-week-view" class="hidden panel" style="padding:0;overflow:hidden;">
-                        <div style="overflow-x:auto;">
-                            <table>
+                        <div class="table-scroll">
+                            <table style="min-width:560px;">
                                 <thead>
                                     <tr>
                                         <th style="width:76px;">Giorno</th>
@@ -1097,7 +1353,7 @@
     <div id="toast" class="hidden"></div>
 
     <script>
-        const APP_VERSION = "v3.7";
+        const APP_VERSION = "v3.7.1";
         const PRO_STORAGE_KEY = "piano_invernale_pro_v1";
         let qsCurrentStep = 1;
 

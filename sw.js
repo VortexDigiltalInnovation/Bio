@@ -4,7 +4,7 @@
  * - Update UX: postMessage BIO_SW_UPDATE / BIO_SW_ACTIVATED
  * - App can send { type: 'SKIP_WAITING' } after user confirms
  */
-const CACHE_NAME = 'bio-pwa-v3.7';
+const CACHE_NAME = 'bio-pwa-v3.7.1';
 const PRECACHE = [
   './',
   './index.html',
