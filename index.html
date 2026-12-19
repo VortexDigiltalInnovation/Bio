@@ -110,6 +110,67 @@
             .main { padding: 20px 26px 48px 306px; }
         }
 
+
+        /* === BARRA INFERIORE A SCOMPARSA === */
+        .bottom-nav {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+            will-change: transform, opacity;
+        }
+        .bottom-nav.collapsed {
+            transform: translateY(calc(100% + 22px));
+            opacity: 0;
+            pointer-events: none;
+        }
+        .bottom-nav-toggle {
+            position: fixed;
+            right: 14px;
+            bottom: 14px;
+            z-index: 35;
+            display: none;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 14px;
+            border-radius: 999px;
+            background: var(--panel-strong);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--border-strong);
+            color: var(--accent);
+            font-size: 11px;
+            font-weight: 800;
+            box-shadow: 0 12px 28px -8px rgba(0,0,0,0.75), var(--glow);
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        .bottom-nav-toggle.visible {
+            display: inline-flex;
+        }
+        .bottom-nav-toggle:active {
+            transform: scale(0.95);
+        }
+        .bottom-nav-collapse-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 8px;
+            margin-left: 2px;
+            border-radius: 14px;
+            border: 1px solid var(--border-subtle);
+            background: rgba(148, 163, 184, 0.08);
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 800;
+            line-height: 1.1;
+            flex-shrink: 0;
+        }
+        .bottom-nav-collapse-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        @media (min-width: 860px) {
+            .bottom-nav-toggle { display: none !important; }
+        }
+
         /* === LOGO BADGE === */
         .logo-orb {
             display: flex; align-items: center; justify-content: center;
@@ -819,6 +880,9 @@
 
         <!-- BOTTOM NAV MOBILE -->
         <nav id="mobile-nav" class="bottom-nav no-print"></nav>
+        <button type="button" id="bottom-nav-toggle" class="bottom-nav-toggle font-mono no-print" onclick="setBottomNavCollapsed(false)" aria-label="Mostra barra inferiore">
+            <span>▲</span><span>Menu</span>
+        </button>
     </div>
 
     <!-- MODALE EDITOR / PIANO B -->
