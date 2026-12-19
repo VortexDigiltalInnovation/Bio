@@ -336,6 +336,8 @@
         @media (min-width: 860px) { #toast { bottom: 24px; } }
 
         @media print {
+
+            #print-summary-header { display: block !important; }
             .sidebar, .topbar-mobile, .bottom-nav, .no-print, .modal, #toast, #diag-banner { display: none !important; }
             html, body { background: #fff !important; color: #0f172a !important; background-image: none !important; }
             .main { padding: 0 !important; }
@@ -391,7 +393,7 @@
                     <div>
                         <div class="row-gap" style="gap:4px;align-items:baseline;">
                             <h1 style="font-size:16px;font-weight:800;">Piano Invernale</h1>
-                            <span class="ver-tag font-mono">v3.2</span>
+                            <span class="ver-tag font-mono">v3.5</span>
                         </div>
                         <div class="muted font-mono" style="font-size:11px;">BIO-OS 2090 · AUDIT</div>
                     </div>
@@ -413,7 +415,7 @@
             <div class="row-gap">
                 <div class="logo-orb font-mono" style="width:36px;height:36px;font-size:13px;">PI</div>
                 <div>
-                    <div style="font-size:14px;font-weight:800;display:flex;align-items:center;gap:4px;">Piano Invernale <span class="ver-tag font-mono" style="margin-left:0;">v3.2</span><span id="net-dot-m" style="color:var(--accent);">●</span></div>
+                    <div style="font-size:14px;font-weight:800;display:flex;align-items:center;gap:4px;">Piano Invernale <span class="ver-tag font-mono" style="margin-left:0;">v3.5</span><span id="net-dot-m" style="color:var(--accent);">●</span></div>
                     <div class="muted font-mono" style="font-size:10px;">BIO-OS 2090</div>
                 </div>
             </div>
@@ -428,6 +430,16 @@
         <!-- MAIN -->
         <main class="main">
             <div class="container">
+            <div id="print-summary-header" class="panel hidden" style="margin-bottom:12px;">
+                <div class="row">
+                    <div>
+                        <h2 style="font-size:18px;font-weight:800;">Piano Invernale — Report Audit</h2>
+                        <div id="print-meta" class="muted font-mono" style="font-size:11px;"></div>
+                    </div>
+                    <span id="print-ver" class="badge font-mono"></span>
+                </div>
+            </div>
+
                 <!-- BARRA PROTOCOLLI SCIENTIFICI + COACH & ERRORI -->
                 <div class="panel no-print stack">
                     <div class="row">
@@ -732,6 +744,17 @@
                     <div class="panel stack no-print">
                         <div class="row">
                             <div>
+                                <h2 style="font-size:15px;font-weight:800;">Verifica Casi Limite &amp; Confronto Protocolli</h2>
+                                <div class="muted font-mono" style="font-size:11px;">Test non distruttivo su combinazioni (es. if_5_2 + vegetariana, veg_if_16_8, EVO)</div>
+                            </div>
+                            <button type="button" class="btn font-mono" onclick="renderEdgeCaseAudit()">🧪 Esegui Test</button>
+                        </div>
+                        <div id="edge-audit-results" class="stack" style="gap:6px;"></div>
+                    </div>
+
+                    <div class="panel stack no-print">
+                        <div class="row">
+                            <div>
                                 <h2 style="font-size:15px;font-weight:800;">Cartella Audit &amp; Backup JSON</h2>
                                 <div class="muted font-mono" style="font-size:11px;">Chiave: piano_invernale_v2 · Export per professionista</div>
                             </div>
@@ -740,6 +763,7 @@
                         <div class="row-gap">
                             <button type="button" class="btn btn-accent font-mono" onclick="exportBackup()">⬇️ Esporta Backup JSON</button>
                             <button type="button" class="btn font-mono" style="border-color:var(--cyan);color:var(--cyan);" onclick="exportClinicalFolder()">🩺 Esporta Cartella Audit</button>
+                            <button type="button" class="btn font-mono" onclick="copyClinicalSummary()">📋 Copia Riepilogo</button>
                             <label class="btn font-mono" style="cursor:pointer;">
                                 ⬆️ Importa JSON
                                 <input type="file" accept="application/json" class="hidden" onchange="importBackup(event)">
@@ -943,7 +967,7 @@
     <div id="toast" class="hidden"></div>
 
     <script>
-        const APP_VERSION = "v3.2";
+        const APP_VERSION = "v3.5";
         const PRO_STORAGE_KEY = "piano_invernale_pro_v1";
         let qsCurrentStep = 1;
 
@@ -1443,6 +1467,10 @@
             }
             if (DIETS[state.dietMode].isVeg) {
                 alerts.push({ cls:'ok', msg:'Checklist Vegetariana: associa ferro non-eme + vitamina C (limone/arance), cura B12, zinco e omega-3.' });
+                const vegNonComp = (state.customGroceries || []).filter(g => !g.checked && /(pollo|tacchino|manzo|maiale|salmone|tonno|sgombro|merluzzo|bresaola|prosciutto)/i.test(g.name || ''));
+                if (vegNonComp.length) {
+                    alerts.push({ cls:'warn', msg:`Spesa Smart: ${vegNonComp.length} voce/i personalizzata/e non coerente/i con protocollo vegetariano.` });
+                }
             }
             if (!alerts.length) {
                 alerts.push({ cls:'ok', msg:'Regia allineata: olio EVO, frequenze e protocollo entro i parametri.' });
@@ -1885,7 +1913,13 @@
                     const parsed = JSON.parse(ev.target.result);
                     const candidate = (parsed && parsed.data && typeof parsed.data === 'object') ? parsed.data : parsed;
                     if (!candidate || typeof candidate !== 'object') throw new Error('Struttura JSON non valida');
+                    if (parsed.schema && !['piano_invernale_v2', 'piano_invernale_pro_audit_v1'].includes(parsed.schema)) {
+                        throw new Error('Schema JSON non riconosciuto: ' + parsed.schema);
+                    }
                     localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+                    if (parsed.proProfile && typeof parsed.proProfile === 'object') {
+                        localStorage.setItem(PRO_STORAGE_KEY, JSON.stringify(parsed.proProfile));
+                    }
                     state = loadState(); saveState(); init(); toast('Backup importato');
                 } catch (err) { showDiag('JSON non valido: ' + err.message); }
             };
@@ -1981,6 +2015,98 @@ NON sei un medico, dietologo o biologo nutrizionista abilitato: non fai diagnosi
             toast('Cartella per il professionista esportata');
         }
 
+        
+        function renderPrintHeader() {
+            const meta = document.getElementById('print-meta');
+            const ver = document.getElementById('print-ver');
+            if (!meta || !ver) return;
+            const done = DAYS.reduce((acc, d) => acc + ['colazione','pranzo','cena'].filter(m => state.completedMeals[`${d}-${m}`]).length, 0);
+            const evoAvg = (DAYS.reduce((acc, d) => acc + (state.evoCount[d] || 0), 0) / 7).toFixed(1);
+            const pro = loadProProfile();
+            const proTxt = (pro.age || pro.weightKg) ? ` · Pro: ${pro.sex} ${pro.age||'-'}a ${pro.weightKg||'-'}kg` : '';
+            const audit = runClinicalAudit();
+            meta.textContent = `Protocollo: ${DIETS[state.dietMode].label} · Goal: ${state.goal} · Audit: ${audit.status} · Aderenza: ${done}/21 · Media EVO: ${evoAvg}/gg${proTxt}`;
+            ver.textContent = APP_VERSION;
+        }
+
+        function copyClinicalSummary() {
+            const pro = loadProProfile();
+            const audit = runClinicalAudit();
+            const done = DAYS.reduce((acc, d) => acc + ['colazione','pranzo','cena'].filter(m => state.completedMeals[`${d}-${m}`]).length, 0);
+            const evoTot = DAYS.reduce((acc, d) => acc + (state.evoCount[d] || 0), 0);
+            const hasMetrics = pro.age && pro.weightKg && pro.heightCm;
+            const bio = hasMetrics ? calcBioMetrics({ sex: pro.sex, age: Number(pro.age), weightKg: Number(pro.weightKg), heightCm: Number(pro.heightCm), laf: Number(pro.laf) || 1.35 }) : null;
+            const lines = [
+                `Piano Invernale (${APP_VERSION}) — Riepilogo Audit`,
+                `Protocollo: ${DIETS[state.dietMode].label} | Obiettivo: ${state.goal}`,
+                `Aderenza: ${done}/21 | Olio EVO 7gg: ${evoTot} cucchiai | Stato Audit: ${audit.status}`,
+                bio ? `Stima BMR/TDEE: ${bio.bmr}/${bio.tdee} kcal | Target: ${bio.targetMin}-${bio.targetMax} kcal | Proteine: ${bio.proteinMinG}-${bio.proteinMaxG} g` : 'Scheda Pro: metriche incomplete',
+                audit.errors.length ? `Errori/Blocchi: ${audit.errors.join('; ')}` : 'Errori/Blocchi: nessuno',
+                audit.warnings.length ? `Avvisi: ${audit.warnings.join('; ')}` : 'Avvisi: nessuno'
+            ];
+            const ta = document.createElement('textarea');
+            ta.value = lines.join('\n');
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); toast('Riepilogo audit copiato'); } catch (_) { toast('Copia non supportata'); }
+            document.body.removeChild(ta);
+        }
+
+
+        function runEdgeCaseAudit() {
+            const cases = [
+                { id:'standard', label:'Standard + Goal', isVeg:false, ifMode:null },
+                { id:'vegetariana', label:'Vegetariana (Ovo-Lacto)', isVeg:true, ifMode:null },
+                { id:'if_16_8', label:'Digiuno 16:8', isVeg:false, ifMode:'16_8' },
+                { id:'if_5_2', label:'Digiuno 5:2', isVeg:false, ifMode:'5_2' },
+                { id:'veg_if_16_8', label:'Vegetariana + 16:8', isVeg:true, ifMode:'16_8' }
+            ];
+            const evoMax = GOAL_TARGETS[state.goal].evoMax;
+            const evoOver = DAYS.filter(d => (state.evoCount[d] || 0) > evoMax);
+            const active52 = Array.isArray(state.if52Days) && state.if52Days.length > 0;
+            const validWindow = /^\d{2}:\d{2}$/.test(state.ifWindow?.start || '') && /^\d{2}:\d{2}$/.test(state.ifWindow?.end || '');
+
+            return cases.map(c => {
+                let adaptedCount = 0;
+                let meatLeak = 0;
+                DAYS.forEach(d => ['colazione','pranzo','cena'].forEach(m => {
+                    const base = PLAN_DATA[d][m];
+                    let cat = base.cat;
+                    if (c.isVeg && (cat === 'pesce' || cat === 'bianca' || cat === 'rossa')) {
+                        cat = 'legumi';
+                        adaptedCount++;
+                    }
+                    if (c.ifMode === '16_8' && m === 'colazione') adaptedCount++;
+                    if (c.ifMode === '5_2' && state.if52Days.includes(d)) adaptedCount++;
+                    if (c.isVeg && (cat === 'pesce' || cat === 'bianca' || cat === 'rossa')) meatLeak++;
+                }));
+                const issues = [];
+                if (meatLeak > 0) issues.push(`residuo proteico animale: ${meatLeak}`);
+                if (c.ifMode === '5_2' && !active52) issues.push('nessun giorno 5:2 selezionato');
+                if (c.ifMode === '16_8' && !validWindow) issues.push('finestra 16:8 non valida');
+                if (evoOver.length) issues.push(`EVO oltre tetto (${evoOver.join(',')})`);
+                return {
+                    id: c.id,
+                    label: c.label,
+                    adaptedCount,
+                    status: issues.length ? 'WARN' : 'PASS',
+                    detail: issues.length ? issues.join(' · ') : `${adaptedCount} adattamenti coerenti · zero perdite`
+                };
+            });
+        }
+
+        function renderEdgeCaseAudit() {
+            const box = document.getElementById('edge-audit-results');
+            if (!box) return;
+            const rows = runEdgeCaseAudit();
+            box.innerHTML = rows.map(r => `
+                <div class="coach-alert ${r.status === 'PASS' ? 'ok' : 'warn'} row font-mono" style="font-size:11px;">
+                    <span><strong>${esc(r.label)}</strong>: ${esc(r.detail)}</span>
+                    <span class="badge">${r.status}</span>
+                </div>
+            `).join('');
+        }
+
         function init() {
             safe(applyTheme, 'Tema');
             safe(updateNet, 'Rete');
@@ -1993,6 +2119,8 @@ NON sei un medico, dietologo o biologo nutrizionista abilitato: non fai diagnosi
             safe(renderGrocery, 'Spesa');
             safe(renderRulesCards, 'Regole');
             safe(renderDiagStats, 'Diag');
+            safe(renderEdgeCaseAudit, 'EdgeAudit');
+            safe(renderPrintHeader, 'PrintHeader');
             clearInterval(window._ifIv);
             window._ifIv = setInterval(()=>safe(tickIfTimer), 1000);
         }
@@ -2012,7 +2140,11 @@ NON sei un medico, dietologo o biologo nutrizionista abilitato: non fai diagnosi
             if (btn) btn.classList.remove('hidden');
         });
         function triggerPwaInstall() {
-            if (!deferredPrompt) return;
+            if (!deferredPrompt) {
+                const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+                toast(isIos ? 'Su iPhone: Condividi → Aggiungi a Home' : 'Usa il menu browser per installare l’app');
+                return;
+            }
             deferredPrompt.prompt();
             deferredPrompt.userChoice.finally(() => {
                 deferredPrompt = null;

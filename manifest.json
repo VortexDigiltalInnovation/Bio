@@ -1,36 +1,20 @@
 {
-  "name": "Bio — Piano Invernale",
+  "name": "Bio \u2014 Piano Invernale",
   "short_name": "Bio",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#050b09",
-  "theme_color": "#34d399",
-  "description": "Piano alimentare settimanale invernale - Bio PWA",
+  "theme_color": "#050b09",
   "icons": [
     {
       "src": "icon-192.png",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "type": "image/png"
     },
     {
       "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "icon-1024.png",
-      "sizes": "1024x1024",
       "type": "image/png"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "Avvio Rapido",
-      "short_name": "Avvio",
-      "url": "./index.html",
-      "description": "Apri la scheda di avvio rapido e info professionali"
     }
   ]
 }
