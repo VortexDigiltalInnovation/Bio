@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="it" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Piano Invernale — Bio-OS 2090</title>
+    <meta name="theme-color" content="#050b09">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Bio-OS 2090">
+    <link rel="manifest" href='data:application/manifest+json,{"name":"Piano Invernale Bio-OS 2090","short_name":"Bio-OS 2090","start_url":".","display":"standalone","background_color":"#050b09","theme_color":"#34d399","description":"Piano alimentare settimanale invernale - Cyber-Botanical HUD"}'>
+
+    <style>
+        /* === DESIGN TOKENS & RESET (UNIFIED CYBER-BOTANICAL BENTO UI) === */
+        *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        :root {
+            --bg: #050b09;
+            --bg-elev: rgba(11, 24, 20, 0.78);
+            --panel: linear-gradient(155deg, rgba(13, 30, 25, 0.88), rgba(7, 17, 14, 0.92));
+            --panel-strong: rgba(6, 14, 11, 0.94);
+            --border: rgba(52, 211, 153, 0.28);
+            --border-strong: rgba(52, 211, 153, 0.48);
+            --border-subtle: rgba(148, 163, 184, 0.16);
+            --text: #e9f7f1;
+            --muted: #8ea99e;
+            --accent: #34d399;
+            --accent-2: #1f7a5a;
+            --cyan: #2dd4bf;
+            --amber: #fbbf24;
+            --rose: #fb7185;
+            --grid: rgba(52, 211, 153, 0.055);
+            --glow: 0 0 22px rgba(52, 211, 153, 0.18);
+            --glow-strong: 0 0 18px rgba(52, 211, 153, 0.36);
+            --radius: 22px;
+        }
+        html:not(.dark) {
+            --bg: #eaf3ef;
+            --bg-elev: rgba(255, 255, 255, 0.82);
+            --panel: linear-gradient(155deg, rgba(255, 255, 255, 0.94), rgba(240, 249, 245, 0.92));
+            --panel-strong: rgba(255, 255, 255, 0.96);
+            --border: rgba(31, 122, 90, 0.24);
+            --border-strong: rgba(31, 122, 90, 0.44);
+            --border-subtle: rgba(15, 23, 42, 0.12);
+            --text: #0f1f19;
+            --muted: #4b635a;
+            --accent: #10b981;
+            --accent-2: #1f7a5a;
+            --cyan: #0d9488;
+            --amber: #b45309;
+            --rose: #be123c;
+            --grid: rgba(31, 122, 90, 0.06);
+            --glow: 0 10px 28px -18px rgba(16, 185, 129, 0.32);
+            --glow-strong: 0 6px 18px -6px rgba(16, 185, 129, 0.45);
+        }
+
+        html, body {
+            margin: 0; padding: 0; min-height: 100vh;
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-image:
+                radial-gradient(circle at 14% 6%, rgba(52, 211, 153, 0.18), transparent 36%),
+                radial-gradient(circle at 88% 14%, rgba(45, 212, 191, 0.14), transparent 38%),
+                radial-gradient(circle at 50% 96%, rgba(16, 185, 129, 0.10), transparent 44%),
+                linear-gradient(to right, var(--grid) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-display { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: -0.025em; margin: 0; }
+        .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+        .hidden { display: none !important; }
+        .muted { color: var(--muted); }
+
+        /* === LAYOUT SHELL === */
+        .shell { display: flex; flex-direction: column; min-height: 100vh; }
+        .sidebar { display: none; }
+        .topbar-mobile {
+            position: sticky; top: 0; z-index: 30;
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            padding: 12px 14px;
+            background: var(--panel-strong);
+            backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 8px 26px -18px rgba(0,0,0,0.8);
+        }
+        .main { flex: 1; padding: 14px 14px 108px; width: 100%; }
+        .container { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+        .bottom-nav {
+            position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 30;
+            display: flex; justify-content: space-around; align-items: center;
+            padding: 6px 6px; border-radius: 22px;
+            background: var(--panel-strong);
+            backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--border-strong);
+            box-shadow: 0 14px 36px -10px rgba(0,0,0,0.75), var(--glow);
+        }
+        @media (min-width: 860px) {
+            .shell { flex-direction: row; }
+            .topbar-mobile, .bottom-nav { display: none !important; }
+            .sidebar {
+                display: flex; flex-direction: column; position: fixed; top: 14px; bottom: 14px; left: 14px; width: 268px; z-index: 30;
+                border-radius: 24px;
+                background: var(--panel-strong);
+                backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+                border: 1px solid var(--border);
+                box-shadow: 0 18px 40px -20px rgba(0,0,0,0.8), var(--glow);
+            }
+            .main { padding: 20px 26px 48px 306px; }
+        }
+
+        /* === LOGO BADGE === */
+        .logo-orb {
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2dd4bf, #10b981);
+            color: #04150f; font-weight: 900;
+            box-shadow: var(--glow-strong);
+        }
+
+        /* === PANNELLI & BENTO CARDS === */
+        .panel {
+            background: var(--panel);
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 14px 32px -20px rgba(0,0,0,0.75);
+        }
+        @media (min-width: 640px) { .panel { padding: 20px; } }
+
+        .bento-hero {
+            position: relative; overflow: hidden;
+            display: grid; grid-template-columns: 1fr; gap: 16px; align-items: center;
+            background:
+                radial-gradient(circle at 86% 22%, rgba(52, 211, 153, 0.22), transparent 48%),
+                radial-gradient(circle at 12% 85%, rgba(45, 212, 191, 0.14), transparent 42%),
+                linear-gradient(145deg, rgba(13, 32, 26, 0.94), rgba(6, 15, 12, 0.96));
+            border: 1px solid var(--border-strong);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), var(--glow);
+        }
+        html:not(.dark) .bento-hero {
+            background: linear-gradient(145deg, #ffffff, #e6f5ee);
+        }
+        @media (min-width: 680px) {
+            .bento-hero { grid-template-columns: 168px 1fr; gap: 22px; }
+        }
+        .bento-ring-wrap {
+            position: relative; width: 136px; height: 136px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: center;
+            filter: drop-shadow(0 0 10px rgba(52, 211, 153, 0.25));
+        }
+        .bento-freq-row {
+            display: grid; grid-template-columns: 92px 1fr 44px; align-items: center; gap: 10px;
+            font-size: 12px;
+        }
+        .bento-pill {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 700;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(52, 211, 153, 0.4);
+            color: var(--accent);
+        }
+
+        .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+        .row-gap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        .stack { display: flex; flex-direction: column; gap: 12px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+        .grid-3 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+        @media (min-width: 720px) {
+            .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+
+        /* === CONTROLLI, BOTTONI & PILL === */
+        button, input, select, textarea { font-family: inherit; color: inherit; }
+        button { cursor: pointer; }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            padding: 8px 13px; border-radius: 999px; font-size: 12px; font-weight: 700;
+            border: 1px solid var(--border-subtle);
+            background: rgba(15, 30, 26, 0.58);
+            backdrop-filter: blur(8px);
+            transition: all 0.16s ease;
+        }
+        html:not(.dark) .btn { background: rgba(255, 255, 255, 0.85); }
+        .btn:hover { border-color: var(--accent); box-shadow: var(--glow); }
+        .btn:active { transform: scale(0.96); }
+        .btn-accent {
+            background: linear-gradient(135deg, #2dd4bf, #34d399);
+            color: #03150e; border-color: transparent; font-weight: 800;
+            box-shadow: var(--glow-strong);
+        }
+        html:not(.dark) .btn-accent { color: #022c22; }
+        .btn-danger { background: rgba(251, 113, 133, 0.14); border-color: rgba(251, 113, 133, 0.45); color: var(--rose); }
+        .icon-btn {
+            width: 36px; height: 36px; padding: 0; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center;
+        }
+
+        .pill-group {
+            display: inline-flex; align-items: center; gap: 3px; padding: 3px;
+            border-radius: 999px;
+            background: rgba(2, 10, 8, 0.65);
+            border: 1px solid var(--border-subtle);
+        }
+        html:not(.dark) .pill-group { background: rgba(226, 238, 232, 0.9); }
+        .pill-btn { padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; border: none; background: transparent; color: var(--muted); transition: 0.15s ease; }
+        .pill-btn.active { background: linear-gradient(135deg, #2dd4bf, #34d399); color: #04130d; box-shadow: var(--glow); }
+
+        .input {
+            width: 100%; padding: 9px 14px; border-radius: 14px; font-size: 13px;
+            background: rgba(2, 10, 8, 0.58);
+            border: 1px solid var(--border-subtle);
+            outline: none; transition: 0.15s ease;
+        }
+        html:not(.dark) .input { background: rgba(255, 255, 255, 0.94); }
+        .input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.16); }
+        select.input { width: auto; border-radius: 999px; }
+
+        .badge {
+            display: inline-flex; align-items: center; gap: 4px;
+            padding: 3px 10px; border-radius: 999px; font-size: 10px; font-weight: 800;
+            border: 1px solid var(--border-subtle); background: rgba(148, 163, 184, 0.12);
+        }
+        .badge-legumi { border-color: rgba(52, 211, 153, 0.48); color: var(--accent); background: rgba(52, 211, 153, 0.14); }
+        .badge-pesce { border-color: rgba(45, 212, 191, 0.48); color: var(--cyan); background: rgba(45, 212, 191, 0.14); }
+        .badge-bianca { border-color: rgba(251, 191, 36, 0.48); color: var(--amber); background: rgba(251, 191, 36, 0.14); }
+        .badge-rossa { border-color: rgba(251, 113, 133, 0.48); color: var(--rose); background: rgba(251, 113, 133, 0.14); }
+
+        .coach-alert {
+            padding: 11px 14px; border-radius: 16px; font-size: 12px; line-height: 1.4;
+            border: 1px solid var(--border-subtle); background: rgba(2, 10, 8, 0.4);
+        }
+        .coach-alert.warn { border-color: rgba(251, 191, 36, 0.5); background: rgba(251, 191, 36, 0.1); color: var(--amber); }
+        .coach-alert.err { border-color: rgba(251, 113, 133, 0.55); background: rgba(251, 113, 133, 0.12); color: var(--rose); }
+        .coach-alert.ok { border-color: rgba(52, 211, 153, 0.45); background: rgba(52, 211, 153, 0.1); color: var(--accent); }
+
+        .progress-track {
+            width: 100%; height: 9px; border-radius: 999px;
+            background: rgba(2, 10, 8, 0.65);
+            border: 1px solid var(--border-subtle);
+            overflow: hidden;
+        }
+        html:not(.dark) .progress-track { background: rgba(15, 23, 42, 0.08); }
+        .progress-fill {
+            height: 100%; border-radius: 999px;
+            background: linear-gradient(90deg, #10b981, #34d399, #2dd4bf);
+            box-shadow: 0 0 10px rgba(52, 211, 153, 0.4);
+            transition: width 0.25s ease;
+        }
+
+        .day-strip { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+        .day-strip::-webkit-scrollbar { display: none; }
+        .day-chip {
+            padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 800;
+            border: 1px solid var(--border-subtle); background: var(--bg-elev); white-space: nowrap;
+            transition: 0.15s ease;
+        }
+        .day-chip.active {
+            background: linear-gradient(135deg, #2dd4bf, #34d399);
+            color: #04130d; border-color: transparent;
+            box-shadow: var(--glow-strong);
+        }
+
+        .check-box {
+            width: 38px; height: 38px; border-radius: 14px; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+            border: 2px solid var(--border-strong);
+            background: rgba(52, 211, 153, 0.06);
+            font-size: 16px; font-weight: 900; color: var(--accent);
+            transition: 0.15s ease;
+        }
+        .check-box.done {
+            background: linear-gradient(135deg, #2dd4bf, #34d399);
+            border-color: transparent; color: #04130d;
+            box-shadow: var(--glow-strong);
+        }
+
+        .nav-btn {
+            display: flex; align-items: center; gap: 10px; width: 100%; padding: 11px 14px;
+            border-radius: 999px; font-size: 12px; font-weight: 700;
+            border: 1px solid transparent; background: transparent; text-align: left;
+            transition: 0.15s ease;
+        }
+        .nav-btn.active {
+            background: linear-gradient(135deg, rgba(52, 211, 153, 0.22), rgba(45, 212, 191, 0.14));
+            border-color: var(--border-strong); color: var(--accent);
+            box-shadow: var(--glow);
+        }
+        .mob-nav-btn {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            flex: 1; padding: 7px 4px; border: none; border-radius: 16px;
+            background: transparent; font-size: 10px; font-weight: 700; color: var(--muted); gap: 2px;
+            transition: 0.15s ease;
+        }
+        .mob-nav-btn.active {
+            color: var(--accent);
+            background: rgba(52, 211, 153, 0.14);
+            box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.35);
+        }
+
+        /* === TABELLA SETTIMANALE === */
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        th {
+            text-align: left; padding: 12px 14px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;
+            background: linear-gradient(90deg, rgba(31, 122, 90, 0.92), rgba(15, 118, 110, 0.92));
+            color: #fff;
+        }
+        td { padding: 12px 14px; border-bottom: 1px solid var(--border-subtle); vertical-align: top; }
+        td.editable-cell { cursor: pointer; transition: 0.12s ease; }
+        td.editable-cell:hover { background: rgba(52, 211, 153, 0.1); }
+
+        .modal {
+            position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center;
+            padding: 16px; background: rgba(2, 8, 6, 0.78); backdrop-filter: blur(10px);
+        }
+        .modal.open { display: flex; }
+        .modal-card { width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto; border-color: var(--border-strong); box-shadow: var(--glow); }
+
+        #diag-banner {
+            position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 80;
+            max-width: 92vw; padding: 10px 16px; border-radius: 999px;
+            background: #2a0a12; border: 1px solid #fb7185; color: #ffe4e6; font-size: 12px; font-weight: 600;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.6);
+        }
+        #toast {
+            position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%); z-index: 70;
+            padding: 10px 18px; border-radius: 999px; background: var(--panel-strong);
+            border: 1px solid var(--accent); color: var(--accent); font-size: 12px; font-weight: 800;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.6), var(--glow);
+        }
+        @media (min-width: 860px) { #toast { bottom: 24px; } }
+
+        @media print {
+            .sidebar, .topbar-mobile, .bottom-nav, .no-print, .modal, #toast, #diag-banner { display: none !important; }
+            html, body { background: #fff !important; color: #0f172a !important; background-image: none !important; }
+            .main { padding: 0 !important; }
+            .panel { background: #fff !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; break-inside: avoid; }
+            .tab-section { display: block !important; margin-bottom: 18px; }
+            #plan-week-view { display: block !important; }
+            #plan-day-view { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <div id="diag-banner" class="hidden" role="alert"></div>
+
+    <div class="shell">
+        <!-- SIDEBAR DESKTOP -->
+        <aside class="sidebar no-print">
+            <div style="padding:18px;border-bottom:1px solid var(--border-subtle);" class="stack">
+                <div class="row">
+                    <span class="badge badge-legumi font-mono"><span id="net-dot-d">●</span> <span id="net-lbl-d">ONLINE</span></span>
+                    <button type="button" class="btn font-mono" style="padding:5px 11px;" onclick="openPalette()">⌘K</button>
+                </div>
+                <div class="row-gap">
+                    <div class="logo-orb font-mono" style="width:44px;height:44px;font-size:15px;">PI</div>
+                    <div>
+                        <h1 style="font-size:16px;font-weight:800;">Piano Invernale</h1>
+                        <div class="muted font-mono" style="font-size:11px;">BIO-OS 2090 · AUDIT</div>
+                    </div>
+                </div>
+            </div>
+            <nav id="desktop-nav" style="flex:1;padding:12px;" class="stack"></nav>
+            <div style="padding:12px;border-top:1px solid var(--border-subtle);" class="stack">
+                <button type="button" class="btn font-mono" onclick="window.print()">🖨️ Stampa / PDF</button>
+                <button type="button" class="btn font-mono row" onclick="toggleTheme()">
+                    <span id="theme-lbl-d">☀️ Cryo-Glass Light</span>
+                    <span class="muted">MODE</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- HEADER MOBILE -->
+        <header class="topbar-mobile no-print">
+            <div class="row-gap">
+                <div class="logo-orb font-mono" style="width:36px;height:36px;font-size:13px;">PI</div>
+                <div>
+                    <div style="font-size:14px;font-weight:800;">Piano Invernale <span id="net-dot-m" style="color:var(--accent);">●</span></div>
+                    <div class="muted font-mono" style="font-size:10px;">BIO-OS 2090</div>
+                </div>
+            </div>
+            <div class="row-gap">
+                <button type="button" class="btn font-mono" style="padding:6px 11px;" onclick="openPalette()">⌘K</button>
+                <button type="button" class="btn icon-btn" onclick="window.print()" aria-label="Stampa">🖨️</button>
+                <button type="button" class="btn btn-accent icon-btn" id="theme-btn-m" onclick="toggleTheme()" aria-label="Tema">☀️</button>
+            </div>
+        </header>
+
+        <!-- MAIN -->
+        <main class="main">
+            <div class="container">
+                <!-- BARRA PROTOCOLLI SCIENTIFICI + COACH & ERRORI -->
+                <div class="panel no-print stack">
+                    <div class="row">
+                        <div class="row-gap">
+                            <span class="muted font-mono" style="font-size:11px;text-transform:uppercase;">Protocollo:</span>
+                            <select id="diet-selector" class="input font-mono" onchange="setDietMode(this.value)">
+                                <option value="standard">standard (Base Invernale)</option>
+                                <option value="vegetariana">vegetariana (Ovo-Lacto)</option>
+                                <option value="if_16_8">if_16_8 (Digiuno 16:8)</option>
+                                <option value="if_5_2">if_5_2 (Digiuno 5:2)</option>
+                                <option value="veg_if_16_8">veg_if_16_8 (Vegetariana + 16:8)</option>
+                            </select>
+                            <div class="pill-group">
+                                <button type="button" id="goal-dimagrimento" class="pill-btn" onclick="setGoal('dimagrimento')">Dimagrimento</button>
+                                <button type="button" id="goal-mantenimento" class="pill-btn" onclick="setGoal('mantenimento')">Mantenimento</button>
+                            </div>
+                        </div>
+                        <div class="row-gap">
+                            <button type="button" id="btn-view-day" class="btn font-mono" onclick="setPlanView('day')">Giorno</button>
+                            <button type="button" id="btn-view-week" class="btn font-mono" onclick="setPlanView('week')">Griglia 7 gg</button>
+                        </div>
+                    </div>
+
+                    <!-- Pannello IF 16:8 / 5:2 -->
+                    <div id="if-control-box" class="hidden stack" style="padding:12px 14px;border-radius:16px;border:1px solid var(--border);background:rgba(2,10,8,0.38);">
+                        <div class="row">
+                            <div class="row-gap font-mono" style="font-size:12px;">
+                                <span id="if-status-badge" class="badge badge-pesce">IF LIVE</span>
+                                <strong id="if-live-timer" style="color:var(--accent);">--:--:--</strong>
+                            </div>
+                            <div id="if-168-inputs" class="row-gap font-mono" style="font-size:11px;">
+                                <label>Inizio <input type="time" id="if-start" class="input" style="width:auto;padding:4px 10px;" onchange="updateIfWindow()"></label>
+                                <label>Fine <input type="time" id="if-end" class="input" style="width:auto;padding:4px 10px;" onchange="updateIfWindow()"></label>
+                            </div>
+                        </div>
+                        <div class="muted font-mono" style="font-size:11px;">💧 Idratazione finestra digiuno: acqua, tè/caffè amari, elettroliti (no calorie).</div>
+                        <div id="if-52-box" class="hidden row">
+                            <span class="muted font-mono" style="font-size:11px;">Giorni 5:2 (~500–600 kcal, proteine alte):</span>
+                            <div id="if-52-days" class="row-gap"></div>
+                        </div>
+                    </div>
+
+                    <!-- Pannello Coach & Errori -->
+                    <div class="stack" style="gap:8px;">
+                        <div class="row">
+                            <span class="font-mono" style="font-size:11px;font-weight:800;color:var(--cyan);text-transform:uppercase;">🧠 Coach &amp; Errori · Regia Nutrizionale</span>
+                            <span id="coach-count" class="badge font-mono">0 avvisi</span>
+                        </div>
+                        <div id="coach-alerts" class="stack" style="gap:6px;"></div>
+                    </div>
+                </div>
+
+                <!-- 1. SETTIMANA (BENTO HOME INTEGRATA) -->
+                <section id="tab-settimana" class="tab-section stack">
+                    <div id="home-bento-hero" class="panel bento-hero no-print">
+                        <div class="bento-ring-wrap">
+                            <svg viewBox="0 0 120 120" style="width:100%;height:100%;transform:rotate(-90deg);">
+                                <circle cx="60" cy="60" r="50" stroke="rgba(148,163,184,0.18)" stroke-width="10" fill="none"/>
+                                <circle id="home-ring" cx="60" cy="60" r="50" stroke="url(#bioGrad)" stroke-width="10" stroke-linecap="round" fill="none" stroke-dasharray="314.16" stroke-dashoffset="314.16"/>
+                                <defs>
+                                    <linearGradient id="bioGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#34d399"/>
+                                        <stop offset="100%" stop-color="#2dd4bf"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
+                                <strong id="home-pct" class="font-mono" style="font-size:26px;color:var(--accent);">0%</strong>
+                                <span class="muted font-mono" style="font-size:10px;text-transform:uppercase;">Adherence</span>
+                                <span id="home-ratio" class="muted font-mono" style="font-size:10px;">0/21</span>
+                            </div>
+                        </div>
+                        <div class="stack" style="gap:10px;">
+                            <div class="row">
+                                <span class="bento-pill font-mono" id="home-if-pill">● Base Invernale</span>
+                                <button type="button" class="btn font-mono" style="padding:5px 12px;" onclick="switchTab('kpi')">Dettagli KPI →</button>
+                            </div>
+                            <div id="home-freq-bars" class="stack" style="gap:7px;"></div>
+                        </div>
+                    </div>
+
+                    <div class="panel no-print stack">
+                        <div class="row">
+                            <div>
+                                <div class="font-mono" style="font-size:12px;font-weight:800;color:var(--accent);">Olio EVO · <span id="evo-day-lbl">Lun</span></div>
+                                <div id="evo-sub" class="muted" style="font-size:12px;">Tetto giornaliero: 2 cucchiai</div>
+                            </div>
+                            <div class="row-gap">
+                                <button type="button" class="btn icon-btn font-mono" style="font-size:18px;" onclick="updateEvo(-1)">−</button>
+                                <span id="evo-count" class="font-mono" style="width:28px;text-align:center;font-size:20px;font-weight:900;color:var(--accent);">0</span>
+                                <button type="button" class="btn btn-accent icon-btn font-mono" style="font-size:18px;" onclick="updateEvo(1)">+</button>
+                            </div>
+                        </div>
+                        <div class="progress-track"><div id="evo-bar" class="progress-fill" style="width:0%"></div></div>
+                        <div id="evo-warn" class="hidden font-mono" style="font-size:11px;color:var(--rose);">⚠️ Hai superato il tetto giornaliero consigliato per l'olio EVO.</div>
+                        <div class="row" style="padding-top:4px;">
+                            <span id="goal-summary" class="muted font-mono" style="font-size:11px;"></span>
+                            <div class="row-gap">
+                                <button type="button" class="btn badge-legumi font-mono" onclick="applyDietToSwaps()">Applica protocollo</button>
+                                <button type="button" class="btn font-mono" onclick="restoreBaseSwaps()">Ripristina base</button>
+                                <button type="button" class="btn font-mono" onclick="autoBalanceWeek()">⚡ Auto-Bilancia</button>
+                                <button type="button" class="btn font-mono" onclick="openResetModal('day')">Reset giorno</button>
+                                <button type="button" class="btn btn-danger font-mono" onclick="openResetModal('week')">Reset settimana</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="plan-day-view" class="stack">
+                        <div id="day-selector" class="day-strip"></div>
+                        <div id="day-meals-container" class="stack"></div>
+                    </div>
+
+                    <div id="plan-week-view" class="hidden panel" style="padding:0;overflow:hidden;">
+                        <div style="overflow-x:auto;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th style="width:76px;">Giorno</th>
+                                        <th>Colazione</th>
+                                        <th>Pranzo</th>
+                                        <th>Cena</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="week-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. KPI & ADERENZA -->
+                <section id="tab-kpi" class="tab-section hidden stack">
+                    <div class="grid-3">
+                        <div class="panel bento-hero" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
+                            <div class="muted font-mono" style="font-size:11px;text-transform:uppercase;margin-bottom:8px;">Aderenza Settimanale</div>
+                            <div class="bento-ring-wrap">
+                                <svg viewBox="0 0 100 100" style="width:100%;height:100%;transform:rotate(-90deg);">
+                                    <circle cx="50" cy="50" r="42" stroke="rgba(148,163,184,0.18)" stroke-width="9" fill="none"/>
+                                    <circle id="kpi-ring" cx="50" cy="50" r="42" stroke="url(#bioGrad)" stroke-width="9" stroke-linecap="round" fill="none" stroke-dasharray="263.89" stroke-dashoffset="263.89"/>
+                                </svg>
+                                <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                                    <strong id="kpi-pct" class="font-mono" style="font-size:24px;color:var(--accent);">0%</strong>
+                                    <span id="kpi-ratio" class="muted font-mono" style="font-size:11px;">0/21 pasti</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel stack" style="grid-column:span 2;">
+                            <div class="row">
+                                <h2 style="font-size:15px;font-weight:800;">Frequenze Ufficiali · <span id="kpi-diet-name" style="color:var(--cyan);"></span></h2>
+                                <span class="badge badge-legumi font-mono">TARGET 7GG</span>
+                            </div>
+                            <div id="kpi-bars" class="stack"></div>
+                            <div id="kpi-notes" class="muted" style="font-size:12px;padding:10px 14px;border-radius:14px;border:1px solid var(--border-subtle);background:rgba(2,10,8,0.35);"></div>
+                        </div>
+                    </div>
+
+                    <div class="panel stack">
+                        <div class="row">
+                            <div>
+                                <h2 style="font-size:15px;font-weight:800;">Trend 7 Giorni (Pasti + Olio EVO)</h2>
+                                <div class="muted" style="font-size:12px;">Linea verde: pasti completati (0–3) · Barre cyan: cucchiai EVO</div>
+                            </div>
+                            <span id="kpi-evo-tot" class="badge badge-pesce font-mono">EVO 7gg: 0</span>
+                        </div>
+                        <div id="kpi-chart" style="overflow-x:auto;"></div>
+                    </div>
+
+                    <div class="panel stack">
+                        <h2 style="font-size:15px;font-weight:800;">Micro-tracker Benessere &amp; Micronutrienti</h2>
+                        <div class="grid-2">
+                            <div style="padding:14px;border-radius:16px;border:1px solid var(--border-subtle);background:rgba(2,10,8,0.25);" class="stack">
+                                <div class="font-mono" style="font-size:11px;color:var(--cyan);text-transform:uppercase;">Gonfiore intestinale</div>
+                                <div class="row-gap" id="tracker-bloat">
+                                    <button type="button" class="btn" style="flex:1;" data-val="basso" onclick="setWellbeing('bloat','basso')">Basso</button>
+                                    <button type="button" class="btn" style="flex:1;" data-val="medio" onclick="setWellbeing('bloat','medio')">Medio</button>
+                                    <button type="button" class="btn" style="flex:1;" data-val="alto" onclick="setWellbeing('bloat','alto')">Alto</button>
+                                </div>
+                                <div id="bloat-tip" style="font-size:12px;color:var(--accent);"></div>
+                            </div>
+                            <div style="padding:14px;border-radius:16px;border:1px solid var(--border-subtle);background:rgba(2,10,8,0.25);" class="stack">
+                                <div class="font-mono" style="font-size:11px;color:var(--cyan);text-transform:uppercase;">Fame serale fastidiosa?</div>
+                                <div class="row-gap" id="tracker-hunger">
+                                    <button type="button" class="btn" style="flex:1;" data-val="no" onclick="setWellbeing('hunger','no')">No, sazio</button>
+                                    <button type="button" class="btn" style="flex:1;" data-val="si" onclick="setWellbeing('hunger','si')">Sì, presente</button>
+                                </div>
+                                <div id="hunger-tip" style="font-size:12px;color:var(--accent);"></div>
+                            </div>
+                        </div>
+                        <div id="micro-check" class="coach-alert ok font-mono"></div>
+                    </div>
+                </section>
+
+                <!-- 3. BATCH & 3 TIMER PARALLELI -->
+                <section id="tab-batch" class="tab-section hidden stack">
+                    <div class="grid-3" id="timers-grid"></div>
+                    <div class="panel stack">
+                        <div class="row">
+                            <div>
+                                <h2 style="font-size:15px;font-weight:800;">Batch Cooking Invernale (60–90 min)</h2>
+                                <div class="muted" style="font-size:12px;">Prepara una volta, assembla in 5 minuti.</div>
+                            </div>
+                            <span id="batch-prog" class="badge badge-legumi font-mono">0/5</span>
+                        </div>
+                        <div id="batch-list" class="stack"></div>
+                    </div>
+                </section>
+
+                <!-- 4. SPESA SMART -->
+                <section id="tab-spesa" class="tab-section hidden stack">
+                    <div class="panel stack">
+                        <div class="row">
+                            <div>
+                                <h2 style="font-size:16px;font-weight:800;">Lista della Spesa Smart</h2>
+                                <div id="grocery-summary" class="font-mono" style="font-size:12px;color:var(--cyan);"></div>
+                            </div>
+                            <div class="pill-group no-print">
+                                <span class="muted font-mono" style="font-size:11px;padding:0 8px;">PAX</span>
+                                <button type="button" id="ppl-1" class="pill-btn" onclick="setPeopleCount(1)">1</button>
+                                <button type="button" id="ppl-2" class="pill-btn" onclick="setPeopleCount(2)">2</button>
+                                <button type="button" id="ppl-3" class="pill-btn" onclick="setPeopleCount(3)">3</button>
+                                <button type="button" id="ppl-4" class="pill-btn" onclick="setPeopleCount(4)">4+</button>
+                            </div>
+                        </div>
+
+                        <div class="row no-print" style="padding:10px 14px;border-radius:16px;border:1px solid var(--border);background:rgba(2,10,8,0.34);">
+                            <label class="row-gap font-mono" style="font-size:12px;">
+                                <span style="color:var(--cyan);">Budget (€)</span>
+                                <input type="number" id="grocery-budget" class="input" style="width:96px;padding:5px 10px;" min="0" step="5" onchange="updateBudget(this.value)">
+                            </label>
+                            <span id="budget-status" class="font-mono" style="font-size:12px;"></span>
+                        </div>
+
+                        <div class="row no-print">
+                            <label class="row-gap btn" style="cursor:pointer;">
+                                <input type="checkbox" id="filter-to-buy" onchange="toggleOnlyToBuy()">
+                                <span>Solo da comprare</span>
+                            </label>
+                            <button type="button" class="btn btn-accent font-mono" onclick="copyGrocery()">📋 Copia per WhatsApp / Note</button>
+                        </div>
+
+                        <form class="row-gap no-print" onsubmit="addCustomGrocery(event)">
+                            <input type="text" id="custom-grocery-input" class="input" style="flex:1;" placeholder="Aggiungi voce personalizzata...">
+                            <button type="submit" class="btn font-mono">Aggiungi</button>
+                        </form>
+
+                        <div id="grocery-container" class="stack"></div>
+                    </div>
+                </section>
+
+                <!-- 5. PIANO B & REGOLE + AUDIT CLINICO -->
+                <section id="tab-regole" class="tab-section hidden stack">
+                    <div class="panel stack">
+                        <h2 style="font-size:16px;font-weight:800;">Schede Scientifiche (Standard, Vegetariana, IF 16:8, 5:2)</h2>
+                        <div class="muted" style="font-size:12px;">Educazione nutrizionale non medica: in caso di patologie, farmaci o dubbi clinici confrontati con medico o nutrizionista.</div>
+                        <div id="protocols-cards" class="grid-2"></div>
+                    </div>
+
+                    <div class="panel stack">
+                        <h2 style="font-size:16px;font-weight:800;">Mini-matrice Piano B (&lt; 10 min)</h2>
+                        <div id="pianob-cards" class="grid-2"></div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="panel" style="border-color:rgba(251,191,36,0.45);">
+                            <h3 style="font-size:14px;font-weight:800;color:var(--amber);margin-bottom:6px;">⏱️ Protocollo "Salta la cena"</h3>
+                            <p class="muted" style="font-size:13px;margin:0;line-height:1.5;">Se salti davvero la cena, <strong>non recuperarla il giorno dopo</strong> raddoppiando pranzo o colazione. Riprendi dal pasto successivo.</p>
+                        </div>
+                        <div class="panel" style="border-color:rgba(52,211,153,0.45);">
+                            <h3 style="font-size:14px;font-weight:800;color:var(--accent);margin-bottom:6px;">🥫 Kit d'emergenza</h3>
+                            <p class="muted" style="font-size:13px;margin:0;line-height:1.5;">Tieni pronti: <strong>1 vasetto di legumi</strong> + <strong>1 sgombro/tonno al naturale</strong> (o tofu/uova in veg) + <strong>finocchi o carote</strong>.</p>
+                        </div>
+                    </div>
+
+                    <div class="panel stack no-print">
+                        <div class="row">
+                            <div>
+                                <h2 style="font-size:15px;font-weight:800;">Cartella Audit &amp; Backup JSON</h2>
+                                <div class="muted font-mono" style="font-size:11px;">Chiave: piano_invernale_v2 · Export per professionista</div>
+                            </div>
+                            <span id="diag-stats" class="badge badge-pesce font-mono"></span>
+                        </div>
+                        <div class="row-gap">
+                            <button type="button" class="btn btn-accent font-mono" onclick="exportBackup()">⬇️ Esporta Backup JSON</button>
+                            <button type="button" class="btn font-mono" style="border-color:var(--cyan);color:var(--cyan);" onclick="exportClinicalFolder()">🩺 Esporta Cartella Audit</button>
+                            <label class="btn font-mono" style="cursor:pointer;">
+                                ⬆️ Importa JSON
+                                <input type="file" accept="application/json" class="hidden" onchange="importBackup(event)">
+                            </label>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- BOTTOM NAV MOBILE -->
+        <nav id="mobile-nav" class="bottom-nav no-print"></nav>
+    </div>
+
+    <!-- MODALE EDITOR / PIANO B -->
+    <div id="swap-modal" class="modal" role="dialog" aria-modal="true">
+        <div class="panel modal-card stack">
+            <div class="row">
+                <div>
+                    <div class="font-mono" style="font-size:10px;color:var(--cyan);text-transform:uppercase;">Meal Editor · Piano B</div>
+                    <h3 id="swap-title" style="font-size:16px;font-weight:800;">Modifica pasto</h3>
+                    <div id="swap-sub" class="muted font-mono" style="font-size:11px;"></div>
+                </div>
+                <button type="button" class="btn icon-btn" onclick="closeSwapModal()">✕</button>
+            </div>
+
+            <div style="padding:12px;border-radius:16px;border:1px solid var(--border);background:rgba(2,10,8,0.28);" class="stack">
+                <div class="row">
+                    <span class="font-mono" style="font-size:11px;color:var(--accent);">TESTO LIBERO</span>
+                    <select id="edit-meal-cat" class="input font-mono" style="padding:4px 10px;font-size:11px;">
+                        <option value="legumi">Vegetale / Legumi</option>
+                        <option value="pesce">Pesce</option>
+                        <option value="bianca">Carne Bianca</option>
+                        <option value="rossa">Carne Rossa</option>
+                        <option value="jolly">Colazione / Jolly</option>
+                    </select>
+                </div>
+                <textarea id="edit-meal-text" rows="2" class="input" placeholder="Scrivi l'alimento..."></textarea>
+                <div class="row">
+                    <label class="row-gap font-mono" style="font-size:11px;cursor:pointer;">
+                        <input type="checkbox" id="edit-save-preset"> Salva nei preset
+                    </label>
+                    <button type="button" class="btn btn-accent font-mono" onclick="saveCustomMeal()">Salva pasto</button>
+                </div>
+            </div>
+
+            <div class="font-mono" style="font-size:11px;color:var(--cyan);">PRESET &amp; PIANO B (&lt; 10 MIN)</div>
+            <div id="swap-options" class="stack"></div>
+
+            <div class="row" style="padding-top:8px;border-top:1px solid var(--border-subtle);">
+                <button type="button" class="btn font-mono" onclick="resetMealSwap()">↺ Ripristina originale</button>
+                <button type="button" class="btn font-mono" onclick="closeSwapModal()">Chiudi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALE RESET -->
+    <div id="reset-modal" class="modal" role="dialog" aria-modal="true">
+        <div class="panel modal-card stack" style="max-width:390px;">
+            <h3 id="reset-title" style="font-size:16px;font-weight:800;">Conferma Reset</h3>
+            <p id="reset-desc" class="muted" style="font-size:13px;margin:0;"></p>
+            <div class="row-gap" style="justify-content:flex-end;">
+                <button type="button" class="btn font-mono" onclick="closeResetModal()">Annulla</button>
+                <button type="button" class="btn btn-danger font-mono" onclick="confirmReset()">Conferma</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- COMMAND PALETTE -->
+    <div id="palette-modal" class="modal" role="dialog" aria-modal="true">
+        <div class="panel modal-card stack" style="max-width:460px;">
+            <div class="row">
+                <span class="font-mono" style="font-size:11px;color:var(--accent);">COMMAND PALETTE (CTRL/CMD+K)</span>
+                <button type="button" class="btn font-mono" onclick="closePalette()">ESC</button>
+            </div>
+            <input type="text" id="palette-input" class="input" placeholder="Cerca sezione o azione..." oninput="renderPalette()">
+            <div id="palette-list" class="stack"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="hidden"></div>
+
+    <script>
+        /* === DIAGNOSTICA NON BLOCCANTE === */
+        function showDiag(msg) {
+            try {
+                const b = document.getElementById('diag-banner');
+                if (!b) return;
+                b.textContent = '⚠️ Diagnostica: ' + msg;
+                b.classList.remove('hidden');
+            } catch (_) {}
+        }
+        window.addEventListener('error', (e) => showDiag(e.message || 'Errore runtime'));
+        function safe(fn, label) {
+            try { return fn(); }
+            catch (e) { console.error(label || 'err', e); showDiag((label ? label + ': ' : '') + (e.message || e)); }
+        }
+        function esc(s) {
+            return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+        }
+
+        /* === DATI ORIGINALI PRESERVATI === */
+        const NAV_ITEMS = [
+            { id: 'settimana', label: 'Settimana', short: 'Piano', icon: '📅' },
+            { id: 'kpi', label: 'KPI & Aderenza', short: 'KPI', icon: '📊' },
+            { id: 'batch', label: 'Batch & Timer', short: 'Timer', icon: '⏱️' },
+            { id: 'spesa', label: 'Spesa Smart', short: 'Spesa', icon: '🛒' },
+            { id: 'regole', label: 'Piano B & Regole', short: 'Regole', icon: '📘' }
+        ];
+        const DAYS = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
+        const DAY_NAMES = { Lun:'Lunedì', Mar:'Martedì', Mer:'Mercoledì', Gio:'Giovedì', Ven:'Venerdì', Sab:'Sabato', Dom:'Domenica' };
+        const GOAL_TARGETS = {
+            dimagrimento: { label: 'Dimagrimento (sedentario)', evoMax: 2, portions: { legumi:'150 g cotti', pesce:'140–150 g', bianca:'100–120 g', rossa:'max 100 g', jolly:'Porzione leggera' } },
+            mantenimento: { label: 'Mantenimento (sedentario)', evoMax: 3, portions: { legumi:'200 g cotti', pesce:'160–180 g', bianca:'130–150 g', rossa:'max 100 g', jolly:'Porzione standard' } }
+        };
+        const BADGE_LABELS = { legumi:'Vegetale / Legumi', pesce:'Pesce', bianca:'Carne Bianca', rossa:'Carne Rossa', jolly:'Colazione / Jolly' };
+        const DIETS = {
+            standard: { label:'Standard (Base Invernale)', isVeg:false, ifMode:null, note:'Base invernale mediterranea: 2–3 pesce, 1–2 carne bianca, max 1 rossa, legumi frequenti.' },
+            vegetariana: { label:'Vegetariana (Ovo-Lacto)', isVeg:true, ifMode:null, note:'0 carne/pesce. Focus B12, ferro non-eme + vitamina C (limone/arance), zinco (semi/legumi) e omega-3.' },
+            if_16_8: { label:'Digiuno 16:8 (IF)', isVeg:false, ifMode:'16_8', note:'Finestra alimentare 8h (es. 12:00–20:00). Idratazione, acqua, tè/caffè amari ed elettroliti nel digiuno.' },
+            if_5_2: { label:'Digiuno 5:2 (IF)', isVeg:false, ifMode:'5_2', note:'5 giorni normali + 2 giorni ipocalorici (~500–600 kcal/gg) con proteine alte e verdure.' },
+            veg_if_16_8: { label:'Vegetariana + 16:8', isVeg:true, ifMode:'16_8', note:'Finestra 16:8 su base ovo-lacto vegetariana: cura densità proteica, B12, ferro+vit. C e zinco.' }
+        };
+        const SCIENTIFIC_CARDS = [
+            { title:'Standard Invernale', ev:'Evidenza elevata (dieta mediterranea)', body:'Bilancia legumi, pesce azzurro e carni magre con controllo dell’olio EVO.', warn:'Evitare eccessi di condimenti liberi nel weekend.' },
+            { title:'Vegetariana (Ovo-Lacto)', ev:'Evidenza elevata per fibre e lipidi', body:'Sostituisce carne/pesce con legumi, tofu, tempeh, uova e skyr/yogurt.', warn:'Monitorare B12, ferro non-eme + vitamina C, zinco e omega-3.' },
+            { title:'Digiuno Intermittente 16:8', ev:'Evidenza moderata su aderenza e sensibilità insulinica', body:'Concentra i pasti nella finestra configurata; colazione spostata o accorpata.', warn:'Controindicato in gravidanza, DCA, terapia insulinica o sottopeso.' },
+            { title:'Digiuno Intermittente 5:2', ev:'Evidenza moderata su restrizione intermittente', body:'2 giorni a scelta intorno a 500–600 kcal con proteine alte, 5 giorni standard.', warn:'Evitare allenamenti intensi nei giorni 5:2; consulto medico se in terapia.' }
+        ];
+        const PLAN_DATA = {
+            Lun: { colazione:{text:'Yogurt/skyr/soia + avena + mela/pera',cat:'jolly'}, pranzo:{text:'Ciotola tiepida: ceci + finocchi/carote + EVO',cat:'legumi'}, cena:{text:'Zuppa di lenticchie + spinaci (zero pane extra)',cat:'legumi'} },
+            Mar: { colazione:{text:'Yogurt/skyr/soia + avena + mela/pera (o 2 uova + pane)',cat:'jolly'}, pranzo:{text:'Farro/orzo (contenuto) + carne bianca + broccoli',cat:'bianca'}, cena:{text:'Padellata verza/cavolo + borlotti + EVO',cat:'legumi'} },
+            Mer: { colazione:{text:'Yogurt/skyr/soia + avena + mela/pera',cat:'jolly'}, pranzo:{text:'Hummus di ceci + carote/finocchi/sedano',cat:'legumi'}, cena:{text:'Pesce (merluzzo/nasello/sgombro) + bietole/cicoria',cat:'pesce'} },
+            Gio: { colazione:{text:'Yogurt/skyr/soia + avena + mela/pera',cat:'jolly'}, pranzo:{text:'Pasta/riso integrale (contenuto) + lenticchie + cicoria',cat:'legumi'}, cena:{text:'Cavolfiore arrosto + ceci + radicchio',cat:'legumi'} },
+            Ven: { colazione:{text:'Yogurt/skyr/soia + avena + mela/pera',cat:'jolly'}, pranzo:{text:'Insalata invernale: cannellini + finocchi/arancia',cat:'legumi'}, cena:{text:'Pesce azzurro (alici/sarde/sgombro) + cavolo nero',cat:'pesce'} },
+            Sab: { colazione:{text:'Yogurt/skyr/soia + avena + mela/pera',cat:'jolly'}, pranzo:{text:'Ciotola legumi + verza/insalata',cat:'legumi'}, cena:{text:'Carne rossa (max 1/sett.) + contorno amaro',cat:'rossa'} },
+            Dom: { colazione:{text:'Yogurt/skyr/soia + avena + mela/pera',cat:'jolly'}, pranzo:{text:'Pasta e fagioli (o ceci) + cavolo nero/bietole',cat:'legumi'}, cena:{text:'Avanzi del batch + finocchi/carote',cat:'jolly'} }
+        };
+        const PIANO_B_DATA = [
+            { title:'Pesce fresco', cat:'pesce', alt:'Pesce surgelato in padella/microonde o sgombro/tonno al naturale (120–150 g)', side:'Spinaci/bietole o finocchi crudi + EVO + limone', limit:'2–3 volte/sett.' },
+            { title:'Legumi da cuocere', cat:'legumi', alt:'Legumi in vetro sciacquati (150–200 g) o 2 uova sode/padella', side:'Verdura cotta o carote/finocchi crudi', limit:'Uova max 2–4/sett.' },
+            { title:'Carne bianca', cat:'bianca', alt:'Fesa tacchino/bresaola (70–80 g) o 150 g fiocchi/skyr salato', side:'Radicchio/cicoria o cavolo cappuccio', limit:'Affettati max 1/sett.' },
+            { title:'Carne rossa', cat:'legumi', alt:'2 uova, alici/sgombro in vasetto o tofu alla piastra', side:'Contorno amaro (cicoria/catalogna)', limit:'Risparmia quota rossa' },
+            { title:'Verdura cotta finita', cat:'legumi', alt:'Verdura surgelata al vapore o crudité zero cottura', side:'EVO misurato + limone/aceto', limit:'Illimitata' }
+        ];
+        const BATCH_ITEMS = [
+            { id:'b1', title:'Teglia 1 (forno)', text:'Broccoli e cavolfiore a cimette con rosmarino e sale (25–30 min)' },
+            { id:'b2', title:'Teglia 2 (forno)', text:'Zucca e carote a cubi o finocchi a fette spesse (25–35 min)' },
+            { id:'b3', title:'Pentola legumi / zuppa', text:'Lenticchie o ceci cotti con alloro (oppure 3–4 vasetti sciacquati)' },
+            { id:'b4', title:'Fondo porro / aglio', text:'Soffritto leggero di porro/cipolla + foglie sbollentate' },
+            { id:'b5', title:'Emulsione veloce', text:'Barattolo con olio EVO, succo di limone, senape e spezie' }
+        ];
+        const GROCERY_BASE = [
+            { cat:'Verdure di stagione (dicembre)', est:24, items:[
+                {id:'v1',name:'Cavolfiore',qty:1,unit:'testa'},{id:'v2',name:'Broccoli',qty:1,unit:'cespo'},
+                {id:'v3',name:'Verza o cavolo cappuccio',qty:0.5,unit:'pz'},{id:'v4',name:'Cavolo nero',qty:1,unit:'mazzo'},
+                {id:'v5',name:'Cicoria / Bietole / Spinaci',qty:400,unit:'g'},{id:'v6',name:'Finocchi',qty:3,unit:'pz'},
+                {id:'v7',name:'Carote',qty:500,unit:'g'},{id:'v8',name:'Zucca',qty:350,unit:'g'}
+            ]},
+            { cat:'Legumi', est:12, items:[
+                {id:'l1',name:'Ceci (vetro o secchi)',qty:2,unit:'vasetti'},{id:'l2',name:'Lenticchie',qty:1,unit:'conf.'},
+                {id:'l3',name:'Fagioli cannellini e borlotti',qty:2,unit:'vasetti'}
+            ]},
+            { cat:'Pesce e Carni', est:28, items:[
+                {id:'p1',name:'Pesce magro (merluzzo/nasello)',qty:150,unit:'g'},{id:'p2',name:'Pesce azzurro (alici/sarde/sgombro)',qty:150,unit:'g'},
+                {id:'p3',name:'Carne bianca (pollo/tacchino)',qty:120,unit:'g'},{id:'p4',name:'Carne rossa magra (max 1/sett.)',qty:100,unit:'g'},
+                {id:'p5',name:'Uova',qty:4,unit:'uova'}
+            ]},
+            { cat:'Cereali / Colazione', est:18, items:[
+                {id:'c1',name:'Yogurt greco / Skyr / Soia',qty:750,unit:'g'},{id:'c2',name:"Fiocchi d'avena",qty:250,unit:'g'},
+                {id:'c3',name:'Mele / Pere / Arance',qty:1,unit:'kg'},{id:'c4',name:'Farro / Orzo / Pasta integrale',qty:300,unit:'g'}
+            ]},
+            { cat:'Dispensa & Spezie', est:13, items:[
+                {id:'d1',name:'Olio EVO',qty:1,unit:'bottiglia'},{id:'d2',name:'Alloro, cumino, zenzero, peperoncino',qty:1,unit:'set'},
+                {id:'d3',name:'Limoni / Aceto di mele / Senape',qty:1,unit:'set'}
+            ]}
+        ];
+
+        /* === STATO & MIGRAZIONE === */
+        const STORAGE_KEY = 'piano_invernale_v2';
+        function todayShort() { return ['Dom','Lun','Mar','Mer','Gio','Ven','Sab'][new Date().getDay()]; }
+        const defaultState = {
+            theme:'dark', activeTab:'settimana', goal:'dimagrimento', dietMode:'standard',
+            ifWindow:{ start:'12:00', end:'20:00' }, if52Days:['Mar','Gio'],
+            selectedDay:todayShort(), planView:'day',
+            completedMeals:{}, skippedMeals:{}, mealNotes:{}, mealSwaps:{}, customMealPresets:[],
+            evoCount:{}, batchDone:{}, groceryChecked:{}, customGroceries:[],
+            peopleCount:1, groceryBudget:95, onlyToBuy:false,
+            wellbeing:{ bloat:'basso', hunger:'no' },
+            timerLabels:{ t1:'Forno / Teglie', t2:'Legumi / Zuppa', t3:'Tisana / Riposo' }
+        };
+        let state = loadState();
+        let swapTarget = null;
+        let resetScope = 'week';
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return structuredCloneFallback(defaultState);
+                const p = JSON.parse(raw);
+                const src = (p && p.data && typeof p.data === 'object') ? p.data : p;
+                return {
+                    theme: src.theme === 'light' ? 'light' : 'dark',
+                    activeTab: NAV_ITEMS.some(n => n.id === src.activeTab) ? src.activeTab : 'settimana',
+                    goal: GOAL_TARGETS[src.goal] ? src.goal : 'dimagrimento',
+                    dietMode: DIETS[src.dietMode] ? src.dietMode : 'standard',
+                    ifWindow: {
+                        start: (src.ifWindow && src.ifWindow.start) || '12:00',
+                        end: (src.ifWindow && src.ifWindow.end) || '20:00'
+                    },
+                    if52Days: Array.isArray(src.if52Days) && src.if52Days.length ? src.if52Days.filter(d => DAYS.includes(d)) : ['Mar','Gio'],
+                    selectedDay: DAYS.includes(src.selectedDay) ? src.selectedDay : todayShort(),
+                    planView: src.planView === 'week' ? 'week' : 'day',
+                    completedMeals: objOrEmpty(src.completedMeals),
+                    skippedMeals: objOrEmpty(src.skippedMeals),
+                    mealNotes: objOrEmpty(src.mealNotes),
+                    mealSwaps: objOrEmpty(src.mealSwaps),
+                    customMealPresets: Array.isArray(src.customMealPresets) ? src.customMealPresets.slice(0, 12) : [],
+                    evoCount: objOrEmpty(src.evoCount),
+                    batchDone: objOrEmpty(src.batchDone),
+                    groceryChecked: objOrEmpty(src.groceryChecked),
+                    customGroceries: Array.isArray(src.customGroceries) ? src.customGroceries : [],
+                    peopleCount: Math.max(1, Math.min(4, Number(src.peopleCount) || 1)),
+                    groceryBudget: Math.max(0, Number(src.groceryBudget) || 95),
+                    onlyToBuy: Boolean(src.onlyToBuy),
+                    wellbeing: {
+                        bloat: ['basso','medio','alto'].includes(src.wellbeing?.bloat) ? src.wellbeing.bloat : 'basso',
+                        hunger: ['no','si'].includes(src.wellbeing?.hunger) ? src.wellbeing.hunger : 'no'
+                    },
+                    timerLabels: {
+                        t1: String(src.timerLabels?.t1 || 'Forno / Teglie'),
+                        t2: String(src.timerLabels?.t2 || 'Legumi / Zuppa'),
+                        t3: String(src.timerLabels?.t3 || 'Tisana / Riposo')
+                    }
+                };
+            } catch (e) {
+                showDiag('Ripristino stato predefinito: ' + e.message);
+                return structuredCloneFallback(defaultState);
+            }
+        }
+        function objOrEmpty(o) { return (o && typeof o === 'object' && !Array.isArray(o)) ? { ...o } : {}; }
+        function structuredCloneFallback(o) { return JSON.parse(JSON.stringify(o)); }
+        function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { showDiag('Salvataggio locale non riuscito'); } }
+
+        function toast(msg) {
+            safe(() => {
+                const el = document.getElementById('toast');
+                el.textContent = msg; el.classList.remove('hidden');
+                clearTimeout(window._tt);
+                window._tt = setTimeout(() => el.classList.add('hidden'), 2400);
+            });
+        }
+
+        /* === TEMA & RETE === */
+        function applyTheme() {
+            const dark = state.theme !== 'light';
+            document.documentElement.classList.toggle('dark', dark);
+            document.getElementById('theme-lbl-d').textContent = dark ? '☀️ Cryo-Glass Light' : '🌙 Bio-OS Dark';
+            document.getElementById('theme-btn-m').textContent = dark ? '☀️' : '🌙';
+        }
+        function toggleTheme() { state.theme = state.theme === 'light' ? 'dark' : 'light'; saveState(); applyTheme(); }
+        function updateNet() {
+            const on = navigator.onLine;
+            document.getElementById('net-lbl-d').textContent = on ? 'ONLINE' : 'OFFLINE';
+            document.getElementById('net-dot-d').style.color = on ? 'var(--accent)' : 'var(--amber)';
+            document.getElementById('net-dot-m').style.color = on ? 'var(--accent)' : 'var(--amber)';
+        }
+
+        /* === NAVIGAZIONE === */
+        function renderNav() {
+            document.getElementById('desktop-nav').innerHTML = NAV_ITEMS.map(n => `
+                <button type="button" class="nav-btn ${state.activeTab===n.id?'active':''}" onclick="switchTab('${n.id}')">
+                    <span>${n.icon}</span><span>${esc(n.label)}</span>
+                </button>`).join('');
+            document.getElementById('mobile-nav').innerHTML = NAV_ITEMS.map(n => `
+                <button type="button" class="mob-nav-btn ${state.activeTab===n.id?'active':''}" onclick="switchTab('${n.id}')">
+                    <span style="font-size:16px;">${n.icon}</span><span>${esc(n.short)}</span>
+                </button>`).join('');
+        }
+        function switchTab(id) {
+            state.activeTab = NAV_ITEMS.some(n => n.id === id) ? id : 'settimana';
+            saveState();
+            document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+            document.getElementById('tab-' + state.activeTab).classList.remove('hidden');
+            renderNav();
+            if (state.activeTab === 'settimana') safe(renderHomeBento, 'HomeBento');
+            if (state.activeTab === 'kpi') safe(renderKPIs, 'KPI');
+            if (state.activeTab === 'regole') safe(renderDiagStats, 'Diag');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* === PROTOCOLLI & ADATTAMENTO NON DISTRUTTIVO === */
+        function setDietMode(mode) {
+            if (!DIETS[mode]) return;
+            state.dietMode = mode; saveState();
+            renderPlan(); renderKPIs(); renderGrocery();
+            toast('Protocollo: ' + DIETS[mode].label);
+        }
+        function updateIfWindow() {
+            state.ifWindow = {
+                start: document.getElementById('if-start').value || '12:00',
+                end: document.getElementById('if-end').value || '20:00'
+            };
+            saveState(); renderIfBox(); renderPlan(); renderCoachAlerts();
+        }
+        function toggle52Day(d) {
+            const s = new Set(state.if52Days);
+            if (s.has(d)) { if (s.size > 1) s.delete(d); } else s.add(d);
+            state.if52Days = Array.from(s);
+            saveState(); renderIfBox(); renderPlan(); renderCoachAlerts();
+        }
+        function renderIfBox() {
+            const p = DIETS[state.dietMode];
+            const box = document.getElementById('if-control-box');
+            if (!p.ifMode) { box.classList.add('hidden'); return; }
+            box.classList.remove('hidden');
+            document.getElementById('if-168-inputs').classList.toggle('hidden', p.ifMode !== '16_8');
+            document.getElementById('if-52-box').classList.toggle('hidden', p.ifMode !== '5_2');
+            document.getElementById('if-start').value = state.ifWindow.start;
+            document.getElementById('if-end').value = state.ifWindow.end;
+            document.getElementById('if-52-days').innerHTML = DAYS.map(d =>
+                `<button type="button" class="btn font-mono ${state.if52Days.includes(d)?'btn-accent':''}" style="padding:4px 10px;" onclick="toggle52Day('${d}')">${d}</button>`
+            ).join('');
+            tickIfTimer();
+        }
+        function tickIfTimer() {
+            const p = DIETS[state.dietMode];
+            const pill = document.getElementById('home-if-pill');
+            if (!p || !p.ifMode) {
+                if (pill) pill.textContent = `● ${DIETS[state.dietMode].label}`;
+                return;
+            }
+            const badge = document.getElementById('if-status-badge'), txt = document.getElementById('if-live-timer');
+            if (p.ifMode === '5_2') {
+                const low = state.if52Days.includes(state.selectedDay);
+                if (badge) badge.textContent = low ? '5:2 IPOCALORICO' : '5:2 STANDARD';
+                if (txt) txt.textContent = low ? '~500–600 kcal · proteine alte' : 'Target normale';
+                if (pill) pill.textContent = low ? '● IF 5:2 · Giorno Low-Kcal' : '● IF 5:2 · Giorno Base';
+                return;
+            }
+            const now = new Date(), cur = now.getHours() * 60 + now.getMinutes();
+            const [sh, sm] = state.ifWindow.start.split(':').map(Number);
+            const [eh, em] = state.ifWindow.end.split(':').map(Number);
+            const sMin = (sh||12)*60 + (sm||0), eMin = (eh||20)*60 + (em||0);
+            const open = sMin <= eMin ? (cur >= sMin && cur < eMin) : (cur >= sMin || cur < eMin);
+            let diff = (open ? eMin : sMin) - cur; if (diff <= 0) diff += 1440;
+            const hh = String(Math.floor(diff/60)).padStart(2,'0'), mm = String(diff%60).padStart(2,'0'), ss = String(59 - now.getSeconds()).padStart(2,'0');
+            if (badge) badge.textContent = open ? `FINESTRA APERTA (${state.ifWindow.start}–${state.ifWindow.end})` : `DIGIUNO 16:8 (${state.ifWindow.start}–${state.ifWindow.end})`;
+            if (txt) txt.textContent = `${open ? 'Chiude' : 'Apre'} tra ${hh}:${mm}:${ss}`;
+            if (pill) pill.textContent = `● IF 16:8 · ${open ? 'Finestra aperta' : 'Digiuno'} (${hh}:${mm})`;
+        }
+
+        function computeAdaptation(d, m, base) {
+            const p = DIETS[state.dietMode];
+            let text = base.text, cat = base.cat, tags = [];
+            if (p.isVeg && (cat === 'pesce' || cat === 'bianca' || cat === 'rossa')) {
+                cat = 'legumi';
+                text = m === 'cena'
+                    ? 'Tofu/tempeh (140–160 g) + verdure amare + limone/EVO (B12, ferro+vit. C, zinco)'
+                    : 'Ceci/lenticchie (180 g cotti) + verdure + limone/EVO (ferro non-eme + zinco)';
+                tags.push('VEG');
+            }
+            if (p.ifMode === '16_8' && m === 'colazione') {
+                text = `Finestra IF (${state.ifWindow.start}–${state.ifWindow.end}): colazione spostata/accorpata con proteine`;
+                tags.push('IF 16:8');
+            }
+            if (p.ifMode === '5_2' && state.if52Days.includes(d)) {
+                tags.push('5:2 ~550 KCAL');
+                if (m === 'colazione') text = 'Acqua/tè/caffè amaro o skyr 100 g (5:2)';
+                if (m === 'pranzo') text = p.isVeg ? 'Zuppa legumi light (120 g) + finocchi (proteine alte)' : 'Merluzzo/sgombro (110 g) + bietole (5:2)';
+                if (m === 'cena') text = p.isVeg ? 'Tofu/uovo (1 pz) + cicoria (5:2)' : 'Tacchino/merluzzo (100 g) + verdure (5:2)';
+            }
+            return { text, cat, adapted: tags.length > 0, tags };
+        }
+        function getEffectiveMeal(d, m) {
+            const swap = state.mealSwaps[`${d}-${m}`];
+            const base = swap ? { text:swap.text, cat:swap.cat, swapped:true } : { ...PLAN_DATA[d][m], swapped:false };
+            const ad = computeAdaptation(d, m, base);
+            return { text: swap ? swap.text : ad.text, cat: swap ? swap.cat : ad.cat, swapped: base.swapped, adapted: !swap && ad.adapted, tags: ad.tags };
+        }
+        function applyDietToSwaps() {
+            DAYS.forEach(d => ['colazione','pranzo','cena'].forEach(m => {
+                const ad = computeAdaptation(d, m, PLAN_DATA[d][m]);
+                if (ad.adapted) state.mealSwaps[`${d}-${m}`] = { text:ad.text, cat:ad.cat };
+            }));
+            saveState(); renderPlan(); renderKPIs(); toast('Protocollo applicato ai pasti');
+        }
+        function restoreBaseSwaps() { state.mealSwaps = {}; saveState(); renderPlan(); renderKPIs(); toast('Base ripristinata'); }
+
+        /* === COACH & ERRORI === */
+        function renderCoachAlerts() {
+            const alerts = [];
+            const evoMax = GOAL_TARGETS[state.goal].evoMax;
+            const evoDaysOver = DAYS.filter(d => (state.evoCount[d] || 0) > evoMax);
+            if (evoDaysOver.length) {
+                alerts.push({ cls:'err', msg:`Olio EVO oltre il tetto (${evoMax}/gg) su: ${evoDaysOver.join(', ')}. Misura con cucchiaio.` });
+            }
+
+            let rossaCount = 0, swapsCount = 0, skippedCena = 0;
+            DAYS.forEach(d => ['colazione','pranzo','cena'].forEach(m => {
+                const eff = getEffectiveMeal(d, m);
+                if (eff.cat === 'rossa') rossaCount++;
+                if (eff.swapped) swapsCount++;
+                if (m === 'cena' && state.skippedMeals[`${d}-${m}`]) skippedCena++;
+            }));
+            if (!DIETS[state.dietMode].isVeg && rossaCount > 1) {
+                alerts.push({ cls:'err', msg:`Carne rossa a ${rossaCount}/sett (limite max 1/sett). Usa Auto-Bilancia o Piano B.` });
+            }
+            if (swapsCount >= 5) {
+                alerts.push({ cls:'warn', msg:`${swapsCount} modifiche/Piano B attivi: non usare il Piano B come "carta bianca" su porzioni e condimenti.` });
+            }
+            if (skippedCena > 0) {
+                alerts.push({ cls:'warn', msg:`${skippedCena} cena/e saltata/e: nessun recupero il giorno dopo, riprendi dal pasto successivo.` });
+            }
+            if (DIETS[state.dietMode].ifMode && state.wellbeing.bloat === 'alto') {
+                alerts.push({ cls:'warn', msg:'Digiuno intermittente + gonfiore alto: evita finestre troppo strette e riduci crucifere crude.' });
+            }
+            if (DIETS[state.dietMode].isVeg) {
+                alerts.push({ cls:'ok', msg:'Checklist Vegetariana: associa ferro non-eme + vitamina C (limone/arance), cura B12, zinco e omega-3.' });
+            }
+            if (!alerts.length) {
+                alerts.push({ cls:'ok', msg:'Regia allineata: olio EVO, frequenze e protocollo entro i parametri.' });
+            }
+            document.getElementById('coach-count').textContent = `${alerts.filter(a=>a.cls!=='ok').length} avvisi`;
+            document.getElementById('coach-alerts').innerHTML = alerts.map(a => `<div class="coach-alert ${a.cls}">${esc(a.msg)}</div>`).join('');
+        }
+
+        /* === BENTO HOME HERO === */
+        function renderHomeBento() {
+            let done = 0;
+            const cnt = { legumi:0, pesce:0, bianca:0, rossa:0 };
+            DAYS.forEach(d => ['colazione','pranzo','cena'].forEach(m => {
+                const k = `${d}-${m}`;
+                if (state.completedMeals[k]) {
+                    done++;
+                    const eff = getEffectiveMeal(d, m);
+                    if (cnt[eff.cat] !== undefined) cnt[eff.cat]++;
+                }
+            }));
+            const pct = Math.round((done / 21) * 100);
+            const ring = document.getElementById('home-ring');
+            if (ring) ring.style.strokeDashoffset = 314.16 - (pct / 100) * 314.16;
+            const pctEl = document.getElementById('home-pct');
+            if (pctEl) pctEl.textContent = pct + '%';
+            const ratioEl = document.getElementById('home-ratio');
+            if (ratioEl) ratioEl.textContent = `${done}/21`;
+
+            const rows = [
+                { l:'Legumi', v:cnt.legumi, m:7, c:'linear-gradient(90deg,#10b981,#34d399)' },
+                { l:'Pesce', v:cnt.pesce, m:3, c:'linear-gradient(90deg,#14b8a6,#2dd4bf)' },
+                { l:'Bianca', v:cnt.bianca, m:2, c:'linear-gradient(90deg,#f59e0b,#fbbf24)' },
+                { l:'Rossa', v:cnt.rossa, m:1, c:'linear-gradient(90deg,#f43f5e,#fb7185)' }
+            ];
+            const barsEl = document.getElementById('home-freq-bars');
+            if (barsEl) {
+                barsEl.innerHTML = rows.map(r => `
+                    <div class="bento-freq-row font-mono">
+                        <span>${r.l}</span>
+                        <div class="progress-track" style="height:7px;">
+                            <div class="progress-fill" style="width:${Math.min(100,(r.v/r.m)*100)}%;background:${r.c};"></div>
+                        </div>
+                        <span class="muted" style="text-align:right;">${r.v}/${r.m}</span>
+                    </div>`).join('');
+            }
+            tickIfTimer();
+        }
+
+        /* === SETTIMANA === */
+        function setGoal(g) { state.goal = g; saveState(); renderPlan(); }
+        function setPlanView(v) { state.planView = v; saveState(); renderPlan(); }
+        function selectDay(d) { state.selectedDay = d; saveState(); renderPlan(); renderIfBox(); }
+        function updateEvo(delta) {
+            state.evoCount[state.selectedDay] = Math.max(0, Math.min(6, (state.evoCount[state.selectedDay] || 0) + delta));
+            saveState(); renderEvo(); renderCoachAlerts(); renderKPIs();
+        }
+        function renderEvo() {
+            const max = GOAL_TARGETS[state.goal].evoMax, cur = state.evoCount[state.selectedDay] || 0;
+            document.getElementById('evo-day-lbl').textContent = state.selectedDay;
+            document.getElementById('evo-sub').textContent = `Tetto (${state.goal}): ${max} cucchiai`;
+            document.getElementById('evo-count').textContent = cur;
+            const bar = document.getElementById('evo-bar');
+            bar.style.width = Math.min(100, (cur/max)*100) + '%';
+            bar.style.background = cur > max ? 'linear-gradient(90deg,var(--amber),var(--rose))' : 'linear-gradient(90deg,#10b981,#34d399,#2dd4bf)';
+            document.getElementById('evo-warn').classList.toggle('hidden', cur <= max);
+        }
+        function toggleDone(k) { state.completedMeals[k] = !state.completedMeals[k]; if (state.completedMeals[k]) delete state.skippedMeals[k]; saveState(); renderPlan(); renderKPIs(); }
+        function toggleSkip(k) { state.skippedMeals[k] = !state.skippedMeals[k]; if (state.skippedMeals[k]) delete state.completedMeals[k]; saveState(); renderPlan(); renderKPIs(); renderCoachAlerts(); if (state.skippedMeals[k]) toast('Cena saltata — nessun recupero domani'); }
+        function saveNote(k, v) { state.mealNotes[k] = v; saveState(); }
+
+        function autoBalanceWeek() {
+            let changes = 0;
+            const prof = DIETS[state.dietMode];
+            if (!prof.isVeg) {
+                let rossa = 0, pesce = 0;
+                DAYS.forEach(d => ['colazione','pranzo','cena'].forEach(m => {
+                    const eff = getEffectiveMeal(d, m);
+                    if (eff.cat === 'rossa') rossa++;
+                    if (eff.cat === 'pesce') pesce++;
+                }));
+                if (rossa > 1) {
+                    DAYS.slice().reverse().forEach(d => ['cena','pranzo'].forEach(m => {
+                        if (rossa > 1 && getEffectiveMeal(d,m).cat === 'rossa') {
+                            state.mealSwaps[`${d}-${m}`] = { text:'2 uova o tofu alla piastra + contorno amaro', cat:'legumi' };
+                            rossa--; changes++;
+                        }
+                    }));
+                }
+                if (pesce < 2) {
+                    for (const [d,m] of [['Gio','cena'],['Dom','cena']]) {
+                        if (pesce >= 2) break;
+                        if (getEffectiveMeal(d,m).cat !== 'pesce') {
+                            state.mealSwaps[`${d}-${m}`] = { text:'Sgombro/merluzzo (140–150 g) + bietole/finocchi', cat:'pesce' };
+                            pesce++; changes++;
+                        }
+                    }
+                }
+            }
+            saveState(); renderPlan(); renderKPIs();
+            toast(changes ? `Auto-Bilancia: ${changes} correzioni` : 'Settimana già bilanciata');
+        }
+
+        function renderPlan() {
+            document.getElementById('diet-selector').value = state.dietMode;
+            document.getElementById('goal-dimagrimento').classList.toggle('active', state.goal === 'dimagrimento');
+            document.getElementById('goal-mantenimento').classList.toggle('active', state.goal === 'mantenimento');
+            const isDay = state.planView === 'day';
+            document.getElementById('plan-day-view').classList.toggle('hidden', !isDay);
+            document.getElementById('plan-week-view').classList.toggle('hidden', isDay);
+            document.getElementById('btn-view-day').className = `btn font-mono ${isDay?'btn-accent':''}`;
+            document.getElementById('btn-view-week').className = `btn font-mono ${!isDay?'btn-accent':''}`;
+            document.getElementById('goal-summary').textContent = `${GOAL_TARGETS[state.goal].label} · ${DIETS[state.dietMode].label}`;
+            renderEvo(); renderIfBox(); renderCoachAlerts(); renderHomeBento();
+
+            document.getElementById('day-selector').innerHTML = DAYS.map(d =>
+                `<button type="button" class="day-chip font-mono ${d===state.selectedDay?'active':''}" onclick="selectDay('${d}')">${d}</button>`
+            ).join('');
+
+            const labels = { colazione:'Colazione', pranzo:'Pranzo', cena:'Cena' };
+            const portions = GOAL_TARGETS[state.goal].portions;
+            document.getElementById('day-meals-container').innerHTML = ['colazione','pranzo','cena'].map(m => {
+                const k = `${state.selectedDay}-${m}`, eff = getEffectiveMeal(state.selectedDay, m);
+                const done = !!state.completedMeals[k], skip = !!state.skippedMeals[k];
+                return `<div class="panel stack">
+                    <div class="row" style="align-items:flex-start;">
+                        <div class="stack" style="gap:6px;flex:1;">
+                            <div class="row-gap">
+                                <span class="font-mono" style="font-size:11px;font-weight:800;color:var(--cyan);text-transform:uppercase;">${labels[m]}</span>
+                                <span class="badge badge-${eff.cat}">${BADGE_LABELS[eff.cat] || eff.cat}</span>
+                                <span class="badge font-mono">${esc(portions[eff.cat] || '')}</span>
+                                ${eff.adapted ? `<span class="badge badge-pesce font-mono">${esc(eff.tags.join(' · '))}</span>` : ''}
+                                ${eff.swapped ? '<span class="badge badge-bianca font-mono">MODIFICATO</span>' : ''}
+                                ${skip ? '<span class="badge badge-bianca font-mono">SALTATA</span>' : ''}
+                            </div>
+                            <div style="font-size:15px;font-weight:600;line-height:1.35;${(done||skip)?'text-decoration:line-through;opacity:0.55;':''}">${esc(eff.text)}</div>
+                        </div>
+                        <button type="button" class="check-box ${done?'done':''}" onclick="toggleDone('${k}')" aria-label="Completato">${done?'✓':''}</button>
+                    </div>
+                    <input type="text" class="input font-mono" style="padding:8px 12px;font-size:12px;" value="${esc(state.mealNotes[k]||'')}" onchange="saveNote('${k}',this.value)" placeholder="Nota opzionale...">
+                    <div class="row font-mono" style="padding-top:8px;border-top:1px solid var(--border-subtle);font-size:12px;">
+                        <div class="row-gap">
+                            <button type="button" class="btn" style="padding:5px 11px;color:var(--cyan);" onclick="openSwapModal('${state.selectedDay}','${m}','edit')">✏️ Modifica</button>
+                            <button type="button" class="btn" style="padding:5px 11px;color:var(--accent);" onclick="openSwapModal('${state.selectedDay}','${m}','swap')">⇄ Piano B</button>
+                            ${eff.swapped ? `<button type="button" class="btn btn-danger" style="padding:5px 11px;" onclick="resetMealSwapDirect('${state.selectedDay}','${m}')">↺ Ripristina</button>` : ''}
+                            ${m==='cena' ? `<button type="button" class="btn" style="padding:5px 11px;" onclick="toggleSkip('${k}')">${skip?'Ripristina cena':'Salta la cena'}</button>` : ''}
+                        </div>
+                        <span class="muted" style="font-size:10px;">${done?'COMPLETATO ✓':skip?'NO_RECOVERY':'DA FARE'}</span>
+                    </div>
+                </div>`;
+            }).join('');
+
+            document.getElementById('week-table-body').innerHTML = DAYS.map(d => {
+                const c = getEffectiveMeal(d,'colazione'), p = getEffectiveMeal(d,'pranzo'), ce = getEffectiveMeal(d,'cena');
+                return `<tr>
+                    <td class="font-mono" style="font-weight:800;color:var(--accent);">${d}</td>
+                    <td class="editable-cell" onclick="openSwapModal('${d}','colazione','edit')">${esc(c.text)}${c.swapped?' ✎':''}</td>
+                    <td class="editable-cell" onclick="openSwapModal('${d}','pranzo','edit')">${esc(p.text)}${p.swapped?' ✎':''}</td>
+                    <td class="editable-cell" onclick="openSwapModal('${d}','cena','edit')">${esc(ce.text)}${ce.swapped?' ✎':''}</td>
+                </tr>`;
+            }).join('');
+        }
+
+        /* === MODALE EDITOR & PIANO B === */
+        function allPresets() {
+            const custom = state.customMealPresets.map(p => ({ title:'Preset · ' + (p.title||'Salvato'), cat:p.cat||'legumi', alt:p.text, limit:'Preset utente' }));
+            return [...custom, ...PIANO_B_DATA];
+        }
+        function openSwapModal(day, meal, mode='swap') {
+            swapTarget = { day, meal };
+            const eff = getEffectiveMeal(day, meal);
+            document.getElementById('swap-title').textContent = mode === 'edit' ? 'Modifica Pasto' : 'Sostituisci (Piano B)';
+            document.getElementById('swap-sub').textContent = `${DAY_NAMES[day]} · ${meal.toUpperCase()}`;
+            document.getElementById('edit-meal-text').value = eff.text;
+            document.getElementById('edit-meal-cat').value = eff.cat || 'legumi';
+            document.getElementById('edit-save-preset').checked = false;
+            document.getElementById('swap-options').innerHTML = allPresets().map((it, i) => `
+                <button type="button" class="btn stack" style="text-align:left;align-items:flex-start;padding:12px 14px;border-radius:16px;" onclick="applyPreset(${i})">
+                    <span class="font-mono" style="font-size:11px;color:var(--accent);">${esc(it.title)} →</span>
+                    <span style="font-size:13px;">${esc(it.alt)}</span>
+                    <span class="muted font-mono" style="font-size:10px;">${esc(it.limit)}</span>
+                </button>`).join('');
+            document.getElementById('swap-modal').classList.add('open');
+            if (mode === 'edit') document.getElementById('edit-meal-text').focus();
+        }
+        function closeSwapModal() { document.getElementById('swap-modal').classList.remove('open'); swapTarget = null; }
+        function applyPreset(i) { const p = allPresets()[i]; if (p && swapTarget) applyMealSwap(p.alt, p.cat); }
+        function saveCustomMeal() {
+            if (!swapTarget) return;
+            const text = document.getElementById('edit-meal-text').value.trim();
+            const cat = document.getElementById('edit-meal-cat').value || 'legumi';
+            if (!text) { toast('Inserisci un alimento'); return; }
+            if (document.getElementById('edit-save-preset').checked) {
+                state.customMealPresets.unshift({ title:`${swapTarget.day} ${swapTarget.meal}`, text, cat });
+                state.customMealPresets = state.customMealPresets.slice(0, 12);
+            }
+            applyMealSwap(text, cat);
+        }
+        function applyMealSwap(text, cat) {
+            if (!swapTarget) return;
+            state.mealSwaps[`${swapTarget.day}-${swapTarget.meal}`] = { text, cat };
+            saveState(); closeSwapModal(); renderPlan(); renderKPIs(); toast('Pasto salvato');
+        }
+        function resetMealSwapDirect(day, meal) { delete state.mealSwaps[`${day}-${meal}`]; saveState(); renderPlan(); renderKPIs(); toast('Ripristinato'); }
+        function resetMealSwap() { if (swapTarget) { resetMealSwapDirect(swapTarget.day, swapTarget.meal); closeSwapModal(); } }
+
+        /* === KPI & TREND SVG === */
+        function renderKPIs() {
+            let done = 0, evoTot = 0;
+            const cnt = { pesce:0, bianca:0, rossa:0, legumi:0 }, daily = [];
+            DAYS.forEach(d => {
+                evoTot += (state.evoCount[d] || 0);
+                let dc = 0;
+                ['colazione','pranzo','cena'].forEach(m => {
+                    const k = `${d}-${m}`;
+                    if (state.completedMeals[k]) { done++; dc++; const eff = getEffectiveMeal(d,m); if (cnt[eff.cat] !== undefined) cnt[eff.cat]++; }
+                });
+                daily.push(dc);
+            });
+            const pct = Math.round((done/21)*100);
+            document.getElementById('kpi-ring').style.strokeDashoffset = 263.89 - (pct/100)*263.89;
+            document.getElementById('kpi-pct').textContent = pct + '%';
+            document.getElementById('kpi-ratio').textContent = `${done}/21 pasti`;
+            document.getElementById('kpi-evo-tot').textContent = `EVO 7gg: ${evoTot}`;
+            renderHomeBento();
+
+            const prof = DIETS[state.dietMode];
+            document.getElementById('kpi-diet-name').textContent = prof.label;
+            const rows = prof.isVeg
+                ? [
+                    {l:'Legumi / Tofu / Tempeh',v:cnt.legumi,m:7,t:'5–7+/sett',c:'linear-gradient(90deg,#10b981,#34d399)'},
+                    {l:'Carne bianca (veg)',v:0,m:1,t:'0/sett',c:'var(--muted)'},
+                    {l:'Carne rossa (veg)',v:0,m:1,t:'0/sett',c:'var(--muted)'},
+                    {l:'Pesce (veg)',v:0,m:1,t:'0/sett',c:'var(--muted)'}
+                ]
+                : [
+                    {l:'Pesce',v:cnt.pesce,m:3,t:'2–3/sett',c:'linear-gradient(90deg,#14b8a6,#2dd4bf)'},
+                    {l:'Carne bianca',v:cnt.bianca,m:2,t:'1–2/sett',c:'linear-gradient(90deg,#f59e0b,#fbbf24)'},
+                    {l:'Carne rossa',v:cnt.rossa,m:1,t:'max 1/sett',c:'linear-gradient(90deg,#f43f5e,#fb7185)'},
+                    {l:'Legumi',v:cnt.legumi,m:5,t:'3–5+/sett',c:'linear-gradient(90deg,#10b981,#34d399)'}
+                ];
+            document.getElementById('kpi-bars').innerHTML = rows.map(r => `
+                <div class="stack" style="gap:4px;">
+                    <div class="row font-mono" style="font-size:12px;"><span>${esc(r.l)}</span><span class="muted">${r.v} / ${r.t}</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width:${Math.min(100,(r.v/r.m)*100)}%;background:${r.c};"></div></div>
+                </div>`).join('');
+            document.getElementById('kpi-notes').textContent = prof.note + (prof.ifMode==='5_2' ? ` · Giorni 5:2: ${state.if52Days.join(', ')}` : '');
+
+            const bars = DAYS.map((d,i) => {
+                const x = 44 + i*76, evo = state.evoCount[d]||0, bh = Math.min(88, evo*22), y = 110 - (daily[i]/3)*80;
+                return `<rect x="${x-12}" y="${120-bh}" width="24" height="${bh}" rx="6" fill="rgba(45,212,191,0.3)" stroke="rgba(45,212,191,0.8)"/>
+                    <text x="${x}" y="138" text-anchor="middle" fill="#8ea99e" font-size="11">${d}</text>
+                    <circle cx="${x}" cy="${y}" r="5" fill="#34d399"/>`;
+            }).join('');
+            const poly = DAYS.map((d,i) => `${44+i*76},${110-(daily[i]/3)*80}`).join(' ');
+            document.getElementById('kpi-chart').innerHTML = `<svg viewBox="0 0 590 150" style="width:100%;min-width:460px;height:auto;">${bars}<polyline fill="none" stroke="#34d399" stroke-width="2.5" points="${poly}"/></svg>`;
+            renderWellbeing();
+        }
+        function setWellbeing(k, v) { state.wellbeing[k] = v; saveState(); renderWellbeing(); renderCoachAlerts(); }
+        function renderWellbeing() {
+            const b = state.wellbeing.bloat, h = state.wellbeing.hunger;
+            document.querySelectorAll('#tracker-bloat button').forEach(btn => btn.className = `btn ${btn.dataset.val===b?'btn-accent':''}` );
+            document.querySelectorAll('#tracker-hunger button').forEach(btn => btn.className = `btn ${btn.dataset.val===h?'btn-accent':''}` );
+            document.getElementById('bloat-tip').textContent = b==='alto' ? 'Risciacqua bene i legumi, usa alloro/cumino/zenzero e riduci le crucifere crude.' : b==='medio' ? 'Mantieni cottura morbida su broccoli e verza.' : 'Tolleranza ottimale alle fibre.';
+            document.getElementById('hunger-tip').textContent = h==='si' ? 'Alza prima il volume di verdura calda/brodo a cena; se serve 30–40 g pane integrale.' : 'Sazietà serale regolare.';
+            document.getElementById('micro-check').textContent = DIETS[state.dietMode].isVeg
+                ? 'Micronutrienti Veg: verifica B12, associa limone/arance ai legumi per il ferro non-eme, includi semi di zucca/sesamo per lo zinco.'
+                : 'Micronutrienti Base: mantieni 2–3 porzioni di pesce azzurro/settimana per EPA/DHA e verdure amare per folati.';
+        }
+
+        /* === 3 TIMER PARALLELI & BATCH === */
+        const timerSlots = [
+            { id:1, sec:20*60, def:20, running:false, iv:null, key:'t1', color:'var(--accent)' },
+            { id:2, sec:15*60, def:15, running:false, iv:null, key:'t2', color:'var(--cyan)' },
+            { id:3, sec:10*60, def:10, running:false, iv:null, key:'t3', color:'var(--amber)' }
+        ];
+        function fmtSec(s) { return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`; }
+        function renderTimersGrid() {
+            document.getElementById('timers-grid').innerHTML = timerSlots.map(t => `
+                <div class="panel stack">
+                    <div class="row">
+                        <input class="input font-mono" style="width:165px;padding:4px 10px;font-size:11px;color:${t.color};" value="${esc(state.timerLabels[t.key])}" onchange="renameTimer(${t.id},this.value)">
+                        <span class="badge font-mono">SLOT 0${t.id}</span>
+                    </div>
+                    <div id="t-disp-${t.id}" class="font-mono" style="font-size:36px;font-weight:900;color:${t.color};text-shadow:0 0 18px rgba(52,211,153,0.22);">${fmtSec(t.sec)}</div>
+                    <div class="row-gap">
+                        ${[15,20,25,35].map(m => `<button type="button" class="btn font-mono" style="padding:4px 9px;" onclick="setTimer(${t.id},${m})">${m}m</button>`).join('')}
+                    </div>
+                    <div class="row-gap">
+                        <button type="button" id="t-btn-${t.id}" class="btn btn-accent font-mono" style="flex:1;" onclick="toggleTimer(${t.id})">${t.running?'Pausa':'Start'}</button>
+                        <button type="button" class="btn font-mono" onclick="resetTimer(${t.id})">Reset</button>
+                    </div>
+                </div>`).join('');
+        }
+        function renameTimer(id, v) { const t = timerSlots.find(x=>x.id===id); if (t) { state.timerLabels[t.key] = v.trim() || 'Timer'; saveState(); } }
+        function setTimer(id, min) { const t = timerSlots.find(x=>x.id===id); if (!t) return; clearInterval(t.iv); t.running=false; t.sec=min*60; renderTimersGrid(); }
+        function resetTimer(id) { const t = timerSlots.find(x=>x.id===id); if (t) setTimer(id, t.def); }
+        function beep() { try { const ctx = new (window.AudioContext||window.webkitAudioContext)(); const o = ctx.createOscillator(); o.frequency.value=880; o.connect(ctx.destination); o.start(); o.stop(ctx.currentTime+0.35); } catch(_){} }
+        function toggleTimer(id) {
+            const t = timerSlots.find(x=>x.id===id); if (!t) return;
+            if (t.running) { clearInterval(t.iv); t.running=false; renderTimersGrid(); return; }
+            t.running=true; renderTimersGrid();
+            t.iv = setInterval(() => {
+                if (t.sec > 0) { t.sec--; const el = document.getElementById('t-disp-'+t.id); if (el) el.textContent = fmtSec(t.sec); }
+                else { clearInterval(t.iv); t.running=false; beep(); toast('⏰ Timer completato!'); renderTimersGrid(); }
+            }, 1000);
+        }
+        function toggleBatch(id) { state.batchDone[id] = !state.batchDone[id]; saveState(); renderBatch(); }
+        function renderBatch() {
+            const done = BATCH_ITEMS.filter(b => state.batchDone[b.id]).length;
+            document.getElementById('batch-prog').textContent = `${done}/${BATCH_ITEMS.length}`;
+            document.getElementById('batch-list').innerHTML = BATCH_ITEMS.map(b => {
+                const ok = !!state.batchDone[b.id];
+                return `<label class="btn row" style="justify-content:flex-start;padding:12px 14px;border-radius:16px;cursor:pointer;">
+                    <input type="checkbox" ${ok?'checked':''} onchange="toggleBatch('${b.id}')">
+                    <div class="stack" style="gap:2px;text-align:left;">
+                        <span class="font-mono" style="font-size:11px;color:var(--accent);">${esc(b.title)}</span>
+                        <span style="font-size:13px;${ok?'text-decoration:line-through;opacity:0.55;':''}">${esc(b.text)}</span>
+                    </div>
+                </label>`;
+            }).join('');
+        }
+
+        /* === SPESA SMART === */
+        function groceryGroups() {
+            const p = DIETS[state.dietMode];
+            if (!p.isVeg) return GROCERY_BASE;
+            return GROCERY_BASE.map(g => g.cat !== 'Pesce e Carni' ? g : {
+                cat:'Proteine Vegetali (Tofu, Tempeh & Uova)', est:24,
+                items:[{id:'veg1',name:'Tofu al naturale / affumicato',qty:250,unit:'g'},{id:'veg2',name:'Tempeh fermentato',qty:200,unit:'g'},{id:'p5',name:'Uova',qty:4,unit:'uova'}]
+            });
+        }
+        function setPeopleCount(n) { state.peopleCount = n; saveState(); renderGrocery(); }
+        function updateBudget(v) { state.groceryBudget = Math.max(0, Number(v)||0); saveState(); renderGrocery(); }
+        function toggleOnlyToBuy() { state.onlyToBuy = document.getElementById('filter-to-buy').checked; saveState(); renderGrocery(); }
+        function toggleGroc(id) { state.groceryChecked[id] = !state.groceryChecked[id]; saveState(); renderGrocery(); }
+        function addCustomGrocery(e) {
+            e.preventDefault(); const inp = document.getElementById('custom-grocery-input'); const name = inp.value.trim();
+            if (!name) return; state.customGroceries.push({ id:'cg_'+Date.now(), name, checked:false }); inp.value=''; saveState(); renderGrocery(); toast('Aggiunto');
+        }
+        function toggleCG(id) { const it = state.customGroceries.find(x=>x.id===id); if (it) it.checked=!it.checked; saveState(); renderGrocery(); }
+        function delCG(id) { state.customGroceries = state.customGroceries.filter(x=>x.id!==id); saveState(); renderGrocery(); }
+        function copyGrocery() {
+            const p = state.peopleCount, lines = [`*Spesa Piano Invernale (${DIETS[state.dietMode].label}, ${p} pax)*`,''];
+            groceryGroups().forEach(g => {
+                const rem = g.items.filter(i=>!state.groceryChecked[i.id]); if (!rem.length) return;
+                lines.push(`*${g.cat}*`);
+                rem.forEach(i => { const q=(i.qty*p)%1===0?i.qty*p:(i.qty*p).toFixed(1); lines.push(`- ${i.name} (${i.unit==='set'||i.unit==='bottiglia'?'1 '+i.unit:q+' '+i.unit})`); });
+                lines.push('');
+            });
+            const ta = document.createElement('textarea'); ta.value = lines.join('\n'); document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); toast('Lista copiata'); } catch(_) { toast('Copia non supportata'); }
+            document.body.removeChild(ta);
+        }
+        function renderGrocery() {
+            [1,2,3,4].forEach(n => document.getElementById('ppl-'+n).classList.toggle('active', state.peopleCount===n));
+            document.getElementById('filter-to-buy').checked = state.onlyToBuy;
+            const p = state.peopleCount;
+            let tot=0, rem=0, estTot=0, estRem=0;
+            let html = groceryGroups().map(g => {
+                const gt = g.items.length, gr = g.items.filter(i=>!state.groceryChecked[i.id]).length;
+                tot+=gt; rem+=gr; const ge = g.est*p; estTot+=ge; estRem += gt ? ge*(gr/gt) : 0;
+                const vis = state.onlyToBuy ? g.items.filter(i=>!state.groceryChecked[i.id]) : g.items;
+                if (!vis.length) return '';
+                return `<div class="stack" style="gap:6px;">
+                    <div class="row font-mono" style="font-size:11px;color:var(--cyan);text-transform:uppercase;"><span>${esc(g.cat)}</span><span>${gt-gr}/${gt} · ~€${ge.toFixed(0)}</span></div>
+                    ${vis.map(i => {
+                        const ok = !!state.groceryChecked[i.id], q = (i.qty*p)%1===0?i.qty*p:(i.qty*p).toFixed(1);
+                        return `<label class="btn row" style="padding:10px 14px;border-radius:16px;cursor:pointer;">
+                            <span class="row-gap"><input type="checkbox" ${ok?'checked':''} onchange="toggleGroc('${i.id}')"><span style="${ok?'text-decoration:line-through;opacity:0.5;':''}">${esc(i.name)}</span></span>
+                            <span class="muted font-mono">${i.unit==='set'||i.unit==='bottiglia'?'1 '+i.unit:q+' '+i.unit}</span>
+                        </label>`;
+                    }).join('')}
+                </div>`;
+            }).join('');
+            const cg = state.onlyToBuy ? state.customGroceries.filter(x=>!x.checked) : state.customGroceries;
+            if (cg.length) {
+                html += `<div class="stack" style="gap:6px;"><div class="font-mono" style="font-size:11px;color:var(--amber);">PERSONALIZZATI</div>${cg.map(i =>
+                    `<div class="btn row" style="padding:10px 14px;border-radius:16px;"><label class="row-gap" style="flex:1;cursor:pointer;"><input type="checkbox" ${i.checked?'checked':''} onchange="toggleCG('${i.id}')"><span style="${i.checked?'text-decoration:line-through;opacity:0.5;':''}">${esc(i.name)}</span></label><button type="button" class="btn btn-danger icon-btn" style="width:28px;height:28px;" onclick="delCG('${i.id}')">✕</button></div>`
+                ).join('')}</div>`;
+            }
+            document.getElementById('grocery-container').innerHTML = html || '<div class="muted font-mono" style="text-align:center;padding:18px;">Tutto acquistato ✓</div>';
+            document.getElementById('grocery-summary').textContent = `Rimasti ${rem}/${tot} · Stima residua ~€${estRem.toFixed(0)} (tot ~€${estTot.toFixed(0)})`;
+            const bEl = document.getElementById('grocery-budget');
+            if (bEl && document.activeElement !== bEl) bEl.value = state.groceryBudget;
+            const diff = state.groceryBudget - estRem, st = document.getElementById('budget-status');
+            st.style.color = diff < 0 ? 'var(--rose)' : 'var(--accent)';
+            st.textContent = diff < 0 ? `⚠️ Fuori budget €${Math.abs(diff).toFixed(0)}` : `✓ Margine €${diff.toFixed(0)}`;
+        }
+
+        /* === REGOLE, RESET, BACKUP & PALETTE === */
+        function renderRulesCards() {
+            document.getElementById('protocols-cards').innerHTML = SCIENTIFIC_CARDS.map(c => `
+                <div class="panel stack" style="gap:6px;padding:14px;">
+                    <div class="font-mono" style="font-size:13px;font-weight:800;color:var(--cyan);">${esc(c.title)}</div>
+                    <div style="font-size:12px;"><strong>Evidenza:</strong> ${esc(c.ev)}</div>
+                    <div class="muted" style="font-size:12px;">${esc(c.body)}</div>
+                    <div style="font-size:11px;color:var(--amber);">⚠️ ${esc(c.warn)}</div>
+                </div>`).join('');
+            document.getElementById('pianob-cards').innerHTML = PIANO_B_DATA.map(p => `
+                <div class="panel stack" style="gap:6px;padding:14px;">
+                    <div class="font-mono" style="font-size:13px;font-weight:800;color:var(--accent);">${esc(p.title)}</div>
+                    <div style="font-size:13px;">${esc(p.alt)}</div>
+                    <div class="muted" style="font-size:11px;">Contorno: ${esc(p.side)}</div>
+                    <span class="badge badge-pesce font-mono" style="align-self:flex-start;">${esc(p.limit)}</span>
+                </div>`).join('');
+        }
+        function openResetModal(scope) {
+            resetScope = scope;
+            document.getElementById('reset-title').textContent = scope==='day' ? `Reset ${DAY_NAMES[state.selectedDay]}?` : 'Reset intera settimana?';
+            document.getElementById('reset-desc').textContent = scope==='day' ? 'Azzera completamenti, cene saltate, modifiche e olio EVO del giorno.' : 'Azzera pasti, modifiche, olio EVO e batch. La spesa resta salva.';
+            document.getElementById('reset-modal').classList.add('open');
+        }
+        function closeResetModal() { document.getElementById('reset-modal').classList.remove('open'); }
+        function confirmReset() {
+            if (resetScope==='day') {
+                ['colazione','pranzo','cena'].forEach(m => { const k=`${state.selectedDay}-${m}`; delete state.completedMeals[k]; delete state.skippedMeals[k]; delete state.mealSwaps[k]; });
+                delete state.evoCount[state.selectedDay];
+            } else { state.completedMeals={}; state.skippedMeals={}; state.mealSwaps={}; state.evoCount={}; state.batchDone={}; }
+            saveState(); closeResetModal(); renderPlan(); renderKPIs(); renderBatch(); toast('Reset completato');
+        }
+        function renderDiagStats() {
+            const raw = localStorage.getItem(STORAGE_KEY) || '';
+            const kb = (new Blob([raw]).size / 1024).toFixed(1);
+            document.getElementById('diag-stats').textContent = `${kb} KB · ${Object.keys(state.mealSwaps).length} modifiche`;
+        }
+        function exportBackup() {
+            const blob = new Blob([JSON.stringify({ schema:'piano_invernale_v2', exportedAt:new Date().toISOString(), data:state }, null, 2)], { type:'application/json' });
+            const url = URL.createObjectURL(blob), a = document.createElement('a');
+            a.href=url; a.download=`piano_invernale_${new Date().toISOString().slice(0,10)}.json`; a.click(); URL.revokeObjectURL(url);
+            toast('Backup esportato');
+        }
+        function importBackup(e) {
+            const f = e.target.files?.[0]; if (!f) return;
+            const r = new FileReader();
+            r.onload = ev => {
+                try {
+                    const parsed = JSON.parse(ev.target.result);
+                    const candidate = (parsed && parsed.data && typeof parsed.data === 'object') ? parsed.data : parsed;
+                    if (!candidate || typeof candidate !== 'object') throw new Error('Struttura JSON non valida');
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+                    state = loadState(); saveState(); init(); toast('Backup importato');
+                } catch (err) { showDiag('JSON non valido: ' + err.message); }
+            };
+            r.readAsText(f);
+        }
+
+        const PALETTE_CMDS = [
+            { label:'Vai a Settimana', fn:()=>switchTab('settimana') },
+            { label:'Vai a KPI & Aderenza', fn:()=>switchTab('kpi') },
+            { label:'Vai a Batch & Timer', fn:()=>switchTab('batch') },
+            { label:'Vai a Spesa Smart', fn:()=>switchTab('spesa') },
+            { label:'Vai a Piano B & Regole', fn:()=>switchTab('regole') },
+            { label:'Protocollo: standard', fn:()=>setDietMode('standard') },
+            { label:'Protocollo: vegetariana', fn:()=>setDietMode('vegetariana') },
+            { label:'Protocollo: if_16_8', fn:()=>setDietMode('if_16_8') },
+            { label:'Protocollo: if_5_2', fn:()=>setDietMode('if_5_2') },
+            { label:'Protocollo: veg_if_16_8', fn:()=>setDietMode('veg_if_16_8') },
+            { label:'Applica protocollo ai pasti', fn:()=>applyDietToSwaps() },
+            { label:'⚡ Auto-Bilancia Settimana', fn:()=>autoBalanceWeek() },
+            { label:'🩺 Esporta Cartella Audit', fn:()=>exportClinicalFolder() },
+            { label:'Stampa / PDF', fn:()=>window.print() },
+            { label:'Cambia tema', fn:()=>toggleTheme() }
+        ];
+        function openPalette() { document.getElementById('palette-modal').classList.add('open'); const i=document.getElementById('palette-input'); i.value=''; renderPalette(); i.focus(); }
+        function closePalette() { document.getElementById('palette-modal').classList.remove('open'); }
+        function renderPalette() {
+            const q = (document.getElementById('palette-input').value||'').toLowerCase();
+            const list = PALETTE_CMDS.filter(c=>c.label.toLowerCase().includes(q));
+            const box = document.getElementById('palette-list');
+            box.innerHTML = list.map((c,i)=>`<button type="button" class="btn font-mono" style="justify-content:flex-start;" data-i="${i}">${esc(c.label)}</button>`).join('');
+            box.querySelectorAll('button').forEach(b=>{ b.onclick=()=>{ closePalette(); list[Number(b.dataset.i)].fn(); }; });
+        }
+        document.addEventListener('keydown', e => {
+            if ((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==='k') { e.preventDefault(); openPalette(); }
+            if (e.key==='Escape') { closePalette(); closeSwapModal(); closeResetModal(); }
+        });
+        window.addEventListener('online', updateNet);
+        window.addEventListener('offline', updateNet);
+
+        /* === MODULO AUDIT CLINICO-BIOLOGICO & AI CONNECTOR === */
+        const AI_SYSTEM_PROMPT = `
+Sei un assistente di educazione nutrizionale e audit di coerenza per un'app client-side.
+NON sei un medico, dietologo o biologo nutrizionista abilitato: non fai diagnosi, non prescrivi diete terapeutiche, non interpreti esami del sangue e non modifichi dosaggi di farmaci.
+`.trim();
+
+        function calcBioMetrics(p) {
+            const laf = Number(p.laf) || 1.2;
+            const bmr = (10 * Number(p.weightKg)) + (6.25 * Number(p.heightCm)) - (5 * Number(p.age)) + (p.sex === 'F' ? -161 : 5);
+            const tdee = bmr * laf;
+            const isLoss = state.goal === 'dimagrimento';
+            return {
+                bmr: Math.round(bmr), tdee: Math.round(tdee),
+                targetMin: Math.round(tdee - (isLoss ? 450 : 100)),
+                targetMax: Math.round(tdee - (isLoss ? 250 : -100)),
+                proteinMinG: Math.round(Number(p.weightKg) * (isLoss ? 1.2 : 1.0)),
+                proteinMaxG: Math.round(Number(p.weightKg) * (isLoss ? 1.5 : 1.2)),
+                fiberTargetG: '25–30 g/die'
+            };
+        }
+
+        function runClinicalAudit(clinicalFlags = []) {
+            const warnings = [], errors = [];
+            const evoMax = GOAL_TARGETS[state.goal].evoMax;
+            const prof = DIETS[state.dietMode];
+            if (Array.isArray(clinicalFlags) && clinicalFlags.length > 0) errors.push(`BLOCK CLINICO: ${clinicalFlags.join(', ')}`);
+            const evoOver = DAYS.filter(d => (state.evoCount[d] || 0) > evoMax);
+            if (evoOver.length) errors.push(`Olio EVO oltre il tetto su: ${evoOver.join(', ')}.`);
+            let rossa = 0, pesce = 0, legumi = 0, bianca = 0, swaps = 0, skippedCena = 0;
+            DAYS.forEach(d => ['colazione','pranzo','cena'].forEach(m => {
+                const eff = getEffectiveMeal(d, m);
+                if (eff.cat==='rossa') rossa++; if (eff.cat==='pesce') pesce++; if (eff.cat==='legumi') legumi++; if (eff.cat==='bianca') bianca++;
+                if (eff.swapped) swaps++; if (m==='cena' && state.skippedMeals[`${d}-${m}`]) skippedCena++;
+            }));
+            if (!prof.isVeg && rossa > 1) errors.push(`Carne rossa a ${rossa}/sett.`);
+            if (skippedCena > 0) warnings.push(`${skippedCena} cena/e saltata/e.`);
+            return { status: errors.length?'CRITICAL':warnings.length?'ATTENTION':'OK', errors, warnings, counts:{ pesce, bianca, rossa, legumi, swaps, skippedCena } };
+        }
+
+        function buildAIAuditPayload(profile, clinicalFlags = []) {
+            return { system: AI_SYSTEM_PROMPT, context: { goal: state.goal, dietMode: state.dietMode, metrics: profile ? calcBioMetrics(profile) : null, audit: runClinicalAudit(clinicalFlags), wellbeing: state.wellbeing, evoByDay: state.evoCount } };
+        }
+
+        function exportClinicalFolder(profile = null, clinicalFlags = []) {
+            const payload = {
+                exportedAt: new Date().toISOString(), schema: 'piano_invernale_audit_v1',
+                disclaimer: 'Dati di auto-monitoraggio educativo, non costituiscono diagnosi o prescrizione medica.',
+                ...buildAIAuditPayload(profile, clinicalFlags).context,
+                mealSwaps: state.mealSwaps, mealNotes: state.mealNotes
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type:'application/json' });
+            const url = URL.createObjectURL(blob), a = document.createElement('a');
+            a.href=url; a.download=`cartella_nutrizionale_${new Date().toISOString().slice(0,10)}.json`; a.click(); URL.revokeObjectURL(url);
+            toast('Cartella per il professionista esportata');
+        }
+
+        function init() {
+            safe(applyTheme, 'Tema');
+            safe(updateNet, 'Rete');
+            safe(renderNav, 'Nav');
+            safe(()=>switchTab(state.activeTab), 'Tab');
+            safe(renderPlan, 'Piano');
+            safe(renderKPIs, 'KPI');
+            safe(renderTimersGrid, 'Timer');
+            safe(renderBatch, 'Batch');
+            safe(renderGrocery, 'Spesa');
+            safe(renderRulesCards, 'Regole');
+            safe(renderDiagStats, 'Diag');
+            clearInterval(window._ifIv);
+            window._ifIv = setInterval(()=>safe(tickIfTimer), 1000);
+        }
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
