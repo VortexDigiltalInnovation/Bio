@@ -1,10 +1,10 @@
-/* Bio PWA Service Worker — v3.8
+/* Bio PWA Service Worker — v3.8.1
  * - HTML / navigations: network-first → cache fallback (shell)
  * - Static assets: cache-first
  * - Update UX: postMessage BIO_SW_UPDATE / BIO_SW_ACTIVATED
  * - App can send { type: 'SKIP_WAITING' } after user confirms
  */
-const CACHE_NAME = 'bio-pwa-v3.8.0';
+const CACHE_NAME = 'bio-pwa-v3.8.1';
 const PRECACHE = [
   './',
   './index.html',

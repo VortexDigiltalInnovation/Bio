@@ -746,6 +746,30 @@
         #day-meals-container:empty::after { margin-top: 12px; }
         #home-freq-bars:empty::before { height: 44px; }
         @media (prefers-reduced-motion: reduce) { #day-meals-container:empty::before, #day-meals-container:empty::after, #home-freq-bars:empty::before, #batch-list:empty::before, #timers-grid:empty::before { animation: none; } }
+    
+        /* === v3.8.1: rifiniture generali === */
+        html, body { overflow-x: clip; overscroll-behavior-y: none; }
+        button, .btn, .mob-nav-btn, .pill-btn, summary { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+        .btn:active, .pill-btn:active, .mob-nav-btn:active { transform: scale(.96); }
+        .btn, .mob-nav-btn { transition: transform .12s ease, background .15s ease, border-color .15s ease; }
+        .sheet-sep { border: 0; border-top: 1px solid var(--border-subtle); margin: 2px 0; width: 100%; }
+        #actions-modal .btn { justify-content: flex-start; width: 100%; }
+        @keyframes bio-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+        .tab-section:not(.hidden) { animation: bio-fade .2s ease; }
+        .bottom-nav { left: max(8px, env(safe-area-inset-left, 0px)); right: max(8px, env(safe-area-inset-right, 0px)); max-width: 560px; margin-inline: auto; }
+        .mob-nav-btn { font-size: 12px; }
+        .mob-nav-btn .nav-ico { font-size: 20px; }
+        .mob-nav-btn.active { background: color-mix(in srgb, var(--accent) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 42%, transparent); }
+        @media (max-width: 859px) { .main { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); } }
+        @media (max-width: 599px) {
+            #plan-week-view .table-scroll { overflow: visible; }
+            #plan-week-view table, #plan-week-view tbody, #plan-week-view tr, #plan-week-view td { display: block; min-width: 0; width: 100%; }
+            #plan-week-view thead { display: none; }
+            #plan-week-view tr { padding: 12px 14px; border-bottom: 1px solid var(--border-subtle); }
+            #plan-week-view td { padding: 4px 0; border: 0; }
+            #plan-week-view td[data-l]::before { content: attr(data-l); display: block; font-size: var(--fs-xs); font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+        }
+        @media (prefers-reduced-motion: reduce) { .tab-section:not(.hidden) { animation: none; } .btn, .mob-nav-btn { transition: none; } }
     </style>
     <link rel="icon" type="image/png" sizes="64x64" href="./favicon-64.png">
 </head>
@@ -776,7 +800,7 @@
                     <div>
                         <div class="row-gap" style="gap:4px;align-items:baseline;">
                             <h1 style="font-size:16px;font-weight:800;">Piano Invernale</h1>
-                            <span class="ver-tag font-mono">v3.8.0</span>
+                            <span class="ver-tag font-mono">v3.8.1</span>
                         </div>
                         <div class="muted font-mono" style="font-size:var(--fs-xs);">BIO-OS 2090 · AUDIT</div>
                     </div>
@@ -933,16 +957,7 @@
                         <div id="evo-warn" class="hidden font-mono" style="font-size:var(--fs-xs);color:var(--rose);">⚠️ Hai superato il tetto giornaliero consigliato per l'olio EVO.</div>
                         <div class="row" style="padding-top:4px;">
                             <span id="goal-summary" class="muted font-mono" style="font-size:var(--fs-xs);"></span>
-                            <details class="more-menu">
-<summary class="btn font-mono">⋯ Azioni</summary>
-<div class="more-menu-list" onclick="this.parentElement.removeAttribute('open')">
-<button type="button" class="btn font-mono" onclick="applyDietToSwaps()">Applica protocollo</button>
-<button type="button" class="btn font-mono" onclick="restoreBaseSwaps()">Ripristina base</button>
-<button type="button" class="btn font-mono" onclick="autoBalanceWeek()">⚡ Auto-Bilancia</button>
-<hr>
-<button type="button" class="btn btn-danger font-mono" onclick="openResetModal('day')">Reset giorno</button>
-<button type="button" class="btn btn-danger font-mono" onclick="openResetModal('week')">Reset settimana</button>
-</div></details>
+                            <button type="button" class="btn font-mono" onclick="openActions()">⋯ Azioni</button>
                         </div>
                     </div>
 
@@ -1156,6 +1171,20 @@
         <button type="button" id="bottom-nav-toggle" class="bottom-nav-toggle font-mono no-print" onclick="setBottomNavCollapsed(false)" aria-label="Mostra barra inferiore">
             <span>▲</span><span>Menu</span>
         </button>
+    </div>
+
+    <!-- AZIONI PIANO (bottom sheet) -->
+    <div id="actions-modal" class="modal" role="dialog" aria-modal="true" onclick="if(event.target===this)closeActions()">
+        <div class="panel modal-card stack" onclick="if(event.target.closest('button'))closeActions()">
+            <div class="row"><h3 style="font-size:17px;font-weight:800;">Azioni sul piano</h3>
+            <button type="button" class="btn icon-btn" onclick="closeActions()" aria-label="Chiudi">✕</button></div>
+            <button type="button" class="btn font-mono" onclick="applyDietToSwaps()">Applica protocollo</button>
+            <button type="button" class="btn font-mono" onclick="restoreBaseSwaps()">Ripristina base</button>
+            <button type="button" class="btn font-mono" onclick="autoBalanceWeek()">⚡ Auto-Bilancia</button>
+            <hr class="sheet-sep">
+            <button type="button" class="btn btn-danger font-mono" onclick="openResetModal('day')">Reset giorno</button>
+            <button type="button" class="btn btn-danger font-mono" onclick="openResetModal('week')">Reset settimana</button>
+        </div>
     </div>
 
     <!-- IMPOSTAZIONI PIANO (bottom sheet) -->
@@ -1381,7 +1410,7 @@
     <div id="toast" class="hidden"></div>
 
     <script>
-        const APP_VERSION = "v3.8.0";
+        const APP_VERSION = "v3.8.1";
         const PRO_STORAGE_KEY = "piano_invernale_pro_v1";
         let qsCurrentStep = 1;
 
@@ -2041,9 +2070,9 @@
                 const c = getEffectiveMeal(d,'colazione'), p = getEffectiveMeal(d,'pranzo'), ce = getEffectiveMeal(d,'cena');
                 return `<tr>
                     <td class="font-mono" style="font-weight:800;color:var(--accent);">${d}</td>
-                    <td class="editable-cell" onclick="openSwapModal('${d}','colazione','edit')">${esc(c.text)}${c.swapped?' ✎':''}</td>
-                    <td class="editable-cell" onclick="openSwapModal('${d}','pranzo','edit')">${esc(p.text)}${p.swapped?' ✎':''}</td>
-                    <td class="editable-cell" onclick="openSwapModal('${d}','cena','edit')">${esc(ce.text)}${ce.swapped?' ✎':''}</td>
+                    <td class="editable-cell" data-l="Colazione" onclick="openSwapModal('${d}','colazione','edit')">${esc(c.text)}${c.swapped?' ✎':''}</td>
+                    <td class="editable-cell" data-l="Pranzo" onclick="openSwapModal('${d}','pranzo','edit')">${esc(p.text)}${p.swapped?' ✎':''}</td>
+                    <td class="editable-cell" data-l="Cena" onclick="openSwapModal('${d}','cena','edit')">${esc(ce.text)}${ce.swapped?' ✎':''}</td>
                 </tr>`;
             }).join('');
         }
@@ -2699,7 +2728,13 @@ NON sei un medico, dietologo o biologo nutrizionista abilitato: non fai diagnosi
 <script>
 function openPlanSettings(){var m=document.getElementById('plan-settings-modal');if(m)m.classList.add('open');}
 function closePlanSettings(){var m=document.getElementById('plan-settings-modal');if(m)m.classList.remove('open');}
-document.addEventListener('keydown',function(e){if(e.key==='Escape')closePlanSettings();});
+function openActions(){var m=document.getElementById('actions-modal');if(m)m.classList.add('open');}
+function closeActions(){var m=document.getElementById('actions-modal');if(m)m.classList.remove('open');}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closePlanSettings();closeActions();}});
+(function(){var m=document.querySelector('meta[name="theme-color"]');
+function sync(){if(m)m.setAttribute('content',document.documentElement.classList.contains('dark')?'#0b191c':'#f4f1ea');}
+sync();new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.mob-nav-btn')&&navigator.vibrate)navigator.vibrate(8);});})();
 </script>
 </body>
 </html>
