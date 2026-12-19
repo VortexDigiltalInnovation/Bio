@@ -393,7 +393,7 @@
                     <div>
                         <div class="row-gap" style="gap:4px;align-items:baseline;">
                             <h1 style="font-size:16px;font-weight:800;">Piano Invernale</h1>
-                            <span class="ver-tag font-mono">v3.5</span>
+                            <span class="ver-tag font-mono">v3.6</span>
                         </div>
                         <div class="muted font-mono" style="font-size:11px;">BIO-OS 2090 · AUDIT</div>
                     </div>
@@ -415,7 +415,7 @@
             <div class="row-gap">
                 <div class="logo-orb font-mono" style="width:36px;height:36px;font-size:13px;">PI</div>
                 <div>
-                    <div style="font-size:14px;font-weight:800;display:flex;align-items:center;gap:4px;">Piano Invernale <span class="ver-tag font-mono" style="margin-left:0;">v3.5</span><span id="net-dot-m" style="color:var(--accent);">●</span></div>
+                    <div style="font-size:14px;font-weight:800;display:flex;align-items:center;gap:4px;">Piano Invernale <span class="ver-tag font-mono" style="margin-left:0;">v3.6</span><span id="net-dot-m" style="color:var(--accent);">●</span></div>
                     <div class="muted font-mono" style="font-size:10px;">BIO-OS 2090</div>
                 </div>
             </div>
@@ -439,6 +439,24 @@
                     <span id="print-ver" class="badge font-mono"></span>
                 </div>
             </div>
+
+                <!-- BANNER PROPOSTA INSTALLAZIONE PWA (SE APP NON PRESENTE) -->
+                <div id="pwa-install-banner" class="panel no-print hidden" style="border-color:var(--border-strong);background:linear-gradient(135deg,rgba(16,185,129,0.16),rgba(45,212,191,0.12));">
+                    <div class="row">
+                        <div class="row-gap" style="flex:1;min-width:220px;">
+                            <div class="logo-orb font-mono" style="width:38px;height:38px;font-size:13px;flex-shrink:0;">PI</div>
+                            <div class="stack" style="gap:2px;">
+                                <div class="font-mono" style="font-size:12px;font-weight:800;color:var(--accent);">App Bio non installata su questo dispositivo</div>
+                                <div id="pwa-banner-sub" class="muted" style="font-size:12px;">Installala per accesso offline rapido, cache dedicata e avvio a schermo intero.</div>
+                            </div>
+                        </div>
+                        <div class="row-gap">
+                            <button type="button" id="pwa-banner-install-btn" class="btn btn-accent font-mono" onclick="triggerPwaInstall()">⬇️ Installa App</button>
+                            <button type="button" class="btn font-mono" onclick="openQuickStart(3)">Guida</button>
+                            <button type="button" class="btn font-mono" onclick="dismissPwaBanner()">Più tardi</button>
+                        </div>
+                    </div>
+                </div>
 
                 <!-- BARRA PROTOCOLLI SCIENTIFICI + COACH & ERRORI -->
                 <div class="panel no-print stack">
@@ -967,7 +985,7 @@
     <div id="toast" class="hidden"></div>
 
     <script>
-        const APP_VERSION = "v3.5";
+        const APP_VERSION = "v3.6";
         const PRO_STORAGE_KEY = "piano_invernale_pro_v1";
         let qsCurrentStep = 1;
 
@@ -2133,23 +2151,92 @@ NON sei un medico, dietologo o biologo nutrizionista abilitato: non fai diagnosi
             });
         }
         let deferredPrompt = null;
+        const PWA_DISMISS_KEY = 'bio_pwa_install_dismissed_until';
+
+        function isAppInstalled() {
+            const standaloneMatch = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
+            const fullscreenMatch = window.matchMedia && window.matchMedia('(display-mode: fullscreen)').matches;
+            const iosStandalone = window.navigator.standalone === true;
+            return Boolean(standaloneMatch || fullscreenMatch || iosStandalone);
+        }
+
+        function refreshInstallPromptUI() {
+            const installed = isAppInstalled();
+            const sideBtn = document.getElementById('pwa-install-btn');
+            const banner = document.getElementById('pwa-install-banner');
+            const sub = document.getElementById('pwa-banner-sub');
+
+            if (sideBtn) {
+                sideBtn.classList.toggle('hidden', installed || !deferredPrompt);
+            }
+            if (!banner) return;
+
+            if (installed) {
+                banner.classList.add('hidden');
+                return;
+            }
+
+            let dismissedUntil = 0;
+            try { dismissedUntil = Number(localStorage.getItem(PWA_DISMISS_KEY) || 0); } catch (_) {}
+            if (Date.now() < dismissedUntil) {
+                banner.classList.add('hidden');
+                return;
+            }
+
+            const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+            if (sub) {
+                if (deferredPrompt) {
+                    sub.textContent = 'Installala con un clic per accesso offline rapido e avvio a schermo intero.';
+                } else if (isIos) {
+                    sub.textContent = 'Su iPhone/Safari tocca Condividi → Aggiungi a Home per installarla.';
+                } else {
+                    sub.textContent = 'Disponibile come PWA: se il browser non mostra il prompt diretto, usa Guida o menu browser.';
+                }
+            }
+            banner.classList.remove('hidden');
+        }
+
+        function dismissPwaBanner() {
+            try { localStorage.setItem(PWA_DISMISS_KEY, String(Date.now() + 24 * 60 * 60 * 1000)); } catch (_) {}
+            const banner = document.getElementById('pwa-install-banner');
+            if (banner) banner.classList.add('hidden');
+            toast('Promemoria installazione rimandato a domani');
+        }
+
         window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
             deferredPrompt = e;
-            const btn = document.getElementById('pwa-install-btn');
-            if (btn) btn.classList.remove('hidden');
+            refreshInstallPromptUI();
+            if (typeof syncQuickStartUI === 'function') syncQuickStartUI();
         });
+
+        window.addEventListener('appinstalled', () => {
+            deferredPrompt = null;
+            try { localStorage.removeItem(PWA_DISMISS_KEY); } catch (_) {}
+            refreshInstallPromptUI();
+            toast('App Bio installata ✓');
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(refreshInstallPromptUI, 250);
+        });
+
         function triggerPwaInstall() {
+            if (isAppInstalled()) {
+                toast('App Bio già installata ✓');
+                refreshInstallPromptUI();
+                return;
+            }
             if (!deferredPrompt) {
                 const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
-                toast(isIos ? 'Su iPhone: Condividi → Aggiungi a Home' : 'Usa il menu browser per installare l’app');
+                if (typeof openQuickStart === 'function') openQuickStart(3);
+                toast(isIos ? 'Su iPhone: Condividi → Aggiungi a Home' : 'Usa il menu browser o la guida per installare l’app');
                 return;
             }
             deferredPrompt.prompt();
             deferredPrompt.userChoice.finally(() => {
                 deferredPrompt = null;
-                const btn = document.getElementById('pwa-install-btn');
-                if (btn) btn.classList.add('hidden');
+                refreshInstallPromptUI();
             });
         }
     </script>
