@@ -1,38 +1,28 @@
 {
- "name": "NEURA — AI English Tutor",
- "short_name": "NEURA",
- "description": "Tutor di inglese AI per italofoni. Lezioni A0–C1, drill, quiz, conversazione, SRS e feedback intelligente.",
- "start_url": "./index.html",
- "display": "standalone",
- "orientation": "portrait-primary",
- "background_color": "#14110D",
- "theme_color": "#14110D",
- "lang": "it",
- "categories": [
-  "education",
-  "productivity"
- ],
- "icons": [
-  {
-   "src": "icons/icon-192.png",
-   "sizes": "192x192",
-   "type": "image/png",
-   "purpose": "any"
-  },
-  {
-   "src": "icons/icon-512.png",
-   "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "any"
-  },
-  {
-   "src": "icons/icon-maskable.png",
-   "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "maskable"
-  }
- ],
- "version": "22.3.0",
- "id": "./",
- "scope": "./"
+  "name": "Bio — Piano Invernale",
+  "short_name": "Bio",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#050b09",
+  "theme_color": "#34d399",
+  "description": "Piano alimentare settimanale invernale - Bio PWA",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    }
+  ]
 }
