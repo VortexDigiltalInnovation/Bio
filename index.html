@@ -46,8 +46,8 @@
             --pad-x: max(6px, env(safe-area-inset-left, 0px));
             --pad-x-r: max(6px, env(safe-area-inset-right, 0px));
             --touch: 44px;
-            --fs-xs: 10px;
-            --fs-sm: 12px;
+            --fs-xs: 12px;
+            --fs-sm: 13px;
             --fs-md: 14px;
             --fs-lg: 16px;
             --fs-xl: 18px;
@@ -56,7 +56,7 @@
             :root { --radius: 20px; --pad-x: max(8px, env(safe-area-inset-left, 0px)); --pad-x-r: max(8px, env(safe-area-inset-right, 0px)); }
         }
         @media (min-width: 640px) {
-            :root { --radius: 22px; --fs-sm: 12.5px; --fs-md: 14.5px; --fs-lg: 17px; --fs-xl: 20px; }
+            :root { --radius: 22px; --fs-sm: 13.5px; --fs-md: 14.5px; --fs-lg: 17px; --fs-xl: 20px; }
         }
         html:not(.dark) {
             --bg: #f4f1ea;
@@ -96,7 +96,7 @@
             overflow-x: hidden;
         }
         h1, h2, h3, .font-display { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: -0.025em; margin: 0; }
-        .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+        .font-mono { font-family: inherit; font-variant-numeric: tabular-nums; }
         .hidden { display: none !important; }
         .muted { color: var(--muted); }
 
@@ -192,7 +192,7 @@
             -webkit-backdrop-filter: blur(18px);
             border: 1px solid var(--border-strong);
             color: var(--accent);
-            font-size: 11px;
+            font-size:var(--fs-xs);
             font-weight: 800;
             box-shadow: 0 12px 28px -8px rgba(0,0,0,0.75), var(--glow);
             transition: transform 0.2s ease, opacity 0.2s ease;
@@ -214,7 +214,7 @@
             border: 1px solid var(--border-subtle);
             background: rgba(148, 163, 184, 0.08);
             color: var(--muted);
-            font-size: 10px;
+            font-size:var(--fs-xs);
             font-weight: 800;
             line-height: 1.1;
             flex-shrink: 0;
@@ -279,11 +279,11 @@
         }
         .bento-freq-row {
             display: grid; grid-template-columns: 92px 1fr 44px; align-items: center; gap: 10px;
-            font-size: 12px;
+            font-size:var(--fs-sm);
         }
         .bento-pill {
             display: inline-flex; align-items: center; gap: 6px;
-            padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 700;
+            padding: 6px 12px; border-radius: 999px; font-size:var(--fs-xs); font-weight: 700;
             background: rgba(16, 185, 129, 0.15);
             border: 1px solid rgba(52, 211, 153, 0.4);
             color: var(--accent);
@@ -315,7 +315,7 @@
         button { cursor: pointer; }
         .btn {
             display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-            padding: 8px 13px; border-radius: 999px; font-size: 12px; font-weight: 700;
+            padding: 8px 13px; border-radius: 999px; font-size:var(--fs-sm); font-weight: 700;
             border: 1px solid var(--border-subtle);
             background: rgba(15, 30, 26, 0.58);
             backdrop-filter: blur(8px);
@@ -343,7 +343,7 @@
             border: 1px solid var(--border-subtle);
         }
         html:not(.dark) .pill-group { background: rgba(226, 238, 232, 0.9); }
-        .pill-btn { padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; border: none; background: transparent; color: var(--muted); transition: 0.15s ease; }
+        .pill-btn { padding: 6px 12px; border-radius: 999px; font-size:var(--fs-xs); font-weight: 700; border: none; background: transparent; color: var(--muted); transition: 0.15s ease; }
         .pill-btn.active { background: linear-gradient(135deg, #58b8b5, #e0a856); color: #04130d; box-shadow: var(--glow); }
 
         .input {
@@ -358,7 +358,7 @@
 
         .badge {
             display: inline-flex; align-items: center; gap: 4px;
-            padding: 3px 10px; border-radius: 999px; font-size: 10px; font-weight: 800;
+            padding: 3px 10px; border-radius: 999px; font-size:var(--fs-xs); font-weight: 800;
             border: 1px solid var(--border-subtle); background: rgba(148, 163, 184, 0.12);
         }
         .badge-legumi { border-color: rgba(232, 188, 110, 0.52); color: var(--accent); background: rgba(52, 211, 153, 0.14); }
@@ -367,7 +367,7 @@
         .badge-rossa { border-color: rgba(251, 113, 133, 0.48); color: var(--rose); background: rgba(251, 113, 133, 0.14); }
 
         .coach-alert {
-            padding: 11px 14px; border-radius: 16px; font-size: 12px; line-height: 1.4;
+            padding: 11px 14px; border-radius: 16px; font-size:var(--fs-sm); line-height: 1.4;
             border: 1px solid var(--border-subtle); background: rgba(2, 10, 8, 0.4);
         }
         .coach-alert.warn { border-color: rgba(251, 191, 36, 0.5); background: rgba(251, 191, 36, 0.1); color: var(--amber); }
@@ -391,7 +391,7 @@
         .day-strip { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
         .day-strip::-webkit-scrollbar { display: none; }
         .day-chip {
-            padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 800;
+            padding: 9px 16px; border-radius: 999px; font-size:var(--fs-sm); font-weight: 800;
             border: 1px solid var(--border-subtle); background: var(--bg-elev); white-space: nowrap;
             transition: 0.15s ease;
         }
@@ -417,7 +417,7 @@
 
         .nav-btn {
             display: flex; align-items: center; gap: 10px; width: 100%; padding: 11px 14px;
-            border-radius: 999px; font-size: 12px; font-weight: 700;
+            border-radius: 999px; font-size:var(--fs-sm); font-weight: 700;
             border: 1px solid transparent; background: transparent; text-align: left;
             transition: 0.15s ease;
         }
@@ -429,7 +429,7 @@
         .mob-nav-btn {
             display: flex; flex-direction: column; align-items: center; justify-content: center;
             flex: 1; padding: 7px 4px; border: none; border-radius: 16px;
-            background: transparent; font-size: 10px; font-weight: 700; color: var(--muted); gap: 2px;
+            background: transparent; font-size:var(--fs-xs); font-weight: 700; color: var(--muted); gap: 2px;
             transition: 0.15s ease;
         }
         .mob-nav-btn.active {
@@ -497,9 +497,9 @@
         /* Bento / KPI rings scale down on very small screens */
         @media (max-width: 380px) {
             .bento-ring-wrap { width: 112px; height: 112px; }
-            .bento-freq-row { grid-template-columns: 72px 1fr 36px; gap: 6px; font-size: 11px; }
+            .bento-freq-row { grid-template-columns: 72px 1fr 36px; gap: 6px; font-size:var(--fs-xs); }
             .panel { padding: 10px; border-radius: 16px; }
-            .btn { padding: 8px 10px; font-size: 11px; }
+            .btn { padding: 8px 10px; font-size:var(--fs-xs); }
         }
 
         @media (min-width: 381px) and (max-width: 519px) {
@@ -529,7 +529,7 @@
             padding: 8px 14px;
         }
         @media (max-width: 380px) {
-            .day-chip { padding: 8px 12px; font-size: 11px; }
+            .day-chip { padding: 8px 12px; font-size:var(--fs-xs); }
         }
 
         /* Tables: horizontal scroll shell on small screens */
@@ -544,7 +544,7 @@
             min-width: 560px;
         }
         @media (max-width: 519px) {
-            table { font-size: 12px; }
+            table { font-size:var(--fs-sm); }
             th, td { padding: 10px 10px; }
         }
 
@@ -634,7 +634,7 @@
         /* === TABELLA SETTIMANALE === */
         table { width: 100%; border-collapse: collapse; font-size: 13px; }
         th {
-            text-align: left; padding: 12px 14px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;
+            text-align: left; padding: 12px 14px; font-size:var(--fs-xs); text-transform: uppercase; letter-spacing: 0.05em;
             background: linear-gradient(90deg, rgba(31, 122, 90, 0.92), rgba(15, 118, 110, 0.92));
             color: #fff;
         }
@@ -652,13 +652,13 @@
         #diag-banner {
             position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 80;
             max-width: 92vw; padding: 10px 16px; border-radius: 999px;
-            background: #2a0a12; border: 1px solid #e37b72; color: #ffe4e6; font-size: 12px; font-weight: 600;
+            background: #2a0a12; border: 1px solid #e37b72; color: #ffe4e6; font-size:var(--fs-sm); font-weight: 600;
             box-shadow: 0 12px 28px rgba(0,0,0,0.6);
         }
         #toast {
             position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%); z-index: 70;
             padding: 10px 18px; border-radius: 999px; background: var(--panel-strong);
-            border: 1px solid var(--accent); color: var(--accent); font-size: 12px; font-weight: 800;
+            border: 1px solid var(--accent); color: var(--accent); font-size:var(--fs-sm); font-weight: 800;
             box-shadow: 0 12px 28px rgba(0,0,0,0.6), var(--glow);
         }
         @media (min-width: 860px) { #toast { bottom: 24px; } }
@@ -686,7 +686,7 @@
             width: 26px; height: 26px; border-radius: 999px; flex-shrink: 0;
             display: inline-flex; align-items: center; justify-content: center;
             background: linear-gradient(135deg, #58b8b5, #e0a856);
-            color: #04130d; font-size: 12px; font-weight: 900;
+            color: #04130d; font-size:var(--fs-sm); font-weight: 900;
         }
         .qs-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
         @media (min-width: 640px) { .qs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -723,15 +723,38 @@
       font-size: 1.25rem;
     }
 
-  </style>
+  
+        /* === v3.8: Oggi / Progressi / Spesa / Altro === */
+        .btn, .pill-btn, .mob-nav-btn { min-height: var(--touch); }
+        .icon-btn { width: var(--touch); height: var(--touch); }
+        .section-label { font-size: var(--fs-xs); font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--cyan); padding: 6px 2px 0; }
+        #home-status:not(:has(> :not(.hidden))) { display: none; }
+        .more-menu { position: relative; }
+        .more-menu > summary { list-style: none; cursor: pointer; }
+        .more-menu > summary::-webkit-details-marker { display: none; }
+        .more-menu-list { position: absolute; right: 0; bottom: calc(100% + 8px); z-index: 30; min-width: 230px; display: flex; flex-direction: column; gap: 6px; padding: 10px; border-radius: 16px; background: var(--panel-strong); border: 1px solid var(--border-strong); box-shadow: var(--glow), 0 18px 40px -16px rgba(0,0,0,.6); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+        .more-menu-list .btn { justify-content: flex-start; width: 100%; }
+        .more-menu-list hr { border: 0; border-top: 1px solid var(--border-subtle); margin: 2px 0; }
+        /* Skeleton: visibili finché il contenitore è vuoto */
+        @keyframes bio-shimmer { to { background-position: -200% 0; } }
+        #day-meals-container:empty::before, #day-meals-container:empty::after,
+        #home-freq-bars:empty::before, #batch-list:empty::before, #timers-grid:empty::before {
+            content: ""; display: block; height: 92px; border-radius: var(--radius);
+            background: linear-gradient(100deg, var(--border-subtle) 30%, rgba(255,255,255,.10) 50%, var(--border-subtle) 70%);
+            background-size: 200% 100%; animation: bio-shimmer 1.2s linear infinite;
+        }
+        #day-meals-container:empty::after { margin-top: 12px; }
+        #home-freq-bars:empty::before { height: 44px; }
+        @media (prefers-reduced-motion: reduce) { #day-meals-container:empty::before, #day-meals-container:empty::after, #home-freq-bars:empty::before, #batch-list:empty::before, #timers-grid:empty::before { animation: none; } }
+    </style>
     <link rel="icon" type="image/png" sizes="64x64" href="./favicon-64.png">
 </head>
 <body>
     <div id="diag-banner" class="hidden" role="alert"></div>
     <div id="sw-update-banner" class="hidden no-print" role="status" style="position:fixed;left:max(6px,env(safe-area-inset-left,0px));right:max(6px,env(safe-area-inset-right,0px));bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:120;max-width:520px;margin:0 auto;padding:12px 14px;border-radius:14px;border:1px solid var(--border-strong);background:linear-gradient(135deg,rgba(224,168,86,0.18),rgba(18,43,48,0.95));backdrop-filter:blur(12px);box-shadow:0 12px 32px rgba(0,0,0,0.45);display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
         <div class="stack" style="gap:2px;min-width:180px;">
-            <div class="font-mono" style="font-size:12px;font-weight:800;color:var(--accent);">Aggiornamento disponibile</div>
-            <div class="muted" style="font-size:12px;">Nuova versione di Bio pronta. Ricarica per attivarla.</div>
+            <div class="font-mono" style="font-size:var(--fs-sm);font-weight:800;color:var(--accent);">Aggiornamento disponibile</div>
+            <div class="muted" style="font-size:var(--fs-sm);">Nuova versione di Bio pronta. Ricarica per attivarla.</div>
         </div>
         <div class="row-gap" style="gap:6px;">
             <button type="button" class="btn font-mono" style="padding:6px 12px;" onclick="dismissSwUpdate()">Dopo</button>
@@ -753,9 +776,9 @@
                     <div>
                         <div class="row-gap" style="gap:4px;align-items:baseline;">
                             <h1 style="font-size:16px;font-weight:800;">Piano Invernale</h1>
-                            <span class="ver-tag font-mono">v3.7.1</span>
+                            <span class="ver-tag font-mono">v3.8.0</span>
                         </div>
-                        <div class="muted font-mono" style="font-size:11px;">BIO-OS 2090 · AUDIT</div>
+                        <div class="muted font-mono" style="font-size:var(--fs-xs);">BIO-OS 2090 · AUDIT</div>
                     </div>
                 </div>
             </div>
@@ -774,22 +797,17 @@
         <!-- HEADER MOBILE -->
         <header class="topbar-mobile no-print">
             <div class="row-gap" style="gap:8px;">
-                <div class="logo-orb font-mono" style="width:34px;height:34px;font-size:12px;"><img src="./icon-192.png" alt="Bio logo" /></div>
+                <div class="logo-orb font-mono" style="width:34px;height:34px;font-size:var(--fs-sm);"><img src="./icon-192.png" alt="Bio logo" /></div>
                 <div>
                     <div style="font-size:13px;font-weight:800;display:flex;align-items:center;gap:5px;">
                         <span>Piano Invernale</span>
-                        <span class="ver-tag font-mono" style="margin-left:0;">v3.7.1</span>
+                        
                         <span id="net-dot-m" style="color:var(--accent);">●</span>
                     </div>
-                    <div class="muted font-mono" style="font-size:10px;">BIO-OS 2090 · AUDIT</div>
+                    <div class="muted" style="font-size:var(--fs-xs);">Piano alimentare</div>
                 </div>
             </div>
-            <div class="row-gap" style="gap:5px;">
-                <button type="button" class="btn font-mono" style="padding:5px 9px;font-size:11px;" onclick="openQuickStart(3)">📖 Guida</button>
-                <button type="button" class="btn font-mono" style="padding:5px 9px;font-size:11px;" onclick="openQuickStart(1)">⚡</button>
-                <button type="button" class="btn icon-btn" style="width:32px;height:32px;" onclick="window.print()" aria-label="Stampa">🖨️</button>
-                <button type="button" class="btn btn-accent icon-btn" style="width:32px;height:32px;" id="theme-btn-m" onclick="toggleTheme()" aria-label="Tema">☀️</button>
-            </div>
+            <div class="row-gap" style="gap:5px;"><button type="button" class="btn btn-accent icon-btn" id="theme-btn-m" onclick="toggleTheme()" aria-label="Tema">☀️</button></div>
         </header>
 
         <!-- MAIN -->
@@ -799,109 +817,26 @@
                 <div class="row">
                     <div>
                         <h2 style="font-size:18px;font-weight:800;">Piano Invernale — Report Audit</h2>
-                        <div id="print-meta" class="muted font-mono" style="font-size:11px;"></div>
+                        <div id="print-meta" class="muted font-mono" style="font-size:var(--fs-xs);"></div>
                     </div>
                     <span id="print-ver" class="badge font-mono"></span>
                 </div>
             </div>
 
-                <!-- BANNER PROPOSTA INSTALLAZIONE PWA (SE APP NON PRESENTE) -->
-                <div id="pwa-install-banner" class="panel no-print hidden" style="border-color:var(--border-strong);background:linear-gradient(135deg,rgba(16,185,129,0.16),rgba(45,212,191,0.12));">
-                    <div class="row">
-                        <div class="row-gap" style="flex:1;min-width:220px;">
-                            <div class="logo-orb font-mono" style="width:38px;height:38px;font-size:13px;flex-shrink:0;"><img src="./icon-192.png" alt="Bio logo" /></div>
-                            <div class="stack" style="gap:2px;">
-                                <div class="font-mono" style="font-size:12px;font-weight:800;color:var(--accent);">App Bio non installata su questo dispositivo</div>
-                                <div id="pwa-banner-sub" class="muted" style="font-size:12px;">Installala per accesso offline rapido, cache dedicata e avvio a schermo intero.</div>
-                            </div>
-                        </div>
-                        <div class="row-gap">
-                            <button type="button" id="pwa-banner-install-btn" class="btn btn-accent font-mono" onclick="triggerPwaInstall()">⬇️ Installa App</button>
-                            <button type="button" class="btn font-mono" onclick="openQuickStart(3)">Guida</button>
-                            <button type="button" class="btn font-mono" onclick="dismissPwaBanner()">Più tardi</button>
-                        </div>
-                    </div>
-                </div>
-
                 <!-- BARRA PROTOCOLLI SCIENTIFICI + COACH & ERRORI -->
-                <div class="panel no-print stack">
-                    <div class="stack" style="gap:10px;">
-                        <div class="muted font-mono" style="font-size:11px;text-transform:uppercase;">Protocollo:</div>
-                        <div class="controls-cluster">
-                            <select id="diet-selector" class="input font-mono" onchange="setDietMode(this.value)">
-                                <option value="standard">standard (Base Invernale)</option>
-                                <option value="vegetariana">vegetariana (Ovo-Lacto)</option>
-                                <option value="if_16_8">if_16_8 (Digiuno 16:8)</option>
-                                <option value="if_5_2">if_5_2 (Digiuno 5:2)</option>
-                                <option value="veg_if_16_8">veg_if_16_8 (Vegetariana + 16:8)</option>
-                            </select>
-                            <div class="pill-group" style="flex:1 1 auto;">
-                                <button type="button" id="goal-dimagrimento" class="pill-btn" onclick="setGoal('dimagrimento')">Dimagrimento</button>
-                                <button type="button" id="goal-mantenimento" class="pill-btn" onclick="setGoal('mantenimento')">Mantenimento</button>
-                            </div>
-                            <div class="row-gap" style="flex:1 1 auto; justify-content:flex-end;">
-                                <button type="button" id="btn-view-day" class="btn font-mono" onclick="setPlanView('day')">Giorno</button>
-                                <button type="button" id="btn-view-week" class="btn font-mono" onclick="setPlanView('week')">Griglia 7 gg</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Pannello IF 16:8 / 5:2 -->
-                    <div id="if-control-box" class="hidden stack" style="padding:12px;border-radius:16px;border:1px solid var(--border);background:rgba(2,10,8,0.38);">
-                        <div class="row" style="align-items:flex-start;">
-                            <div class="row-gap font-mono" style="font-size:12px;">
-                                <span id="if-status-badge" class="badge badge-pesce">IF LIVE</span>
-                                <strong id="if-live-timer" style="color:var(--accent); font-size:clamp(14px,4vw,18px);">--:--:--</strong>
-                            </div>
-                            <div id="if-168-inputs" class="row-gap font-mono" style="font-size:11px; width:100%; justify-content:flex-end;">
-                                <label>Inizio <input type="time" id="if-start" class="input" style="width:auto;min-width:7.5rem;padding:6px 10px;" onchange="updateIfWindow()"></label>
-                                <label>Fine <input type="time" id="if-end" class="input" style="width:auto;min-width:7.5rem;padding:6px 10px;" onchange="updateIfWindow()"></label>
-                            </div>
-                        </div>
-                        <div class="muted font-mono" style="font-size:11px;">💧 Idratazione finestra digiuno: acqua, tè/caffè amari, elettroliti (no calorie).</div>
-                        <div id="if-52-box" class="hidden row">
-                            <span class="muted font-mono" style="font-size:11px;">Giorni 5:2 (~500–600 kcal, proteine alte):</span>
-                            <div id="if-52-days" class="row-gap"></div>
-                        </div>
-                    </div>
-
-                    <!-- Pannello Coach & Errori -->
-                    <div class="stack" style="gap:8px;">
-                        <div class="row">
-                            <span class="font-mono" style="font-size:11px;font-weight:800;color:var(--cyan);text-transform:uppercase;">🧠 Coach &amp; Errori · Regia Nutrizionale</span>
-                            <span id="coach-count" class="badge font-mono">0 avvisi</span>
-                        </div>
-                        <div id="coach-alerts" class="stack" style="gap:6px;"></div>
-                    </div>
-                </div>
-
                 <!-- 1. SETTIMANA (BENTO HOME INTEGRATA) -->
                 <section id="tab-settimana" class="tab-section stack">
                     
                     <div id="home-quickstart-card" class="panel no-print stack" style="border-color:var(--border-strong);">
                         <div class="row">
                             <div>
-                                <div class="font-mono" style="font-size:11px;font-weight:800;color:var(--cyan);text-transform:uppercase;">⚡ Avvio Rapido · Bio</div>
-                                <div class="muted" style="font-size:12px;">Configura protocollo, profilo clinico-audit e installazione in 3 passaggi.</div>
+                                <div class="font-mono" style="font-size:var(--fs-xs);font-weight:800;color:var(--cyan);text-transform:uppercase;">⚡ Avvio Rapido · Bio</div>
+                                <div class="muted" style="font-size:var(--fs-sm);">Configura protocollo, scheda per il medico e installazione.</div>
                             </div>
                             <div class="row-gap">
                                 <button type="button" class="btn btn-accent font-mono" onclick="openQuickStart()">Apri Wizard Completo</button>
                                 <button type="button" class="btn font-mono" onclick="dismissQuickStart()">Nascondi</button>
                             </div>
-                        </div>
-                        <div class="grid-3" style="gap:8px;">
-                            <button type="button" class="btn stack" style="align-items:flex-start;text-align:left;padding:10px 12px;border-radius:14px;" onclick="openQuickStart(1)">
-                                <span class="font-mono" style="font-size:10px;color:var(--accent);">1 · PROTOCOLLO</span>
-                                <span style="font-size:12px;">Scegli regime &amp; EVO</span>
-                            </button>
-                            <button type="button" class="btn stack" style="align-items:flex-start;text-align:left;padding:10px 12px;border-radius:14px;" onclick="openQuickStart(2)">
-                                <span class="font-mono" style="font-size:10px;color:var(--cyan);">2 · SCHEDA PRO</span>
-                                <span style="font-size:12px;">Dati per medico/nutrizionista</span>
-                            </button>
-                            <button type="button" class="btn stack" style="align-items:flex-start;text-align:left;padding:10px 12px;border-radius:14px;" onclick="openQuickStart(3)">
-                                <span class="font-mono" style="font-size:10px;color:var(--amber);">3 · INSTALLA</span>
-                                <span style="font-size:12px;">PWA, HTTPS &amp; Export JSON</span>
-                            </button>
                         </div>
                     </div>
 
@@ -919,46 +854,50 @@
                             </svg>
                             <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
                                 <strong id="home-pct" class="font-mono" style="font-size:26px;color:var(--accent);">0%</strong>
-                                <span class="muted font-mono" style="font-size:10px;text-transform:uppercase;">Adherence</span>
-                                <span id="home-ratio" class="muted font-mono" style="font-size:10px;">0/21</span>
+                                <span class="muted font-mono" style="font-size:var(--fs-xs);text-transform:uppercase;">Aderenza</span>
+                                <span id="home-ratio" class="muted font-mono" style="font-size:var(--fs-xs);">0/21</span>
                             </div>
                         </div>
                         <div class="stack" style="gap:10px;">
                             <div class="row">
                                 <span class="bento-pill font-mono" id="home-if-pill">● Base Invernale</span>
-                                <button type="button" class="btn font-mono" style="padding:5px 12px;" onclick="switchTab('kpi')">Dettagli KPI →</button>
+                                <span class="row-gap" style="gap:6px;"><button type="button" class="btn icon-btn" onclick="openPlanSettings()" aria-label="Impostazioni piano">⚙️</button><button type="button" class="btn font-mono" style="padding:5px 12px;" onclick="switchTab('kpi')">Dettagli KPI →</button></span>
                             </div>
                             <div id="home-freq-bars" class="stack" style="gap:7px;"></div>
                         </div>
                     </div>
 
-                    <div class="panel no-print stack">
-                        <div class="row">
-                            <div>
-                                <div class="font-mono" style="font-size:12px;font-weight:800;color:var(--accent);">Olio EVO · <span id="evo-day-lbl">Lun</span></div>
-                                <div id="evo-sub" class="muted" style="font-size:12px;">Tetto giornaliero: 2 cucchiai</div>
+                    <div id="home-status" class="stack no-print">
+                    <!-- Pannello IF 16:8 / 5:2 -->
+                    <div id="if-control-box" class="hidden stack" style="padding:12px;border-radius:16px;border:1px solid var(--border);background:rgba(2,10,8,0.38);">
+                        <div class="row" style="align-items:flex-start;">
+                            <div class="row-gap font-mono" style="font-size:var(--fs-sm);">
+                                <span id="if-status-badge" class="badge badge-pesce">IF LIVE</span>
+                                <strong id="if-live-timer" style="color:var(--accent); font-size:clamp(14px,4vw,18px);">--:--:--</strong>
                             </div>
-                            <div class="row-gap">
-                                <button type="button" class="btn icon-btn font-mono" style="font-size:18px;" onclick="updateEvo(-1)">−</button>
-                                <span id="evo-count" class="font-mono" style="width:28px;text-align:center;font-size:20px;font-weight:900;color:var(--accent);">0</span>
-                                <button type="button" class="btn btn-accent icon-btn font-mono" style="font-size:18px;" onclick="updateEvo(1)">+</button>
+                            <div id="if-168-inputs" class="row-gap font-mono" style="font-size:var(--fs-xs); width:100%; justify-content:flex-end;">
+                                <label>Inizio <input type="time" id="if-start" class="input" style="width:auto;min-width:7.5rem;padding:6px 10px;" onchange="updateIfWindow()"></label>
+                                <label>Fine <input type="time" id="if-end" class="input" style="width:auto;min-width:7.5rem;padding:6px 10px;" onchange="updateIfWindow()"></label>
                             </div>
                         </div>
-                        <div class="progress-track"><div id="evo-bar" class="progress-fill" style="width:0%"></div></div>
-                        <div id="evo-warn" class="hidden font-mono" style="font-size:11px;color:var(--rose);">⚠️ Hai superato il tetto giornaliero consigliato per l'olio EVO.</div>
-                        <div class="row" style="padding-top:4px;">
-                            <span id="goal-summary" class="muted font-mono" style="font-size:11px;"></span>
-                            <div class="row-gap">
-                                <button type="button" class="btn badge-legumi font-mono" onclick="applyDietToSwaps()">Applica protocollo</button>
-                                <button type="button" class="btn font-mono" onclick="restoreBaseSwaps()">Ripristina base</button>
-                                <button type="button" class="btn font-mono" onclick="autoBalanceWeek()">⚡ Auto-Bilancia</button>
-                                <button type="button" class="btn font-mono" onclick="openResetModal('day')">Reset giorno</button>
-                                <button type="button" class="btn btn-danger font-mono" onclick="openResetModal('week')">Reset settimana</button>
-                            </div>
+                        <div class="muted font-mono" style="font-size:var(--fs-xs);">💧 Idratazione finestra digiuno: acqua, tè/caffè amari, elettroliti (no calorie).</div>
+                        <div id="if-52-box" class="hidden row">
+                            <span class="muted font-mono" style="font-size:var(--fs-xs);">Giorni 5:2 (~500–600 kcal, proteine alte):</span>
+                            <div id="if-52-days" class="row-gap"></div>
                         </div>
                     </div>
 
-                    <div id="plan-day-view" class="stack">
+                    <!-- Pannello Coach & Errori -->
+                    <div id="coach-box" class="panel stack" style="gap:8px;">
+                        <div class="row">
+                            <span class="font-mono" style="font-size:var(--fs-xs);font-weight:800;color:var(--cyan);text-transform:uppercase;">🧠 Coach &amp; Errori · Regia Nutrizionale</span>
+                            <span id="coach-count" class="badge font-mono">0 avvisi</span>
+                        </div>
+                        <div id="coach-alerts" class="stack" style="gap:6px;"></div>
+                    </div>
+                </div>
+
+                <div id="plan-day-view" class="stack">
                         <div id="day-selector" class="day-strip"></div>
                         <div id="day-meals-container" class="stack"></div>
                     </div>
@@ -978,13 +917,42 @@
                             </table>
                         </div>
                     </div>
-                </section>
+                <div class="panel no-print stack">
+                        <div class="row">
+                            <div>
+                                <div class="font-mono" style="font-size:var(--fs-sm);font-weight:800;color:var(--accent);">Olio EVO · <span id="evo-day-lbl">Lun</span></div>
+                                <div id="evo-sub" class="muted" style="font-size:var(--fs-sm);">Tetto giornaliero: 2 cucchiai</div>
+                            </div>
+                            <div class="row-gap">
+                                <button type="button" class="btn icon-btn font-mono" style="font-size:18px;" onclick="updateEvo(-1)">−</button>
+                                <span id="evo-count" class="font-mono" style="width:28px;text-align:center;font-size:20px;font-weight:900;color:var(--accent);">0</span>
+                                <button type="button" class="btn btn-accent icon-btn font-mono" style="font-size:18px;" onclick="updateEvo(1)">+</button>
+                            </div>
+                        </div>
+                        <div class="progress-track"><div id="evo-bar" class="progress-fill" style="width:0%"></div></div>
+                        <div id="evo-warn" class="hidden font-mono" style="font-size:var(--fs-xs);color:var(--rose);">⚠️ Hai superato il tetto giornaliero consigliato per l'olio EVO.</div>
+                        <div class="row" style="padding-top:4px;">
+                            <span id="goal-summary" class="muted font-mono" style="font-size:var(--fs-xs);"></span>
+                            <details class="more-menu">
+<summary class="btn font-mono">⋯ Azioni</summary>
+<div class="more-menu-list" onclick="this.parentElement.removeAttribute('open')">
+<button type="button" class="btn font-mono" onclick="applyDietToSwaps()">Applica protocollo</button>
+<button type="button" class="btn font-mono" onclick="restoreBaseSwaps()">Ripristina base</button>
+<button type="button" class="btn font-mono" onclick="autoBalanceWeek()">⚡ Auto-Bilancia</button>
+<hr>
+<button type="button" class="btn btn-danger font-mono" onclick="openResetModal('day')">Reset giorno</button>
+<button type="button" class="btn btn-danger font-mono" onclick="openResetModal('week')">Reset settimana</button>
+</div></details>
+                        </div>
+                    </div>
+
+                    </section>
 
                 <!-- 2. KPI & ADERENZA -->
                 <section id="tab-kpi" class="tab-section hidden stack">
                     <div class="grid-3">
                         <div class="panel bento-hero" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
-                            <div class="muted font-mono" style="font-size:11px;text-transform:uppercase;margin-bottom:8px;">Aderenza Settimanale</div>
+                            <div class="muted font-mono" style="font-size:var(--fs-xs);text-transform:uppercase;margin-bottom:8px;">Aderenza Settimanale</div>
                             <div class="bento-ring-wrap">
                                 <svg viewBox="0 0 100 100" style="width:100%;height:100%;transform:rotate(-90deg);">
                                     <circle cx="50" cy="50" r="42" stroke="rgba(148,163,184,0.18)" stroke-width="9" fill="none"/>
@@ -992,7 +960,7 @@
                                 </svg>
                                 <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
                                     <strong id="kpi-pct" class="font-mono" style="font-size:24px;color:var(--accent);">0%</strong>
-                                    <span id="kpi-ratio" class="muted font-mono" style="font-size:11px;">0/21 pasti</span>
+                                    <span id="kpi-ratio" class="muted font-mono" style="font-size:var(--fs-xs);">0/21 pasti</span>
                                 </div>
                             </div>
                         </div>
@@ -1003,7 +971,7 @@
                                 <span class="badge badge-legumi font-mono">TARGET 7GG</span>
                             </div>
                             <div id="kpi-bars" class="stack"></div>
-                            <div id="kpi-notes" class="muted" style="font-size:12px;padding:10px 14px;border-radius:14px;border:1px solid var(--border-subtle);background:rgba(2,10,8,0.35);"></div>
+                            <div id="kpi-notes" class="muted" style="font-size:var(--fs-sm);padding:10px 14px;border-radius:14px;border:1px solid var(--border-subtle);background:rgba(2,10,8,0.35);"></div>
                         </div>
                     </div>
 
@@ -1011,7 +979,7 @@
                         <div class="row">
                             <div>
                                 <h2 style="font-size:15px;font-weight:800;">Trend 7 Giorni (Pasti + Olio EVO)</h2>
-                                <div class="muted" style="font-size:12px;">Linea verde: pasti completati (0–3) · Barre cyan: cucchiai EVO</div>
+                                <div class="muted" style="font-size:var(--fs-sm);">Linea verde: pasti completati (0–3) · Barre cyan: cucchiai EVO</div>
                             </div>
                             <span id="kpi-evo-tot" class="badge badge-pesce font-mono">EVO 7gg: 0</span>
                         </div>
@@ -1022,21 +990,21 @@
                         <h2 style="font-size:15px;font-weight:800;">Micro-tracker Benessere &amp; Micronutrienti</h2>
                         <div class="grid-2">
                             <div style="padding:14px;border-radius:16px;border:1px solid var(--border-subtle);background:rgba(2,10,8,0.25);" class="stack">
-                                <div class="font-mono" style="font-size:11px;color:var(--cyan);text-transform:uppercase;">Gonfiore intestinale</div>
+                                <div class="font-mono" style="font-size:var(--fs-xs);color:var(--cyan);text-transform:uppercase;">Gonfiore intestinale</div>
                                 <div class="row-gap" id="tracker-bloat">
                                     <button type="button" class="btn" style="flex:1;" data-val="basso" onclick="setWellbeing('bloat','basso')">Basso</button>
                                     <button type="button" class="btn" style="flex:1;" data-val="medio" onclick="setWellbeing('bloat','medio')">Medio</button>
                                     <button type="button" class="btn" style="flex:1;" data-val="alto" onclick="setWellbeing('bloat','alto')">Alto</button>
                                 </div>
-                                <div id="bloat-tip" style="font-size:12px;color:var(--accent);"></div>
+                                <div id="bloat-tip" style="font-size:var(--fs-sm);color:var(--accent);"></div>
                             </div>
                             <div style="padding:14px;border-radius:16px;border:1px solid var(--border-subtle);background:rgba(2,10,8,0.25);" class="stack">
-                                <div class="font-mono" style="font-size:11px;color:var(--cyan);text-transform:uppercase;">Fame serale fastidiosa?</div>
+                                <div class="font-mono" style="font-size:var(--fs-xs);color:var(--cyan);text-transform:uppercase;">Fame serale fastidiosa?</div>
                                 <div class="row-gap" id="tracker-hunger">
                                     <button type="button" class="btn" style="flex:1;" data-val="no" onclick="setWellbeing('hunger','no')">No, sazio</button>
                                     <button type="button" class="btn" style="flex:1;" data-val="si" onclick="setWellbeing('hunger','si')">Sì, presente</button>
                                 </div>
-                                <div id="hunger-tip" style="font-size:12px;color:var(--accent);"></div>
+                                <div id="hunger-tip" style="font-size:var(--fs-sm);color:var(--accent);"></div>
                             </div>
                         </div>
                         <div id="micro-check" class="coach-alert ok font-mono"></div>
@@ -1044,19 +1012,6 @@
                 </section>
 
                 <!-- 3. BATCH & 3 TIMER PARALLELI -->
-                <section id="tab-batch" class="tab-section hidden stack">
-                    <div class="grid-3" id="timers-grid"></div>
-                    <div class="panel stack">
-                        <div class="row">
-                            <div>
-                                <h2 style="font-size:15px;font-weight:800;">Batch Cooking Invernale (60–90 min)</h2>
-                                <div class="muted" style="font-size:12px;">Prepara una volta, assembla in 5 minuti.</div>
-                            </div>
-                            <span id="batch-prog" class="badge badge-legumi font-mono">0/5</span>
-                        </div>
-                        <div id="batch-list" class="stack"></div>
-                    </div>
-                </section>
 
                 <!-- 4. SPESA SMART -->
                 <section id="tab-spesa" class="tab-section hidden stack">
@@ -1064,10 +1019,10 @@
                         <div class="row">
                             <div>
                                 <h2 style="font-size:16px;font-weight:800;">Lista della Spesa Smart</h2>
-                                <div id="grocery-summary" class="font-mono" style="font-size:12px;color:var(--cyan);"></div>
+                                <div id="grocery-summary" class="font-mono" style="font-size:var(--fs-sm);color:var(--cyan);"></div>
                             </div>
                             <div class="pill-group no-print">
-                                <span class="muted font-mono" style="font-size:11px;padding:0 8px;">PAX</span>
+                                <span class="muted font-mono" style="font-size:var(--fs-xs);padding:0 8px;">PAX</span>
                                 <button type="button" id="ppl-1" class="pill-btn" onclick="setPeopleCount(1)">1</button>
                                 <button type="button" id="ppl-2" class="pill-btn" onclick="setPeopleCount(2)">2</button>
                                 <button type="button" id="ppl-3" class="pill-btn" onclick="setPeopleCount(3)">3</button>
@@ -1076,11 +1031,11 @@
                         </div>
 
                         <div class="row no-print" style="padding:10px 14px;border-radius:16px;border:1px solid var(--border);background:rgba(2,10,8,0.34);">
-                            <label class="row-gap font-mono" style="font-size:12px;">
+                            <label class="row-gap font-mono" style="font-size:var(--fs-sm);">
                                 <span style="color:var(--cyan);">Budget (€)</span>
                                 <input type="number" id="grocery-budget" class="input" style="width:96px;padding:5px 10px;" min="0" step="5" onchange="updateBudget(this.value)">
                             </label>
-                            <span id="budget-status" class="font-mono" style="font-size:12px;"></span>
+                            <span id="budget-status" class="font-mono" style="font-size:var(--fs-sm);"></span>
                         </div>
 
                         <div class="row no-print">
@@ -1098,13 +1053,52 @@
 
                         <div id="grocery-container" class="stack"></div>
                     </div>
+                
+<div class="section-label">Batch cooking &amp; timer</div>
+                    <div class="grid-3" id="timers-grid"></div>
+                    <div class="panel stack">
+                        <div class="row">
+                            <div>
+                                <h2 style="font-size:15px;font-weight:800;">Batch Cooking Invernale (60–90 min)</h2>
+                                <div class="muted" style="font-size:var(--fs-sm);">Prepara una volta, assembla in 5 minuti.</div>
+                            </div>
+                            <span id="batch-prog" class="badge badge-legumi font-mono">0/5</span>
+                        </div>
+                        <div id="batch-list" class="stack"></div>
+                    </div>
                 </section>
 
                 <!-- 5. PIANO B & REGOLE + AUDIT CLINICO -->
                 <section id="tab-regole" class="tab-section hidden stack">
+<div class="panel stack no-print">
+<h2 style="font-size:15px;font-weight:800;">Guida e strumenti</h2>
+<div class="row-gap">
+<button type="button" class="btn font-mono" onclick="openQuickStart(3)">📖 Guida</button>
+<button type="button" class="btn font-mono" onclick="openQuickStart(1)">⚡ Avvio rapido</button>
+<button type="button" class="btn font-mono" onclick="window.print()">🖨️ Stampa</button>
+</div></div>
+<!-- BANNER PROPOSTA INSTALLAZIONE PWA (SE APP NON PRESENTE) -->
+                <div id="pwa-install-banner" class="panel no-print hidden" style="border-color:var(--border-strong);background:linear-gradient(135deg,rgba(16,185,129,0.16),rgba(45,212,191,0.12));">
+                    <div class="row">
+                        <div class="row-gap" style="flex:1;min-width:220px;">
+                            <div class="logo-orb font-mono" style="width:38px;height:38px;font-size:13px;flex-shrink:0;"><img src="./icon-192.png" alt="Bio logo" /></div>
+                            <div class="stack" style="gap:2px;">
+                                <div class="font-mono" style="font-size:var(--fs-sm);font-weight:800;color:var(--accent);">App Bio non installata su questo dispositivo</div>
+                                <div id="pwa-banner-sub" class="muted" style="font-size:var(--fs-sm);">Installala per accesso offline rapido, cache dedicata e avvio a schermo intero.</div>
+                            </div>
+                        </div>
+                        <div class="row-gap">
+                            <button type="button" id="pwa-banner-install-btn" class="btn btn-accent font-mono" onclick="triggerPwaInstall()">⬇️ Installa App</button>
+                            <button type="button" class="btn font-mono" onclick="openQuickStart(3)">Guida</button>
+                            <button type="button" class="btn font-mono" onclick="dismissPwaBanner()">Più tardi</button>
+                        </div>
+                    </div>
+                </div>
+
+                
                     <div class="panel stack">
                         <h2 style="font-size:16px;font-weight:800;">Schede Scientifiche (Standard, Vegetariana, IF 16:8, 5:2)</h2>
-                        <div class="muted" style="font-size:12px;">Educazione nutrizionale non medica: in caso di patologie, farmaci o dubbi clinici confrontati con medico o nutrizionista.</div>
+                        <div class="muted" style="font-size:var(--fs-sm);">Educazione nutrizionale non medica: in caso di patologie, farmaci o dubbi clinici confrontati con medico o nutrizionista.</div>
                         <div id="protocols-cards" class="grid-2"></div>
                     </div>
 
@@ -1128,7 +1122,7 @@
                         <div class="row">
                             <div>
                                 <h2 style="font-size:15px;font-weight:800;">Verifica Casi Limite &amp; Confronto Protocolli</h2>
-                                <div class="muted font-mono" style="font-size:11px;">Test non distruttivo su combinazioni (es. if_5_2 + vegetariana, veg_if_16_8, EVO)</div>
+                                <div class="muted font-mono" style="font-size:var(--fs-xs);">Test non distruttivo su combinazioni (es. if_5_2 + vegetariana, veg_if_16_8, EVO)</div>
                             </div>
                             <button type="button" class="btn font-mono" onclick="renderEdgeCaseAudit()">🧪 Esegui Test</button>
                         </div>
@@ -1139,7 +1133,7 @@
                         <div class="row">
                             <div>
                                 <h2 style="font-size:15px;font-weight:800;">Cartella Audit &amp; Backup JSON</h2>
-                                <div class="muted font-mono" style="font-size:11px;">Chiave: piano_invernale_v2 · Export per professionista</div>
+                                <div class="muted font-mono" style="font-size:var(--fs-xs);">Chiave: piano_invernale_v2 · Export per professionista</div>
                             </div>
                             <span id="diag-stats" class="badge badge-pesce font-mono"></span>
                         </div>
@@ -1164,22 +1158,56 @@
         </button>
     </div>
 
+    <!-- IMPOSTAZIONI PIANO (bottom sheet) -->
+    <div id="plan-settings-modal" class="modal" role="dialog" aria-modal="true" onclick="if(event.target===this)closePlanSettings()">
+        <div class="panel modal-card stack">
+            <div class="row">
+                <div>
+                    <h3 style="font-size:17px;font-weight:800;">Impostazioni piano</h3>
+                    <div class="muted" style="font-size:var(--fs-sm);">Protocollo, obiettivo e vista del piano</div>
+                </div>
+                <button type="button" class="btn icon-btn" onclick="closePlanSettings()" aria-label="Chiudi">✕</button>
+            </div>
+            <div class="stack" style="gap:10px;">
+                        <div class="muted font-mono" style="font-size:var(--fs-xs);text-transform:uppercase;">Protocollo:</div>
+                        <div class="controls-cluster">
+                            <select id="diet-selector" class="input font-mono" onchange="setDietMode(this.value)">
+                                <option value="standard">standard (Base Invernale)</option>
+                                <option value="vegetariana">vegetariana (Ovo-Lacto)</option>
+                                <option value="if_16_8">if_16_8 (Digiuno 16:8)</option>
+                                <option value="if_5_2">if_5_2 (Digiuno 5:2)</option>
+                                <option value="veg_if_16_8">veg_if_16_8 (Vegetariana + 16:8)</option>
+                            </select>
+                            <div class="pill-group" style="flex:1 1 auto;">
+                                <button type="button" id="goal-dimagrimento" class="pill-btn" onclick="setGoal('dimagrimento')">Dimagrimento</button>
+                                <button type="button" id="goal-mantenimento" class="pill-btn" onclick="setGoal('mantenimento')">Mantenimento</button>
+                            </div>
+                            <div class="row-gap" style="flex:1 1 auto; justify-content:flex-end;">
+                                <button type="button" id="btn-view-day" class="btn font-mono" onclick="setPlanView('day')">Giorno</button>
+                                <button type="button" id="btn-view-week" class="btn font-mono" onclick="setPlanView('week')">Griglia 7 gg</button>
+                            </div>
+                        </div>
+                    </div>
+            <button type="button" class="btn btn-accent" onclick="closePlanSettings()">Fatto</button>
+        </div>
+    </div>
+
     <!-- MODALE EDITOR / PIANO B -->
     <div id="swap-modal" class="modal" role="dialog" aria-modal="true">
         <div class="panel modal-card stack">
             <div class="row">
                 <div>
-                    <div class="font-mono" style="font-size:10px;color:var(--cyan);text-transform:uppercase;">Meal Editor · Piano B</div>
+                    <div class="font-mono" style="font-size:var(--fs-xs);color:var(--cyan);text-transform:uppercase;">Meal Editor · Piano B</div>
                     <h3 id="swap-title" style="font-size:16px;font-weight:800;">Modifica pasto</h3>
-                    <div id="swap-sub" class="muted font-mono" style="font-size:11px;"></div>
+                    <div id="swap-sub" class="muted font-mono" style="font-size:var(--fs-xs);"></div>
                 </div>
                 <button type="button" class="btn icon-btn" onclick="closeSwapModal()">✕</button>
             </div>
 
             <div style="padding:12px;border-radius:16px;border:1px solid var(--border);background:rgba(2,10,8,0.28);" class="stack">
                 <div class="row">
-                    <span class="font-mono" style="font-size:11px;color:var(--accent);">TESTO LIBERO</span>
-                    <select id="edit-meal-cat" class="input font-mono" style="padding:4px 10px;font-size:11px;">
+                    <span class="font-mono" style="font-size:var(--fs-xs);color:var(--accent);">TESTO LIBERO</span>
+                    <select id="edit-meal-cat" class="input font-mono" style="padding:4px 10px;font-size:var(--fs-xs);">
                         <option value="legumi">Vegetale / Legumi</option>
                         <option value="pesce">Pesce</option>
                         <option value="bianca">Carne Bianca</option>
@@ -1189,14 +1217,14 @@
                 </div>
                 <textarea id="edit-meal-text" rows="2" class="input" placeholder="Scrivi l'alimento..."></textarea>
                 <div class="row">
-                    <label class="row-gap font-mono" style="font-size:11px;cursor:pointer;">
+                    <label class="row-gap font-mono" style="font-size:var(--fs-xs);cursor:pointer;">
                         <input type="checkbox" id="edit-save-preset"> Salva nei preset
                     </label>
                     <button type="button" class="btn btn-accent font-mono" onclick="saveCustomMeal()">Salva pasto</button>
                 </div>
             </div>
 
-            <div class="font-mono" style="font-size:11px;color:var(--cyan);">PRESET &amp; PIANO B (&lt; 10 MIN)</div>
+            <div class="font-mono" style="font-size:var(--fs-xs);color:var(--cyan);">PRESET &amp; PIANO B (&lt; 10 MIN)</div>
             <div id="swap-options" class="stack"></div>
 
             <div class="row" style="padding-top:8px;border-top:1px solid var(--border-subtle);">
@@ -1222,7 +1250,7 @@
     <div id="palette-modal" class="modal" role="dialog" aria-modal="true">
         <div class="panel modal-card stack" style="max-width:460px;">
             <div class="row">
-                <span class="font-mono" style="font-size:11px;color:var(--accent);">COMMAND PALETTE (CTRL/CMD+K)</span>
+                <span class="font-mono" style="font-size:var(--fs-xs);color:var(--accent);">COMMAND PALETTE (CTRL/CMD+K)</span>
                 <button type="button" class="btn font-mono" onclick="closePalette()">ESC</button>
             </div>
             <input type="text" id="palette-input" class="input" placeholder="Cerca sezione o azione..." oninput="renderPalette()">
@@ -1236,7 +1264,7 @@
         <div class="panel modal-card stack" style="max-width:680px;">
             <div class="row">
                 <div>
-                    <div class="font-mono" style="font-size:10px;color:var(--cyan);text-transform:uppercase;">Onboarding · Scheda Professionale</div>
+                    <div class="font-mono" style="font-size:var(--fs-xs);color:var(--cyan);text-transform:uppercase;">Onboarding · Scheda Professionale</div>
                     <h3 style="font-size:17px;font-weight:800;">Avvio Rapido — Bio</h3>
                 </div>
                 <button type="button" class="btn icon-btn" onclick="closeQuickStart()">✕</button>
@@ -1274,10 +1302,10 @@
                     <div class="stack" style="gap:6px;flex:1;">
                         <strong>Persone &amp; Budget Spesa</strong>
                         <div class="row-gap">
-                            <label class="font-mono" style="font-size:11px;flex:1;">Persone (1–4)
+                            <label class="font-mono" style="font-size:var(--fs-xs);flex:1;">Persone (1–4)
                                 <input type="number" id="qs-pax" class="input" min="1" max="4">
                             </label>
-                            <label class="font-mono" style="font-size:11px;flex:1;">Budget (€)
+                            <label class="font-mono" style="font-size:var(--fs-xs);flex:1;">Budget (€)
                                 <input type="number" id="qs-budget" class="input" min="0" step="5">
                             </label>
                         </div>
@@ -1291,31 +1319,31 @@
 
             <!-- Step 2: Richieste info professionali -->
             <div id="qs-step-2" class="stack hidden">
-                <div class="muted" style="font-size:12px;">Compila i campi da condividere con medico o nutrizionista (restano salvati in locale, zero invio esterno).</div>
+                <div class="muted" style="font-size:var(--fs-sm);">Compila i campi da condividere con medico o nutrizionista (restano salvati in locale, zero invio esterno).</div>
                 <div class="qs-grid">
-                    <label class="font-mono" style="font-size:11px;">Sesso biologico (BMR)
+                    <label class="font-mono" style="font-size:var(--fs-xs);">Sesso biologico (BMR)
                         <select id="pro-sex" class="input"><option value="F">F</option><option value="M">M</option></select>
                     </label>
-                    <label class="font-mono" style="font-size:11px;">Età
+                    <label class="font-mono" style="font-size:var(--fs-xs);">Età
                         <input type="number" id="pro-age" class="input" placeholder="es. 45">
                     </label>
-                    <label class="font-mono" style="font-size:11px;">Peso (kg)
+                    <label class="font-mono" style="font-size:var(--fs-xs);">Peso (kg)
                         <input type="number" id="pro-weight" class="input" step="0.1" placeholder="es. 65">
                     </label>
-                    <label class="font-mono" style="font-size:11px;">Altezza (cm)
+                    <label class="font-mono" style="font-size:var(--fs-xs);">Altezza (cm)
                         <input type="number" id="pro-height" class="input" placeholder="es. 165">
                     </label>
-                    <label class="font-mono" style="font-size:11px;">Livello attività (LAF)
+                    <label class="font-mono" style="font-size:var(--fs-xs);">Livello attività (LAF)
                         <input type="number" id="pro-laf" class="input" step="0.05" placeholder="es. 1.35">
                     </label>
-                    <label class="font-mono" style="font-size:11px;">Esami / Micronutrienti chiave
+                    <label class="font-mono" style="font-size:var(--fs-xs);">Esami / Micronutrienti chiave
                         <input type="text" id="pro-labs" class="input" placeholder="B12, ferritina, vit. D, lipidi">
                     </label>
                 </div>
-                <label class="font-mono" style="font-size:11px;">Patologie, intolleranze o allergie
+                <label class="font-mono" style="font-size:var(--fs-xs);">Patologie, intolleranze o allergie
                     <textarea id="pro-conditions" rows="2" class="input" placeholder="Indica eventuali condizioni cliniche o intolleranze..."></textarea>
                 </label>
-                <label class="font-mono" style="font-size:11px;">Farmaci / Integratori in corso
+                <label class="font-mono" style="font-size:var(--fs-xs);">Farmaci / Integratori in corso
                     <textarea id="pro-meds" rows="2" class="input" placeholder="Terapie, dosaggi, compatibilità con digiuno 16:8 o 5:2..."></textarea>
                 </label>
                 <div class="row">
@@ -1331,14 +1359,14 @@
                     <span class="qs-num font-mono">A</span>
                     <div class="stack" style="gap:4px;">
                         <strong>Android / Chrome / Edge</strong>
-                        <span class="muted" style="font-size:12px;">Servi la cartella su HTTPS o localhost, poi usa <strong>Installa App</strong> o il menu browser → <em>Installa app</em>.</span>
+                        <span class="muted" style="font-size:var(--fs-sm);">Servi la cartella su HTTPS o localhost, poi usa <strong>Installa App</strong> o il menu browser → <em>Installa app</em>.</span>
                     </div>
                 </div>
                 <div class="qs-step">
                     <span class="qs-num font-mono">B</span>
                     <div class="stack" style="gap:4px;">
                         <strong>iPhone / Safari</strong>
-                        <span class="muted" style="font-size:12px;">Apri in Safari su HTTPS e tocca <strong>Condividi → Aggiungi a Home</strong> per usare <code>apple-touch-icon.png</code>.</span>
+                        <span class="muted" style="font-size:var(--fs-sm);">Apri in Safari su HTTPS e tocca <strong>Condividi → Aggiungi a Home</strong> per usare <code>apple-touch-icon.png</code>.</span>
                     </div>
                 </div>
                 <div class="row">
@@ -1353,7 +1381,7 @@
     <div id="toast" class="hidden"></div>
 
     <script>
-        const APP_VERSION = "v3.7.1";
+        const APP_VERSION = "v3.8.0";
         const PRO_STORAGE_KEY = "piano_invernale_pro_v1";
         let qsCurrentStep = 1;
 
@@ -1537,11 +1565,10 @@
 
         /* === DATI ORIGINALI PRESERVATI === */
         const NAV_ITEMS = [
-            { id: 'settimana', label: 'Settimana', short: 'Piano', icon: '📅' },
-            { id: 'kpi', label: 'KPI & Aderenza', short: 'KPI', icon: '📊' },
-            { id: 'batch', label: 'Batch & Timer', short: 'Timer', icon: '⏱️' },
-            { id: 'spesa', label: 'Spesa Smart', short: 'Spesa', icon: '🛒' },
-            { id: 'regole', label: 'Piano B & Regole', short: 'Regole', icon: '📘' }
+            { id: 'settimana', label: 'Oggi', short: 'Oggi', icon: '🏠' },
+            { id: 'kpi', label: 'Progressi', short: 'Progressi', icon: '📊' },
+            { id: 'spesa', label: 'Spesa & Batch', short: 'Spesa', icon: '🛒' },
+            { id: 'regole', label: 'Altro', short: 'Altro', icon: '⚙️' }
         ];
         const DAYS = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
         const DAY_NAMES = { Lun:'Lunedì', Mar:'Martedì', Mer:'Mercoledì', Gio:'Giovedì', Ven:'Venerdì', Sab:'Sabato', Dom:'Domenica' };
@@ -1714,6 +1741,7 @@
                 </button>`).join('');
         }
         function switchTab(id) {
+            if (id === 'batch') id = 'spesa';
             state.activeTab = NAV_ITEMS.some(n => n.id === id) ? id : 'settimana';
             saveState();
             document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
@@ -1863,6 +1891,7 @@
             }
             document.getElementById('coach-count').textContent = `${alerts.filter(a=>a.cls!=='ok').length} avvisi`;
             document.getElementById('coach-alerts').innerHTML = alerts.map(a => `<div class="coach-alert ${a.cls}">${esc(a.msg)}</div>`).join('');
+            const cb = document.getElementById('coach-box'); if (cb) cb.classList.toggle('hidden', !alerts.some(a => a.cls !== 'ok'));
         }
 
         /* === BENTO HOME HERO === */
@@ -1984,7 +2013,7 @@
                     <div class="row" style="align-items:flex-start;">
                         <div class="stack" style="gap:6px;flex:1;">
                             <div class="row-gap">
-                                <span class="font-mono" style="font-size:11px;font-weight:800;color:var(--cyan);text-transform:uppercase;">${labels[m]}</span>
+                                <span class="font-mono" style="font-size:var(--fs-xs);font-weight:800;color:var(--cyan);text-transform:uppercase;">${labels[m]}</span>
                                 <span class="badge badge-${eff.cat}">${BADGE_LABELS[eff.cat] || eff.cat}</span>
                                 <span class="badge font-mono">${esc(portions[eff.cat] || '')}</span>
                                 ${eff.adapted ? `<span class="badge badge-pesce font-mono">${esc(eff.tags.join(' · '))}</span>` : ''}
@@ -1995,15 +2024,15 @@
                         </div>
                         <button type="button" class="check-box ${done?'done':''}" onclick="toggleDone('${k}')" aria-label="Completato">${done?'✓':''}</button>
                     </div>
-                    <input type="text" class="input font-mono" style="padding:8px 12px;font-size:12px;" value="${esc(state.mealNotes[k]||'')}" onchange="saveNote('${k}',this.value)" placeholder="Nota opzionale...">
-                    <div class="row font-mono" style="padding-top:8px;border-top:1px solid var(--border-subtle);font-size:12px;">
+                    <input type="text" class="input font-mono" style="padding:8px 12px;font-size:var(--fs-sm);" value="${esc(state.mealNotes[k]||'')}" onchange="saveNote('${k}',this.value)" placeholder="Nota opzionale...">
+                    <div class="row font-mono" style="padding-top:8px;border-top:1px solid var(--border-subtle);font-size:var(--fs-sm);">
                         <div class="row-gap">
                             <button type="button" class="btn" style="padding:5px 11px;color:var(--cyan);" onclick="openSwapModal('${state.selectedDay}','${m}','edit')">✏️ Modifica</button>
                             <button type="button" class="btn" style="padding:5px 11px;color:var(--accent);" onclick="openSwapModal('${state.selectedDay}','${m}','swap')">⇄ Piano B</button>
                             ${eff.swapped ? `<button type="button" class="btn btn-danger" style="padding:5px 11px;" onclick="resetMealSwapDirect('${state.selectedDay}','${m}')">↺ Ripristina</button>` : ''}
                             ${m==='cena' ? `<button type="button" class="btn" style="padding:5px 11px;" onclick="toggleSkip('${k}')">${skip?'Ripristina cena':'Salta la cena'}</button>` : ''}
                         </div>
-                        <span class="muted" style="font-size:10px;">${done?'COMPLETATO ✓':skip?'NO_RECOVERY':'DA FARE'}</span>
+                        <span class="muted" style="font-size:var(--fs-xs);">${done?'COMPLETATO ✓':skip?'NO_RECOVERY':'DA FARE'}</span>
                     </div>
                 </div>`;
             }).join('');
@@ -2034,9 +2063,9 @@
             document.getElementById('edit-save-preset').checked = false;
             document.getElementById('swap-options').innerHTML = allPresets().map((it, i) => `
                 <button type="button" class="btn stack" style="text-align:left;align-items:flex-start;padding:12px 14px;border-radius:16px;" onclick="applyPreset(${i})">
-                    <span class="font-mono" style="font-size:11px;color:var(--accent);">${esc(it.title)} →</span>
+                    <span class="font-mono" style="font-size:var(--fs-xs);color:var(--accent);">${esc(it.title)} →</span>
                     <span style="font-size:13px;">${esc(it.alt)}</span>
-                    <span class="muted font-mono" style="font-size:10px;">${esc(it.limit)}</span>
+                    <span class="muted font-mono" style="font-size:var(--fs-xs);">${esc(it.limit)}</span>
                 </button>`).join('');
             document.getElementById('swap-modal').classList.add('open');
             if (mode === 'edit') document.getElementById('edit-meal-text').focus();
@@ -2099,7 +2128,7 @@
                 ];
             document.getElementById('kpi-bars').innerHTML = rows.map(r => `
                 <div class="stack" style="gap:4px;">
-                    <div class="row font-mono" style="font-size:12px;"><span>${esc(r.l)}</span><span class="muted">${r.v} / ${r.t}</span></div>
+                    <div class="row font-mono" style="font-size:var(--fs-sm);"><span>${esc(r.l)}</span><span class="muted">${r.v} / ${r.t}</span></div>
                     <div class="progress-track"><div class="progress-fill" style="width:${Math.min(100,(r.v/r.m)*100)}%;background:${r.c};"></div></div>
                 </div>`).join('');
             document.getElementById('kpi-notes').textContent = prof.note + (prof.ifMode==='5_2' ? ` · Giorni 5:2: ${state.if52Days.join(', ')}` : '');
@@ -2137,7 +2166,7 @@
             document.getElementById('timers-grid').innerHTML = timerSlots.map(t => `
                 <div class="panel stack">
                     <div class="row">
-                        <input class="input font-mono" style="width:165px;padding:4px 10px;font-size:11px;color:${t.color};" value="${esc(state.timerLabels[t.key])}" onchange="renameTimer(${t.id},this.value)">
+                        <input class="input font-mono" style="width:165px;padding:4px 10px;font-size:var(--fs-xs);color:${t.color};" value="${esc(state.timerLabels[t.key])}" onchange="renameTimer(${t.id},this.value)">
                         <span class="badge font-mono">SLOT 0${t.id}</span>
                     </div>
                     <div id="t-disp-${t.id}" class="font-mono" style="font-size:36px;font-weight:900;color:${t.color};text-shadow:0 0 18px rgba(52,211,153,0.22);">${fmtSec(t.sec)}</div>
@@ -2175,7 +2204,7 @@
                 return `<label class="btn row" style="justify-content:flex-start;padding:12px 14px;border-radius:16px;cursor:pointer;">
                     <input type="checkbox" ${ok?'checked':''} onchange="toggleBatch('${b.id}')">
                     <div class="stack" style="gap:2px;text-align:left;">
-                        <span class="font-mono" style="font-size:11px;color:var(--accent);">${esc(b.title)}</span>
+                        <span class="font-mono" style="font-size:var(--fs-xs);color:var(--accent);">${esc(b.title)}</span>
                         <span style="font-size:13px;${ok?'text-decoration:line-through;opacity:0.55;':''}">${esc(b.text)}</span>
                     </div>
                 </label>`;
@@ -2224,7 +2253,7 @@
                 const vis = state.onlyToBuy ? g.items.filter(i=>!state.groceryChecked[i.id]) : g.items;
                 if (!vis.length) return '';
                 return `<div class="stack" style="gap:6px;">
-                    <div class="row font-mono" style="font-size:11px;color:var(--cyan);text-transform:uppercase;"><span>${esc(g.cat)}</span><span>${gt-gr}/${gt} · ~€${ge.toFixed(0)}</span></div>
+                    <div class="row font-mono" style="font-size:var(--fs-xs);color:var(--cyan);text-transform:uppercase;"><span>${esc(g.cat)}</span><span>${gt-gr}/${gt} · ~€${ge.toFixed(0)}</span></div>
                     ${vis.map(i => {
                         const ok = !!state.groceryChecked[i.id], q = (i.qty*p)%1===0?i.qty*p:(i.qty*p).toFixed(1);
                         return `<label class="btn row" style="padding:10px 14px;border-radius:16px;cursor:pointer;">
@@ -2236,7 +2265,7 @@
             }).join('');
             const cg = state.onlyToBuy ? state.customGroceries.filter(x=>!x.checked) : state.customGroceries;
             if (cg.length) {
-                html += `<div class="stack" style="gap:6px;"><div class="font-mono" style="font-size:11px;color:var(--amber);">PERSONALIZZATI</div>${cg.map(i =>
+                html += `<div class="stack" style="gap:6px;"><div class="font-mono" style="font-size:var(--fs-xs);color:var(--amber);">PERSONALIZZATI</div>${cg.map(i =>
                     `<div class="btn row" style="padding:10px 14px;border-radius:16px;"><label class="row-gap" style="flex:1;cursor:pointer;"><input type="checkbox" ${i.checked?'checked':''} onchange="toggleCG('${i.id}')"><span style="${i.checked?'text-decoration:line-through;opacity:0.5;':''}">${esc(i.name)}</span></label><button type="button" class="btn btn-danger icon-btn" style="width:28px;height:28px;" onclick="delCG('${i.id}')">✕</button></div>`
                 ).join('')}</div>`;
             }
@@ -2254,15 +2283,15 @@
             document.getElementById('protocols-cards').innerHTML = SCIENTIFIC_CARDS.map(c => `
                 <div class="panel stack" style="gap:6px;padding:14px;">
                     <div class="font-mono" style="font-size:13px;font-weight:800;color:var(--cyan);">${esc(c.title)}</div>
-                    <div style="font-size:12px;"><strong>Evidenza:</strong> ${esc(c.ev)}</div>
-                    <div class="muted" style="font-size:12px;">${esc(c.body)}</div>
-                    <div style="font-size:11px;color:var(--amber);">⚠️ ${esc(c.warn)}</div>
+                    <div style="font-size:var(--fs-sm);"><strong>Evidenza:</strong> ${esc(c.ev)}</div>
+                    <div class="muted" style="font-size:var(--fs-sm);">${esc(c.body)}</div>
+                    <div style="font-size:var(--fs-xs);color:var(--amber);">⚠️ ${esc(c.warn)}</div>
                 </div>`).join('');
             document.getElementById('pianob-cards').innerHTML = PIANO_B_DATA.map(p => `
                 <div class="panel stack" style="gap:6px;padding:14px;">
                     <div class="font-mono" style="font-size:13px;font-weight:800;color:var(--accent);">${esc(p.title)}</div>
                     <div style="font-size:13px;">${esc(p.alt)}</div>
-                    <div class="muted" style="font-size:11px;">Contorno: ${esc(p.side)}</div>
+                    <div class="muted" style="font-size:var(--fs-xs);">Contorno: ${esc(p.side)}</div>
                     <span class="badge badge-pesce font-mono" style="align-self:flex-start;">${esc(p.limit)}</span>
                 </div>`).join('');
         }
@@ -2315,7 +2344,7 @@
         const PALETTE_CMDS = [
             { label:'Vai a Settimana', fn:()=>switchTab('settimana') },
             { label:'Vai a KPI & Aderenza', fn:()=>switchTab('kpi') },
-            { label:'Vai a Batch & Timer', fn:()=>switchTab('batch') },
+            { label:'Vai a Spesa & Batch', fn:()=>switchTab('batch') },
             { label:'Vai a Spesa Smart', fn:()=>switchTab('spesa') },
             { label:'Vai a Piano B & Regole', fn:()=>switchTab('regole') },
             { label:'Protocollo: standard', fn:()=>setDietMode('standard') },
@@ -2486,7 +2515,7 @@ NON sei un medico, dietologo o biologo nutrizionista abilitato: non fai diagnosi
             if (!box) return;
             const rows = runEdgeCaseAudit();
             box.innerHTML = rows.map(r => `
-                <div class="coach-alert ${r.status === 'PASS' ? 'ok' : 'warn'} row font-mono" style="font-size:11px;">
+                <div class="coach-alert ${r.status === 'PASS' ? 'ok' : 'warn'} row font-mono" style="font-size:var(--fs-xs);">
                     <span><strong>${esc(r.label)}</strong>: ${esc(r.detail)}</span>
                     <span class="badge">${r.status}</span>
                 </div>
@@ -2667,5 +2696,10 @@ NON sei un medico, dietologo o biologo nutrizionista abilitato: non fai diagnosi
             });
         }
     </script>
+<script>
+function openPlanSettings(){var m=document.getElementById('plan-settings-modal');if(m)m.classList.add('open');}
+function closePlanSettings(){var m=document.getElementById('plan-settings-modal');if(m)m.classList.remove('open');}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePlanSettings();});
+</script>
 </body>
 </html>

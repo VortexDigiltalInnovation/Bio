@@ -1,16 +1,17 @@
-/* Bio PWA Service Worker — v3.7
+/* Bio PWA Service Worker — v3.8
  * - HTML / navigations: network-first → cache fallback (shell)
  * - Static assets: cache-first
  * - Update UX: postMessage BIO_SW_UPDATE / BIO_SW_ACTIVATED
  * - App can send { type: 'SKIP_WAITING' } after user confirms
  */
-const CACHE_NAME = 'bio-pwa-v3.7.1';
+const CACHE_NAME = 'bio-pwa-v3.8.0';
 const PRECACHE = [
   './',
   './index.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
+  './icon-maskable-512.png',
   './apple-touch-icon.png',
   './favicon-64.png',
   './favicon-32.png'
