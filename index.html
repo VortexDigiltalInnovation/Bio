@@ -747,7 +747,7 @@
         #home-freq-bars:empty::before { height: 44px; }
         @media (prefers-reduced-motion: reduce) { #day-meals-container:empty::before, #day-meals-container:empty::after, #home-freq-bars:empty::before, #batch-list:empty::before, #timers-grid:empty::before { animation: none; } }
     
-        /* === v3.8.1: rifiniture generali === */
+        /* === v3.8.2: rifiniture generali === */
         html, body { overflow-x: clip; overscroll-behavior-y: none; }
         button, .btn, .mob-nav-btn, .pill-btn, summary { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
         .btn:active, .pill-btn:active, .mob-nav-btn:active { transform: scale(.96); }
@@ -756,7 +756,8 @@
         #actions-modal .btn { justify-content: flex-start; width: 100%; }
         @keyframes bio-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
         .tab-section:not(.hidden) { animation: bio-fade .2s ease; }
-        .bottom-nav { left: max(8px, env(safe-area-inset-left, 0px)); right: max(8px, env(safe-area-inset-right, 0px)); max-width: 560px; margin-inline: auto; }
+        .bottom-nav { left: 0; right: 0; margin-inline: auto; width: min(calc(100% - 16px), 560px); box-sizing: border-box; }
+        .mob-nav-btn { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .mob-nav-btn { font-size: 12px; }
         .mob-nav-btn .nav-ico { font-size: 20px; }
         .mob-nav-btn.active { background: color-mix(in srgb, var(--accent) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 42%, transparent); }
@@ -766,7 +767,7 @@
             #plan-week-view table, #plan-week-view tbody, #plan-week-view tr, #plan-week-view td { display: block; min-width: 0; width: 100%; }
             #plan-week-view thead { display: none; }
             #plan-week-view tr { padding: 12px 14px; border-bottom: 1px solid var(--border-subtle); }
-            #plan-week-view td { padding: 4px 0; border: 0; }
+            #plan-week-view td { padding: 4px 0; border: 0; white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
             #plan-week-view td[data-l]::before { content: attr(data-l); display: block; font-size: var(--fs-xs); font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
         }
         @media (prefers-reduced-motion: reduce) { .tab-section:not(.hidden) { animation: none; } .btn, .mob-nav-btn { transition: none; } }
@@ -800,7 +801,7 @@
                     <div>
                         <div class="row-gap" style="gap:4px;align-items:baseline;">
                             <h1 style="font-size:16px;font-weight:800;">Piano Invernale</h1>
-                            <span class="ver-tag font-mono">v3.8.1</span>
+                            <span class="ver-tag font-mono">v3.8.2</span>
                         </div>
                         <div class="muted font-mono" style="font-size:var(--fs-xs);">BIO-OS 2090 · AUDIT</div>
                     </div>
@@ -1410,7 +1411,7 @@
     <div id="toast" class="hidden"></div>
 
     <script>
-        const APP_VERSION = "v3.8.1";
+        const APP_VERSION = "v3.8.2";
         const PRO_STORAGE_KEY = "piano_invernale_pro_v1";
         let qsCurrentStep = 1;
 
