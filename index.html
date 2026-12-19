@@ -361,6 +361,17 @@
         .qs-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
         @media (min-width: 640px) { .qs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
+    
+        .ver-tag {
+            display: inline-flex; align-items: center;
+            padding: 1px 6px; border-radius: 999px;
+            font-size: 9px; font-weight: 800; line-height: 1.3;
+            color: var(--cyan);
+            background: rgba(45, 212, 191, 0.14);
+            border: 1px solid rgba(45, 212, 191, 0.35);
+            vertical-align: middle; margin-left: 5px;
+        }
+
     </style>
 </head>
 <body>
@@ -378,7 +389,10 @@
                 <div class="row-gap">
                     <div class="logo-orb font-mono" style="width:44px;height:44px;font-size:15px;">PI</div>
                     <div>
-                        <h1 style="font-size:16px;font-weight:800;">Piano Invernale</h1>
+                        <div class="row-gap" style="gap:4px;align-items:baseline;">
+                            <h1 style="font-size:16px;font-weight:800;">Piano Invernale</h1>
+                            <span class="ver-tag font-mono">v3.1</span>
+                        </div>
                         <div class="muted font-mono" style="font-size:11px;">BIO-OS 2090 · AUDIT</div>
                     </div>
                 </div>
@@ -399,7 +413,7 @@
             <div class="row-gap">
                 <div class="logo-orb font-mono" style="width:36px;height:36px;font-size:13px;">PI</div>
                 <div>
-                    <div style="font-size:14px;font-weight:800;">Piano Invernale <span id="net-dot-m" style="color:var(--accent);">●</span></div>
+                    <div style="font-size:14px;font-weight:800;display:flex;align-items:center;gap:4px;">Piano Invernale <span class="ver-tag font-mono" style="margin-left:0;">v3.1</span><span id="net-dot-m" style="color:var(--accent);">●</span></div>
                     <div class="muted font-mono" style="font-size:10px;">BIO-OS 2090</div>
                 </div>
             </div>
