@@ -9,6 +9,8 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Bio">
     <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
     <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
     <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -445,7 +447,7 @@
         }
 
     
-    /* Nutrition Gold-Teal Theme Enhancements (v3.6-gold) */
+    /* Nutrition Gold-Teal Theme Enhancements (v3.7) */
     body::before {
       content: "";
       position: fixed;
@@ -470,6 +472,16 @@
 </head>
 <body>
     <div id="diag-banner" class="hidden" role="alert"></div>
+    <div id="sw-update-banner" class="hidden no-print" role="status" style="position:fixed;left:12px;right:12px;bottom:76px;z-index:120;max-width:520px;margin:0 auto;padding:12px 14px;border-radius:14px;border:1px solid var(--border-strong);background:linear-gradient(135deg,rgba(224,168,86,0.18),rgba(18,43,48,0.95));backdrop-filter:blur(12px);box-shadow:0 12px 32px rgba(0,0,0,0.45);display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+        <div class="stack" style="gap:2px;min-width:180px;">
+            <div class="font-mono" style="font-size:12px;font-weight:800;color:var(--accent);">Aggiornamento disponibile</div>
+            <div class="muted" style="font-size:12px;">Nuova versione di Bio pronta. Ricarica per attivarla.</div>
+        </div>
+        <div class="row-gap" style="gap:6px;">
+            <button type="button" class="btn font-mono" style="padding:6px 12px;" onclick="dismissSwUpdate()">Dopo</button>
+            <button type="button" class="btn btn-accent font-mono" style="padding:6px 12px;" onclick="applySwUpdate()">Aggiorna</button>
+        </div>
+    </div>
 
     <div class="shell">
         <!-- SIDEBAR DESKTOP -->
@@ -485,7 +497,7 @@
                     <div>
                         <div class="row-gap" style="gap:4px;align-items:baseline;">
                             <h1 style="font-size:16px;font-weight:800;">Piano Invernale</h1>
-                            <span class="ver-tag font-mono">v3.6</span>
+                            <span class="ver-tag font-mono">v3.7</span>
                         </div>
                         <div class="muted font-mono" style="font-size:11px;">BIO-OS 2090 · AUDIT</div>
                     </div>
@@ -510,7 +522,7 @@
                 <div>
                     <div style="font-size:13px;font-weight:800;display:flex;align-items:center;gap:5px;">
                         <span>Piano Invernale</span>
-                        <span class="ver-tag font-mono" style="margin-left:0;">v3.6</span>
+                        <span class="ver-tag font-mono" style="margin-left:0;">v3.7</span>
                         <span id="net-dot-m" style="color:var(--accent);">●</span>
                     </div>
                     <div class="muted font-mono" style="font-size:10px;">BIO-OS 2090 · AUDIT</div>
@@ -1085,7 +1097,7 @@
     <div id="toast" class="hidden"></div>
 
     <script>
-        const APP_VERSION = "v3.6";
+        const APP_VERSION = "v3.7";
         const PRO_STORAGE_KEY = "piano_invernale_pro_v1";
         let qsCurrentStep = 1;
 
@@ -2245,9 +2257,67 @@ NON sei un medico, dietologo o biologo nutrizionista abilitato: non fai diagnosi
         window.addEventListener('DOMContentLoaded', init);
     </script>
     <script>
+        let pendingSwRegistration = null;
+
+        function showSwUpdateBanner() {
+            const el = document.getElementById('sw-update-banner');
+            if (el) el.classList.remove('hidden');
+        }
+        function dismissSwUpdate() {
+            const el = document.getElementById('sw-update-banner');
+            if (el) el.classList.add('hidden');
+        }
+        function applySwUpdate() {
+            const reg = pendingSwRegistration;
+            if (reg && reg.waiting) {
+                reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+            } else if (navigator.serviceWorker.controller) {
+                // force reload if already claimed
+                window.location.reload();
+            }
+        }
+
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js').catch(() => {});
+                navigator.serviceWorker.register('./sw.js').then((reg) => {
+                    pendingSwRegistration = reg;
+
+                    // Already a waiting worker from a previous visit
+                    if (reg.waiting) showSwUpdateBanner();
+
+                    reg.addEventListener('updatefound', () => {
+                        const worker = reg.installing;
+                        if (!worker) return;
+                        worker.addEventListener('statechange', () => {
+                            if (worker.state === 'installed' && navigator.serviceWorker.controller) {
+                                // New version ready while an old one controls the page
+                                pendingSwRegistration = reg;
+                                showSwUpdateBanner();
+                            }
+                        });
+                    });
+
+                    // Periodic check (every 30 min while page open)
+                    setInterval(() => { try { reg.update(); } catch (_) {} }, 30 * 60 * 1000);
+                }).catch((err) => {
+                    console.warn('[Bio] SW register failed', err);
+                });
+            });
+
+            // When the new SW activates after SKIP_WAITING, reload once
+            let refreshing = false;
+            navigator.serviceWorker.addEventListener('controllerchange', () => {
+                if (refreshing) return;
+                refreshing = true;
+                window.location.reload();
+            });
+
+            navigator.serviceWorker.addEventListener('message', (event) => {
+                const data = event.data;
+                if (!data || typeof data !== 'object') return;
+                if (data.type === 'BIO_SW_ACTIVATED') {
+                    // optional: toast could fire post-reload
+                }
             });
         }
         let deferredPrompt = null;

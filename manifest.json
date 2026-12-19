@@ -1,11 +1,31 @@
 {
+  "id": "./",
   "name": "Bio — Piano Invernale",
   "short_name": "Bio",
-  "start_url": "./index.html",
+  "description": "Piano alimentare invernale mediterraneo con KPI, batch cooking, lista della spesa e digiuno intermittente. Funziona offline.",
+  "lang": "it",
+  "dir": "ltr",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "fullscreen", "minimal-ui", "browser"],
+  "orientation": "portrait-primary",
   "background_color": "#0b191c",
   "theme_color": "#0b191c",
+  "categories": ["health", "food", "lifestyle", "fitness"],
   "icons": [
+    {
+      "src": "./favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./favicon-64.png",
+      "sizes": "64x64",
+      "type": "image/png",
+      "purpose": "any"
+    },
     {
       "src": "./icon-192.png",
       "sizes": "192x192",
@@ -16,12 +36,19 @@
       "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
     }
-  ],
-  "display_override": [
-    "fullscreen",
-    "standalone",
-    "minimal-ui"
   ]
 }
