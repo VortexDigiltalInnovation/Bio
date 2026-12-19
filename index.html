@@ -391,7 +391,7 @@
                     <div>
                         <div class="row-gap" style="gap:4px;align-items:baseline;">
                             <h1 style="font-size:16px;font-weight:800;">Piano Invernale</h1>
-                            <span class="ver-tag font-mono">v3.1</span>
+                            <span class="ver-tag font-mono">v3.2</span>
                         </div>
                         <div class="muted font-mono" style="font-size:11px;">BIO-OS 2090 · AUDIT</div>
                     </div>
@@ -413,7 +413,7 @@
             <div class="row-gap">
                 <div class="logo-orb font-mono" style="width:36px;height:36px;font-size:13px;">PI</div>
                 <div>
-                    <div style="font-size:14px;font-weight:800;display:flex;align-items:center;gap:4px;">Piano Invernale <span class="ver-tag font-mono" style="margin-left:0;">v3.1</span><span id="net-dot-m" style="color:var(--accent);">●</span></div>
+                    <div style="font-size:14px;font-weight:800;display:flex;align-items:center;gap:4px;">Piano Invernale <span class="ver-tag font-mono" style="margin-left:0;">v3.2</span><span id="net-dot-m" style="color:var(--accent);">●</span></div>
                     <div class="muted font-mono" style="font-size:10px;">BIO-OS 2090</div>
                 </div>
             </div>
@@ -943,6 +943,170 @@
     <div id="toast" class="hidden"></div>
 
     <script>
+        const APP_VERSION = "v3.2";
+        const PRO_STORAGE_KEY = "piano_invernale_pro_v1";
+        let qsCurrentStep = 1;
+
+        function loadProProfile() {
+            try {
+                const raw = localStorage.getItem(PRO_STORAGE_KEY);
+                const p = raw ? JSON.parse(raw) : {};
+                return {
+                    sex: p.sex === "M" ? "M" : "F",
+                    age: p.age ?? "",
+                    weightKg: p.weightKg ?? "",
+                    heightCm: p.heightCm ?? "",
+                    laf: p.laf ?? "1.35",
+                    labs: p.labs ?? "",
+                    conditions: p.conditions ?? "",
+                    meds: p.meds ?? ""
+                };
+            } catch (_) {
+                return { sex:"F", age:"", weightKg:"", heightCm:"", laf:"1.35", labs:"", conditions:"", meds:"" };
+            }
+        }
+
+        function syncQuickStartUI() {
+            const qsDiet = document.getElementById("qs-diet");
+            const qsGoal = document.getElementById("qs-goal");
+            const qsPax = document.getElementById("qs-pax");
+            const qsBudget = document.getElementById("qs-budget");
+            if (qsDiet) qsDiet.value = state.dietMode;
+            if (qsGoal) qsGoal.value = state.goal;
+            if (qsPax) qsPax.value = state.peopleCount;
+            if (qsBudget) qsBudget.value = state.groceryBudget;
+
+            const pro = loadProProfile();
+            const map = {
+                "pro-sex": pro.sex,
+                "pro-age": pro.age,
+                "pro-weight": pro.weightKg,
+                "pro-height": pro.heightCm,
+                "pro-laf": pro.laf,
+                "pro-labs": pro.labs,
+                "pro-conditions": pro.conditions,
+                "pro-meds": pro.meds
+            };
+            Object.entries(map).forEach(([id, val]) => {
+                const el = document.getElementById(id);
+                if (el) el.value = val;
+            });
+
+            const statusEl = document.getElementById("qs-pwa-status");
+            if (statusEl) {
+                const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+                const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+                if (isStandalone) {
+                    statusEl.className = "coach-alert ok font-mono";
+                    statusEl.textContent = `PWA attiva (${APP_VERSION}) · Modalità standalone installata.`;
+                } else if (deferredPrompt) {
+                    statusEl.className = "coach-alert ok font-mono";
+                    statusEl.textContent = `PWA pronta (${APP_VERSION}) · Puoi installarla con un clic.`;
+                } else if (isIos) {
+                    statusEl.className = "coach-alert warn font-mono";
+                    statusEl.textContent = `iPhone/Safari (${APP_VERSION}) · Tocca Condividi → Aggiungi a Home.`;
+                } else {
+                    statusEl.className = "coach-alert ok font-mono";
+                    statusEl.textContent = `Offline cache attiva (${APP_VERSION}) · Servi su HTTPS/localhost per l'installazione.`;
+                }
+            }
+        }
+
+        function openQuickStart(step = 1) {
+            syncQuickStartUI();
+            setQsStep(step);
+            document.getElementById("quickstart-modal")?.classList.add("open");
+        }
+
+        function closeQuickStart() {
+            document.getElementById("quickstart-modal")?.classList.remove("open");
+        }
+
+        function dismissQuickStart() {
+            const card = document.getElementById("home-quickstart-card");
+            if (card) card.classList.add("hidden");
+            toast("Avvio Rapido nascosto per questa sessione");
+        }
+
+        function setQsStep(step) {
+            qsCurrentStep = [1, 2, 3].includes(Number(step)) ? Number(step) : 1;
+            [1, 2, 3].forEach(n => {
+                document.getElementById(`qs-tab-${n}`)?.classList.toggle("active", n === qsCurrentStep);
+                document.getElementById(`qs-step-${n}`)?.classList.toggle("hidden", n !== qsCurrentStep);
+            });
+            if (qsCurrentStep === 3) syncQuickStartUI();
+        }
+
+        function applyQuickStartSetup(runBalance = false) {
+            const diet = document.getElementById("qs-diet")?.value;
+            const goal = document.getElementById("qs-goal")?.value;
+            const pax = Math.max(1, Math.min(4, Number(document.getElementById("qs-pax")?.value) || 1));
+            const budget = Math.max(0, Number(document.getElementById("qs-budget")?.value) || 0);
+            if (DIETS[diet]) state.dietMode = diet;
+            if (GOAL_TARGETS[goal]) state.goal = goal;
+            state.peopleCount = pax;
+            state.groceryBudget = budget;
+            saveState();
+            renderPlan();
+            renderKPIs();
+            renderGrocery();
+            if (runBalance) autoBalanceWeek();
+            else toast("Configurazione applicata");
+        }
+
+        function collectProProfileFromForm() {
+            return {
+                sex: document.getElementById("pro-sex")?.value === "M" ? "M" : "F",
+                age: document.getElementById("pro-age")?.value?.trim() || "",
+                weightKg: document.getElementById("pro-weight")?.value?.trim() || "",
+                heightCm: document.getElementById("pro-height")?.value?.trim() || "",
+                laf: document.getElementById("pro-laf")?.value?.trim() || "1.35",
+                labs: document.getElementById("pro-labs")?.value?.trim() || "",
+                conditions: document.getElementById("pro-conditions")?.value?.trim() || "",
+                meds: document.getElementById("pro-meds")?.value?.trim() || ""
+            };
+        }
+
+        function saveProIntake() {
+            const pro = collectProProfileFromForm();
+            localStorage.setItem(PRO_STORAGE_KEY, JSON.stringify(pro));
+            toast("Scheda Pro salvata in locale");
+            return pro;
+        }
+
+        function exportProIntake() {
+            const pro = saveProIntake();
+            const hasMetrics = pro.age && pro.weightKg && pro.heightCm;
+            const profileObj = hasMetrics ? {
+                sex: pro.sex,
+                age: Number(pro.age),
+                weightKg: Number(pro.weightKg),
+                heightCm: Number(pro.heightCm),
+                laf: Number(pro.laf) || 1.35
+            } : null;
+            const flags = [];
+            if (pro.conditions) flags.push(`condizioni:${pro.conditions}`);
+            if (pro.meds) flags.push(`terapie:${pro.meds}`);
+            const payload = {
+                exportedAt: new Date().toISOString(),
+                appVersion: APP_VERSION,
+                schema: "piano_invernale_pro_audit_v1",
+                disclaimer: "Dati di auto-monitoraggio educativo, non costituiscono diagnosi o prescrizione medica.",
+                proProfile: pro,
+                ...buildAIAuditPayload(profileObj, flags).context,
+                mealSwaps: state.mealSwaps,
+                mealNotes: state.mealNotes
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `cartella_pro_${new Date().toISOString().slice(0,10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            toast("Cartella + Scheda Pro esportate");
+        }
+
         /* === DIAGNOSTICA NON BLOCCANTE === */
         function showDiag(msg) {
             try {
@@ -1579,11 +1743,14 @@
         function toggleTimer(id) {
             const t = timerSlots.find(x=>x.id===id); if (!t) return;
             if (t.running) { clearInterval(t.iv); t.running=false; renderTimersGrid(); return; }
-            t.running=true; renderTimersGrid();
+            t.running=true; t.endAt = Date.now() + t.sec * 1000; renderTimersGrid();
             t.iv = setInterval(() => {
-                if (t.sec > 0) { t.sec--; const el = document.getElementById('t-disp-'+t.id); if (el) el.textContent = fmtSec(t.sec); }
-                else { clearInterval(t.iv); t.running=false; beep(); toast('⏰ Timer completato!'); renderTimersGrid(); }
-            }, 1000);
+                const rem = Math.max(0, Math.ceil((t.endAt - Date.now()) / 1000));
+                t.sec = rem;
+                const el = document.getElementById('t-disp-'+t.id);
+                if (el) el.textContent = fmtSec(rem);
+                if (rem <= 0) { clearInterval(t.iv); t.running=false; t.endAt=null; beep(); toast('⏰ Timer completato!'); renderTimersGrid(); }
+            }, 500);
         }
         function toggleBatch(id) { state.batchDone[id] = !state.batchDone[id]; saveState(); renderBatch(); }
         function renderBatch() {
@@ -1702,10 +1869,10 @@
         function renderDiagStats() {
             const raw = localStorage.getItem(STORAGE_KEY) || '';
             const kb = (new Blob([raw]).size / 1024).toFixed(1);
-            document.getElementById('diag-stats').textContent = `${kb} KB · ${Object.keys(state.mealSwaps).length} modifiche`;
+            document.getElementById('diag-stats').textContent = `${APP_VERSION} · ${kb} KB · ${Object.keys(state.mealSwaps).length} modifiche`;
         }
         function exportBackup() {
-            const blob = new Blob([JSON.stringify({ schema:'piano_invernale_v2', exportedAt:new Date().toISOString(), data:state }, null, 2)], { type:'application/json' });
+            const blob = new Blob([JSON.stringify({ schema:'piano_invernale_v2', appVersion:APP_VERSION, exportedAt:new Date().toISOString(), data:state, proProfile:loadProProfile() }, null, 2)], { type:'application/json' });
             const url = URL.createObjectURL(blob), a = document.createElement('a');
             a.href=url; a.download=`piano_invernale_${new Date().toISOString().slice(0,10)}.json`; a.click(); URL.revokeObjectURL(url);
             toast('Backup esportato');
