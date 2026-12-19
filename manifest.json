@@ -24,5 +24,13 @@
       "sizes": "1024x1024",
       "type": "image/png"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Avvio Rapido",
+      "short_name": "Avvio",
+      "url": "./index.html",
+      "description": "Apri la scheda di avvio rapido e info professionali"
+    }
   ]
 }

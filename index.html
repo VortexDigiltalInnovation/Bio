@@ -344,6 +344,23 @@
             #plan-week-view { display: block !important; }
             #plan-day-view { display: none !important; }
         }
+    
+        /* === AVVIO RAPIDO INTEGRATO === */
+        .qs-step {
+            display: flex; gap: 12px; align-items: flex-start;
+            padding: 12px 14px; border-radius: 16px;
+            border: 1px solid var(--border-subtle);
+            background: rgba(2, 10, 8, 0.34);
+        }
+        .qs-num {
+            width: 26px; height: 26px; border-radius: 999px; flex-shrink: 0;
+            display: inline-flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, #2dd4bf, #34d399);
+            color: #04130d; font-size: 12px; font-weight: 900;
+        }
+        .qs-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+        @media (min-width: 640px) { .qs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
     </style>
 </head>
 <body>
@@ -355,6 +372,7 @@
             <div style="padding:18px;border-bottom:1px solid var(--border-subtle);" class="stack">
                 <div class="row">
                     <span class="badge badge-legumi font-mono"><span id="net-dot-d">●</span> <span id="net-lbl-d">ONLINE</span></span>
+                    <button type="button" class="btn font-mono" style="padding:5px 11px;" onclick="openQuickStart()">⚡ Avvio</button>
                     <button type="button" class="btn font-mono" style="padding:5px 11px;" onclick="openPalette()">⌘K</button>
                 </div>
                 <div class="row-gap">
@@ -386,6 +404,7 @@
                 </div>
             </div>
             <div class="row-gap">
+                <button type="button" class="btn font-mono" style="padding:6px 11px;" onclick="openQuickStart()">⚡ Avvio</button>
                 <button type="button" class="btn font-mono" style="padding:6px 11px;" onclick="openPalette()">⌘K</button>
                 <button type="button" class="btn icon-btn" onclick="window.print()" aria-label="Stampa">🖨️</button>
                 <button type="button" class="btn btn-accent icon-btn" id="theme-btn-m" onclick="toggleTheme()" aria-label="Tema">☀️</button>
@@ -449,6 +468,34 @@
 
                 <!-- 1. SETTIMANA (BENTO HOME INTEGRATA) -->
                 <section id="tab-settimana" class="tab-section stack">
+                    
+                    <div id="home-quickstart-card" class="panel no-print stack" style="border-color:var(--border-strong);">
+                        <div class="row">
+                            <div>
+                                <div class="font-mono" style="font-size:11px;font-weight:800;color:var(--cyan);text-transform:uppercase;">⚡ Avvio Rapido · Bio</div>
+                                <div class="muted" style="font-size:12px;">Configura protocollo, profilo clinico-audit e installazione in 3 passaggi.</div>
+                            </div>
+                            <div class="row-gap">
+                                <button type="button" class="btn btn-accent font-mono" onclick="openQuickStart()">Apri Wizard Completo</button>
+                                <button type="button" class="btn font-mono" onclick="dismissQuickStart()">Nascondi</button>
+                            </div>
+                        </div>
+                        <div class="grid-3" style="gap:8px;">
+                            <button type="button" class="btn stack" style="align-items:flex-start;text-align:left;padding:10px 12px;border-radius:14px;" onclick="openQuickStart(1)">
+                                <span class="font-mono" style="font-size:10px;color:var(--accent);">1 · PROTOCOLLO</span>
+                                <span style="font-size:12px;">Scegli regime &amp; EVO</span>
+                            </button>
+                            <button type="button" class="btn stack" style="align-items:flex-start;text-align:left;padding:10px 12px;border-radius:14px;" onclick="openQuickStart(2)">
+                                <span class="font-mono" style="font-size:10px;color:var(--cyan);">2 · SCHEDA PRO</span>
+                                <span style="font-size:12px;">Dati per medico/nutrizionista</span>
+                            </button>
+                            <button type="button" class="btn stack" style="align-items:flex-start;text-align:left;padding:10px 12px;border-radius:14px;" onclick="openQuickStart(3)">
+                                <span class="font-mono" style="font-size:10px;color:var(--amber);">3 · INSTALLA</span>
+                                <span style="font-size:12px;">PWA, HTTPS &amp; Export JSON</span>
+                            </button>
+                        </div>
+                    </div>
+
                     <div id="home-bento-hero" class="panel bento-hero no-print">
                         <div class="bento-ring-wrap">
                             <svg viewBox="0 0 120 120" style="width:100%;height:100%;transform:rotate(-90deg);">
@@ -756,6 +803,126 @@
             </div>
             <input type="text" id="palette-input" class="input" placeholder="Cerca sezione o azione..." oninput="renderPalette()">
             <div id="palette-list" class="stack"></div>
+        </div>
+    </div>
+
+    
+    <!-- MODALE AVVIO RAPIDO & SCHEDA INFO PROFESSIONALI -->
+    <div id="quickstart-modal" class="modal" role="dialog" aria-modal="true">
+        <div class="panel modal-card stack" style="max-width:680px;">
+            <div class="row">
+                <div>
+                    <div class="font-mono" style="font-size:10px;color:var(--cyan);text-transform:uppercase;">Onboarding · Scheda Professionale</div>
+                    <h3 style="font-size:17px;font-weight:800;">Avvio Rapido — Bio</h3>
+                </div>
+                <button type="button" class="btn icon-btn" onclick="closeQuickStart()">✕</button>
+            </div>
+
+            <div class="pill-group" style="width:100%;justify-content:space-between;">
+                <button type="button" id="qs-tab-1" class="pill-btn active" style="flex:1;" onclick="setQsStep(1)">1. Protocollo</button>
+                <button type="button" id="qs-tab-2" class="pill-btn" style="flex:1;" onclick="setQsStep(2)">2. Info Pro</button>
+                <button type="button" id="qs-tab-3" class="pill-btn" style="flex:1;" onclick="setQsStep(3)">3. Installa &amp; Export</button>
+            </div>
+
+            <!-- Step 1 -->
+            <div id="qs-step-1" class="stack">
+                <div class="qs-step">
+                    <span class="qs-num font-mono">1</span>
+                    <div class="stack" style="gap:6px;flex:1;">
+                        <strong>Protocollo &amp; Obiettivo</strong>
+                        <div class="row-gap">
+                            <select id="qs-diet" class="input font-mono" style="flex:1;">
+                                <option value="standard">standard (Base Invernale)</option>
+                                <option value="vegetariana">vegetariana (Ovo-Lacto)</option>
+                                <option value="if_16_8">if_16_8 (Digiuno 16:8)</option>
+                                <option value="if_5_2">if_5_2 (Digiuno 5:2)</option>
+                                <option value="veg_if_16_8">veg_if_16_8 (Vegetariana + 16:8)</option>
+                            </select>
+                            <select id="qs-goal" class="input font-mono" style="flex:1;">
+                                <option value="dimagrimento">Dimagrimento</option>
+                                <option value="mantenimento">Mantenimento</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="qs-step">
+                    <span class="qs-num font-mono">2</span>
+                    <div class="stack" style="gap:6px;flex:1;">
+                        <strong>Persone &amp; Budget Spesa</strong>
+                        <div class="row-gap">
+                            <label class="font-mono" style="font-size:11px;flex:1;">Persone (1–4)
+                                <input type="number" id="qs-pax" class="input" min="1" max="4">
+                            </label>
+                            <label class="font-mono" style="font-size:11px;flex:1;">Budget (€)
+                                <input type="number" id="qs-budget" class="input" min="0" step="5">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <button type="button" class="btn font-mono" onclick="applyQuickStartSetup(true)">Applica &amp; Auto-Bilancia</button>
+                    <button type="button" class="btn btn-accent font-mono" onclick="setQsStep(2)">Avanti: Info Pro →</button>
+                </div>
+            </div>
+
+            <!-- Step 2: Richieste info professionali -->
+            <div id="qs-step-2" class="stack hidden">
+                <div class="muted" style="font-size:12px;">Compila i campi da condividere con medico o nutrizionista (restano salvati in locale, zero invio esterno).</div>
+                <div class="qs-grid">
+                    <label class="font-mono" style="font-size:11px;">Sesso biologico (BMR)
+                        <select id="pro-sex" class="input"><option value="F">F</option><option value="M">M</option></select>
+                    </label>
+                    <label class="font-mono" style="font-size:11px;">Età
+                        <input type="number" id="pro-age" class="input" placeholder="es. 45">
+                    </label>
+                    <label class="font-mono" style="font-size:11px;">Peso (kg)
+                        <input type="number" id="pro-weight" class="input" step="0.1" placeholder="es. 65">
+                    </label>
+                    <label class="font-mono" style="font-size:11px;">Altezza (cm)
+                        <input type="number" id="pro-height" class="input" placeholder="es. 165">
+                    </label>
+                    <label class="font-mono" style="font-size:11px;">Livello attività (LAF)
+                        <input type="number" id="pro-laf" class="input" step="0.05" placeholder="es. 1.35">
+                    </label>
+                    <label class="font-mono" style="font-size:11px;">Esami / Micronutrienti chiave
+                        <input type="text" id="pro-labs" class="input" placeholder="B12, ferritina, vit. D, lipidi">
+                    </label>
+                </div>
+                <label class="font-mono" style="font-size:11px;">Patologie, intolleranze o allergie
+                    <textarea id="pro-conditions" rows="2" class="input" placeholder="Indica eventuali condizioni cliniche o intolleranze..."></textarea>
+                </label>
+                <label class="font-mono" style="font-size:11px;">Farmaci / Integratori in corso
+                    <textarea id="pro-meds" rows="2" class="input" placeholder="Terapie, dosaggi, compatibilità con digiuno 16:8 o 5:2..."></textarea>
+                </label>
+                <div class="row">
+                    <button type="button" class="btn font-mono" onclick="saveProIntake()">Salva scheda pro</button>
+                    <button type="button" class="btn btn-accent font-mono" onclick="exportProIntake()">🩺 Esporta Cartella + Scheda</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Installazione PWA & Diagnostica -->
+            <div id="qs-step-3" class="stack hidden">
+                <div class="coach-alert ok font-mono" id="qs-pwa-status">Verifica stato PWA in corso...</div>
+                <div class="qs-step">
+                    <span class="qs-num font-mono">A</span>
+                    <div class="stack" style="gap:4px;">
+                        <strong>Android / Chrome / Edge</strong>
+                        <span class="muted" style="font-size:12px;">Servi la cartella su HTTPS o localhost, poi usa <strong>Installa App</strong> o il menu browser → <em>Installa app</em>.</span>
+                    </div>
+                </div>
+                <div class="qs-step">
+                    <span class="qs-num font-mono">B</span>
+                    <div class="stack" style="gap:4px;">
+                        <strong>iPhone / Safari</strong>
+                        <span class="muted" style="font-size:12px;">Apri in Safari su HTTPS e tocca <strong>Condividi → Aggiungi a Home</strong> per usare <code>apple-touch-icon.png</code>.</span>
+                    </div>
+                </div>
+                <div class="row">
+                    <button type="button" class="btn btn-accent font-mono" onclick="triggerPwaInstall()">⬇️ Installa App Ora</button>
+                    <button type="button" class="btn font-mono" onclick="exportBackup()">⬇️ Backup JSON</button>
+                    <button type="button" class="btn font-mono" onclick="closeQuickStart()">Chiudi</button>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -1572,7 +1739,7 @@
         }
         document.addEventListener('keydown', e => {
             if ((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==='k') { e.preventDefault(); openPalette(); }
-            if (e.key==='Escape') { closePalette(); closeSwapModal(); closeResetModal(); }
+            if (e.key==='Escape') { closePalette(); closeSwapModal(); closeResetModal(); closeQuickStart(); }
         });
         window.addEventListener('online', updateNet);
         window.addEventListener('offline', updateNet);
