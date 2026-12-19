@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Bio — Piano Invernale</title>
-    <meta name="theme-color" content="#050b09">
+    <meta name="theme-color" content="#0b191c" />
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Bio">
@@ -17,43 +17,43 @@
         /* === DESIGN TOKENS & RESET (UNIFIED CYBER-BOTANICAL BENTO UI) === */
         *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         :root {
-            --bg: #050b09;
-            --bg-elev: rgba(11, 24, 20, 0.78);
-            --panel: linear-gradient(155deg, rgba(13, 30, 25, 0.88), rgba(7, 17, 14, 0.92));
-            --panel-strong: rgba(6, 14, 11, 0.94);
-            --border: rgba(52, 211, 153, 0.28);
-            --border-strong: rgba(52, 211, 153, 0.48);
+            --bg: #0b191c;
+            --bg-elev: rgba(18, 43, 48, 0.82);
+            --panel: linear-gradient(155deg, rgba(23, 54, 60, 0.90), rgba(13, 32, 36, 0.94));
+            --panel-strong: rgba(12, 29, 33, 0.95);
+            --border: rgba(212, 168, 92, 0.28);
+            --border-strong: rgba(232, 188, 110, 0.52);
             --border-subtle: rgba(148, 163, 184, 0.16);
-            --text: #e9f7f1;
-            --muted: #8ea99e;
-            --accent: #34d399;
-            --accent-2: #1f7a5a;
-            --cyan: #2dd4bf;
-            --amber: #fbbf24;
-            --rose: #fb7185;
-            --grid: rgba(52, 211, 153, 0.055);
-            --glow: 0 0 22px rgba(52, 211, 153, 0.18);
-            --glow-strong: 0 0 18px rgba(52, 211, 153, 0.36);
+            --text: #f3efe6;
+            --muted: #9eb7b8;
+            --accent: #e0a856;
+            --accent-2: #3b8c8e;
+            --cyan: #58b8b5;
+            --amber: #eab668;
+            --rose: #e37b72;
+            --grid: rgba(212, 168, 92, 0.055);
+            --glow: 0 0 22px rgba(224, 168, 86, 0.18);
+            --glow-strong: 0 0 18px rgba(232, 188, 110, 0.38);
             --radius: 22px;
         }
         html:not(.dark) {
-            --bg: #eaf3ef;
+            --bg: #f4f1ea;
             --bg-elev: rgba(255, 255, 255, 0.82);
-            --panel: linear-gradient(155deg, rgba(255, 255, 255, 0.94), rgba(240, 249, 245, 0.92));
+            --panel: linear-gradient(155deg, rgba(255, 255, 255, 0.94), rgba(242, 237, 226, 0.94));
             --panel-strong: rgba(255, 255, 255, 0.96);
-            --border: rgba(31, 122, 90, 0.24);
-            --border-strong: rgba(31, 122, 90, 0.44);
+            --border: rgba(166, 118, 46, 0.26);
+            --border-strong: rgba(166, 118, 46, 0.46);
             --border-subtle: rgba(15, 23, 42, 0.12);
-            --text: #0f1f19;
-            --muted: #4b635a;
-            --accent: #10b981;
-            --accent-2: #1f7a5a;
-            --cyan: #0d9488;
-            --amber: #b45309;
-            --rose: #be123c;
-            --grid: rgba(31, 122, 90, 0.06);
-            --glow: 0 10px 28px -18px rgba(16, 185, 129, 0.32);
-            --glow-strong: 0 6px 18px -6px rgba(16, 185, 129, 0.45);
+            --text: #132629;
+            --muted: #4f696c;
+            --accent: #c5862c;
+            --accent-2: #3b8c8e;
+            --cyan: #237c7a;
+            --amber: #b8731b;
+            --rose: #b84a42;
+            --grid: rgba(44, 116, 118, 0.06);
+            --glow: 0 10px 28px -18px rgba(197, 134, 44, 0.32);
+            --glow-strong: 0 6px 18px -6px rgba(197, 134, 44, 0.42);
         }
 
         html, body {
@@ -62,7 +62,7 @@
             color: var(--text);
             font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background-image:
-                radial-gradient(circle at 14% 6%, rgba(52, 211, 153, 0.18), transparent 36%),
+                radial-gradient(circle at 14% 6%, rgba(224, 168, 86, 0.18), transparent 36%),
                 radial-gradient(circle at 88% 14%, rgba(45, 212, 191, 0.14), transparent 38%),
                 radial-gradient(circle at 50% 96%, rgba(16, 185, 129, 0.10), transparent 44%),
                 linear-gradient(to right, var(--grid) 1px, transparent 1px),
@@ -115,10 +115,15 @@
         /* === LOGO BADGE === */
         .logo-orb {
             display: flex; align-items: center; justify-content: center;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #2dd4bf, #10b981);
-            color: #04150f; font-weight: 900;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #0b191c;
+            border: 1px solid var(--border-strong);
             box-shadow: var(--glow-strong);
+        }
+        .logo-orb img {
+            width: 100%; height: 100%;
+            object-fit: cover; display: block;
         }
 
         /* === PANNELLI & BENTO CARDS === */
@@ -190,7 +195,7 @@
         .btn:hover { border-color: var(--accent); box-shadow: var(--glow); }
         .btn:active { transform: scale(0.96); }
         .btn-accent {
-            background: linear-gradient(135deg, #2dd4bf, #34d399);
+            background: linear-gradient(135deg, #58b8b5, #e0a856);
             color: #03150e; border-color: transparent; font-weight: 800;
             box-shadow: var(--glow-strong);
         }
@@ -209,7 +214,7 @@
         }
         html:not(.dark) .pill-group { background: rgba(226, 238, 232, 0.9); }
         .pill-btn { padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; border: none; background: transparent; color: var(--muted); transition: 0.15s ease; }
-        .pill-btn.active { background: linear-gradient(135deg, #2dd4bf, #34d399); color: #04130d; box-shadow: var(--glow); }
+        .pill-btn.active { background: linear-gradient(135deg, #58b8b5, #e0a856); color: #04130d; box-shadow: var(--glow); }
 
         .input {
             width: 100%; padding: 9px 14px; border-radius: 14px; font-size: 13px;
@@ -226,7 +231,7 @@
             padding: 3px 10px; border-radius: 999px; font-size: 10px; font-weight: 800;
             border: 1px solid var(--border-subtle); background: rgba(148, 163, 184, 0.12);
         }
-        .badge-legumi { border-color: rgba(52, 211, 153, 0.48); color: var(--accent); background: rgba(52, 211, 153, 0.14); }
+        .badge-legumi { border-color: rgba(232, 188, 110, 0.52); color: var(--accent); background: rgba(52, 211, 153, 0.14); }
         .badge-pesce { border-color: rgba(45, 212, 191, 0.48); color: var(--cyan); background: rgba(45, 212, 191, 0.14); }
         .badge-bianca { border-color: rgba(251, 191, 36, 0.48); color: var(--amber); background: rgba(251, 191, 36, 0.14); }
         .badge-rossa { border-color: rgba(251, 113, 133, 0.48); color: var(--rose); background: rgba(251, 113, 133, 0.14); }
@@ -248,7 +253,7 @@
         html:not(.dark) .progress-track { background: rgba(15, 23, 42, 0.08); }
         .progress-fill {
             height: 100%; border-radius: 999px;
-            background: linear-gradient(90deg, #10b981, #34d399, #2dd4bf);
+            background: linear-gradient(90deg, #c5862c, #e0a856, #58b8b5);
             box-shadow: 0 0 10px rgba(52, 211, 153, 0.4);
             transition: width 0.25s ease;
         }
@@ -261,7 +266,7 @@
             transition: 0.15s ease;
         }
         .day-chip.active {
-            background: linear-gradient(135deg, #2dd4bf, #34d399);
+            background: linear-gradient(135deg, #58b8b5, #e0a856);
             color: #04130d; border-color: transparent;
             box-shadow: var(--glow-strong);
         }
@@ -275,7 +280,7 @@
             transition: 0.15s ease;
         }
         .check-box.done {
-            background: linear-gradient(135deg, #2dd4bf, #34d399);
+            background: linear-gradient(135deg, #58b8b5, #e0a856);
             border-color: transparent; color: #04130d;
             box-shadow: var(--glow-strong);
         }
@@ -324,7 +329,7 @@
         #diag-banner {
             position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 80;
             max-width: 92vw; padding: 10px 16px; border-radius: 999px;
-            background: #2a0a12; border: 1px solid #fb7185; color: #ffe4e6; font-size: 12px; font-weight: 600;
+            background: #2a0a12; border: 1px solid #e37b72; color: #ffe4e6; font-size: 12px; font-weight: 600;
             box-shadow: 0 12px 28px rgba(0,0,0,0.6);
         }
         #toast {
@@ -357,7 +362,7 @@
         .qs-num {
             width: 26px; height: 26px; border-radius: 999px; flex-shrink: 0;
             display: inline-flex; align-items: center; justify-content: center;
-            background: linear-gradient(135deg, #2dd4bf, #34d399);
+            background: linear-gradient(135deg, #58b8b5, #e0a856);
             color: #04130d; font-size: 12px; font-weight: 900;
         }
         .qs-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
@@ -374,7 +379,29 @@
             vertical-align: middle; margin-left: 5px;
         }
 
-    </style>
+    
+    /* Nutrition Gold-Teal Theme Enhancements (v3.6-gold) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 70% 42% at 50% 6%, rgba(224, 168, 86, 0.13), transparent 70%),
+        radial-gradient(ellipse 55% 35% at 15% 85%, rgba(59, 140, 142, 0.11), transparent 70%);
+      z-index: 0;
+    }
+    .app-shell, .topbar, .bottom-nav { position: relative; z-index: 1; }
+    .meal-thumb {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: grid; place-items: center; flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(224,168,86,0.22), rgba(59,140,142,0.20));
+      border: 1px solid var(--border);
+      font-size: 1.25rem;
+    }
+
+  </style>
+    <link rel="icon" type="image/png" sizes="64x64" href="./favicon-64.png">
 </head>
 <body>
     <div id="diag-banner" class="hidden" role="alert"></div>
@@ -389,7 +416,7 @@
                     <button type="button" class="btn font-mono" style="padding:5px 11px;" onclick="openPalette()">⌘K</button>
                 </div>
                 <div class="row-gap">
-                    <div class="logo-orb font-mono" style="width:44px;height:44px;font-size:15px;">PI</div>
+                    <div class="logo-orb font-mono" style="width:44px;height:44px;font-size:15px;"><img src="./icon-192.png" alt="Bio logo" /></div>
                     <div>
                         <div class="row-gap" style="gap:4px;align-items:baseline;">
                             <h1 style="font-size:16px;font-weight:800;">Piano Invernale</h1>
@@ -413,7 +440,7 @@
         <!-- HEADER MOBILE -->
         <header class="topbar-mobile no-print">
             <div class="row-gap">
-                <div class="logo-orb font-mono" style="width:36px;height:36px;font-size:13px;">PI</div>
+                <div class="logo-orb font-mono" style="width:36px;height:36px;font-size:13px;"><img src="./icon-192.png" alt="Bio logo" /></div>
                 <div>
                     <div style="font-size:14px;font-weight:800;display:flex;align-items:center;gap:4px;">Piano Invernale <span class="ver-tag font-mono" style="margin-left:0;">v3.6</span><span id="net-dot-m" style="color:var(--accent);">●</span></div>
                     <div class="muted font-mono" style="font-size:10px;">BIO-OS 2090</div>
@@ -444,7 +471,7 @@
                 <div id="pwa-install-banner" class="panel no-print hidden" style="border-color:var(--border-strong);background:linear-gradient(135deg,rgba(16,185,129,0.16),rgba(45,212,191,0.12));">
                     <div class="row">
                         <div class="row-gap" style="flex:1;min-width:220px;">
-                            <div class="logo-orb font-mono" style="width:38px;height:38px;font-size:13px;flex-shrink:0;">PI</div>
+                            <div class="logo-orb font-mono" style="width:38px;height:38px;font-size:13px;flex-shrink:0;"><img src="./icon-192.png" alt="Bio logo" /></div>
                             <div class="stack" style="gap:2px;">
                                 <div class="font-mono" style="font-size:12px;font-weight:800;color:var(--accent);">App Bio non installata su questo dispositivo</div>
                                 <div id="pwa-banner-sub" class="muted" style="font-size:12px;">Installala per accesso offline rapido, cache dedicata e avvio a schermo intero.</div>
@@ -547,8 +574,8 @@
                                 <circle id="home-ring" cx="60" cy="60" r="50" stroke="url(#bioGrad)" stroke-width="10" stroke-linecap="round" fill="none" stroke-dasharray="314.16" stroke-dashoffset="314.16"/>
                                 <defs>
                                     <linearGradient id="bioGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stop-color="#34d399"/>
-                                        <stop offset="100%" stop-color="#2dd4bf"/>
+                                        <stop offset="0%" stop-color="#e0a856"/>
+                                        <stop offset="100%" stop-color="#58b8b5"/>
                                     </linearGradient>
                                 </defs>
                             </svg>
@@ -1518,10 +1545,10 @@
             if (ratioEl) ratioEl.textContent = `${done}/21`;
 
             const rows = [
-                { l:'Legumi', v:cnt.legumi, m:7, c:'linear-gradient(90deg,#10b981,#34d399)' },
-                { l:'Pesce', v:cnt.pesce, m:3, c:'linear-gradient(90deg,#14b8a6,#2dd4bf)' },
-                { l:'Bianca', v:cnt.bianca, m:2, c:'linear-gradient(90deg,#f59e0b,#fbbf24)' },
-                { l:'Rossa', v:cnt.rossa, m:1, c:'linear-gradient(90deg,#f43f5e,#fb7185)' }
+                { l:'Legumi', v:cnt.legumi, m:7, c:'linear-gradient(90deg,#c5862c,#e0a856)' },
+                { l:'Pesce', v:cnt.pesce, m:3, c:'linear-gradient(90deg,#14b8a6,#58b8b5)' },
+                { l:'Bianca', v:cnt.bianca, m:2, c:'linear-gradient(90deg,#f59e0b,#eab668)' },
+                { l:'Rossa', v:cnt.rossa, m:1, c:'linear-gradient(90deg,#f43f5e,#e37b72)' }
             ];
             const barsEl = document.getElementById('home-freq-bars');
             if (barsEl) {
@@ -1552,7 +1579,7 @@
             document.getElementById('evo-count').textContent = cur;
             const bar = document.getElementById('evo-bar');
             bar.style.width = Math.min(100, (cur/max)*100) + '%';
-            bar.style.background = cur > max ? 'linear-gradient(90deg,var(--amber),var(--rose))' : 'linear-gradient(90deg,#10b981,#34d399,#2dd4bf)';
+            bar.style.background = cur > max ? 'linear-gradient(90deg,var(--amber),var(--rose))' : 'linear-gradient(90deg,#c5862c,#e0a856,#58b8b5)';
             document.getElementById('evo-warn').classList.toggle('hidden', cur <= max);
         }
         function toggleDone(k) { state.completedMeals[k] = !state.completedMeals[k]; if (state.completedMeals[k]) delete state.skippedMeals[k]; saveState(); renderPlan(); renderKPIs(); }
@@ -1718,16 +1745,16 @@
             document.getElementById('kpi-diet-name').textContent = prof.label;
             const rows = prof.isVeg
                 ? [
-                    {l:'Legumi / Tofu / Tempeh',v:cnt.legumi,m:7,t:'5–7+/sett',c:'linear-gradient(90deg,#10b981,#34d399)'},
+                    {l:'Legumi / Tofu / Tempeh',v:cnt.legumi,m:7,t:'5–7+/sett',c:'linear-gradient(90deg,#c5862c,#e0a856)'},
                     {l:'Carne bianca (veg)',v:0,m:1,t:'0/sett',c:'var(--muted)'},
                     {l:'Carne rossa (veg)',v:0,m:1,t:'0/sett',c:'var(--muted)'},
                     {l:'Pesce (veg)',v:0,m:1,t:'0/sett',c:'var(--muted)'}
                 ]
                 : [
-                    {l:'Pesce',v:cnt.pesce,m:3,t:'2–3/sett',c:'linear-gradient(90deg,#14b8a6,#2dd4bf)'},
-                    {l:'Carne bianca',v:cnt.bianca,m:2,t:'1–2/sett',c:'linear-gradient(90deg,#f59e0b,#fbbf24)'},
-                    {l:'Carne rossa',v:cnt.rossa,m:1,t:'max 1/sett',c:'linear-gradient(90deg,#f43f5e,#fb7185)'},
-                    {l:'Legumi',v:cnt.legumi,m:5,t:'3–5+/sett',c:'linear-gradient(90deg,#10b981,#34d399)'}
+                    {l:'Pesce',v:cnt.pesce,m:3,t:'2–3/sett',c:'linear-gradient(90deg,#14b8a6,#58b8b5)'},
+                    {l:'Carne bianca',v:cnt.bianca,m:2,t:'1–2/sett',c:'linear-gradient(90deg,#f59e0b,#eab668)'},
+                    {l:'Carne rossa',v:cnt.rossa,m:1,t:'max 1/sett',c:'linear-gradient(90deg,#f43f5e,#e37b72)'},
+                    {l:'Legumi',v:cnt.legumi,m:5,t:'3–5+/sett',c:'linear-gradient(90deg,#c5862c,#e0a856)'}
                 ];
             document.getElementById('kpi-bars').innerHTML = rows.map(r => `
                 <div class="stack" style="gap:4px;">
@@ -1739,11 +1766,11 @@
             const bars = DAYS.map((d,i) => {
                 const x = 44 + i*76, evo = state.evoCount[d]||0, bh = Math.min(88, evo*22), y = 110 - (daily[i]/3)*80;
                 return `<rect x="${x-12}" y="${120-bh}" width="24" height="${bh}" rx="6" fill="rgba(45,212,191,0.3)" stroke="rgba(45,212,191,0.8)"/>
-                    <text x="${x}" y="138" text-anchor="middle" fill="#8ea99e" font-size="11">${d}</text>
-                    <circle cx="${x}" cy="${y}" r="5" fill="#34d399"/>`;
+                    <text x="${x}" y="138" text-anchor="middle" fill="#9eb7b8" font-size="11">${d}</text>
+                    <circle cx="${x}" cy="${y}" r="5" fill="#e0a856"/>`;
             }).join('');
             const poly = DAYS.map((d,i) => `${44+i*76},${110-(daily[i]/3)*80}`).join(' ');
-            document.getElementById('kpi-chart').innerHTML = `<svg viewBox="0 0 590 150" style="width:100%;min-width:460px;height:auto;">${bars}<polyline fill="none" stroke="#34d399" stroke-width="2.5" points="${poly}"/></svg>`;
+            document.getElementById('kpi-chart').innerHTML = `<svg viewBox="0 0 590 150" style="width:100%;min-width:460px;height:auto;">${bars}<polyline fill="none" stroke="#e0a856" stroke-width="2.5" points="${poly}"/></svg>`;
             renderWellbeing();
         }
         function setWellbeing(k, v) { state.wellbeing[k] = v; saveState(); renderWellbeing(); renderCoachAlerts(); }
