@@ -981,6 +981,46 @@
         .food-row-with-photo .meta { flex: 1; min-width: 0; }
         .dish-row .photo-thumb { margin-right: 2px; align-self: center; }
         #photo-quota { font-size: var(--fs-xs); }
+
+        /* Meal card photographic strip */
+        .meal-photos {
+            display: flex; gap: 4px; flex-shrink: 0;
+            align-items: center;
+        }
+        .meal-photos .photo-thumb {
+            width: 48px; height: 48px; border-radius: 13px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px -6px rgba(0,0,0,0.35);
+        }
+        .meal-photos .photo-thumb + .photo-thumb {
+            margin-left: -10px;
+            box-shadow: 0 4px 12px -4px rgba(0,0,0,0.4), -1px 0 0 var(--panel-strong);
+        }
+        .meal-photos .photo-thumb.placeholder {
+            width: 48px; height: 48px; font-size: 10px;
+        }
+        /* Stili più “fotografici”: thumbs più grandi e sovrapposte */
+        html[data-style="botanical"] .meal-photos .photo-thumb,
+        html[data-style="terracotta"] .meal-photos .photo-thumb {
+            width: 56px; height: 56px; border-radius: 16px;
+            box-shadow: var(--glow);
+        }
+        html[data-style="botanical"] .meal-photos .photo-thumb + .photo-thumb,
+        html[data-style="terracotta"] .meal-photos .photo-thumb + .photo-thumb {
+            margin-left: -14px;
+        }
+        html[data-style="frost"] .meal-photos .photo-thumb {
+            width: 52px; height: 52px; border-radius: 14px;
+            border-color: color-mix(in srgb, var(--cyan) 40%, var(--border));
+        }
+        @media (max-width: 380px) {
+            .meal-photos .photo-thumb { width: 42px; height: 42px; border-radius: 11px; }
+            .meal-photos .photo-thumb + .photo-thumb { margin-left: -8px; }
+            html[data-style="botanical"] .meal-photos .photo-thumb,
+            html[data-style="terracotta"] .meal-photos .photo-thumb {
+                width: 48px; height: 48px;
+            }
+        }
     </style>
     <link rel="icon" type="image/png" sizes="64x64" href="./favicon-64.png">
 </head>
@@ -1011,7 +1051,7 @@
                     <div>
                         <div class="row-gap" style="gap:4px;align-items:baseline;">
                             <h1 style="font-size:16px;font-weight:800;">Piano Invernale</h1>
-                            <span class="ver-tag font-mono">v4.2.8-styles</span>
+                            <span class="ver-tag font-mono">v4.2.9-photo-meals</span>
                         </div>
                         <div class="muted font-mono" style="font-size:var(--fs-xs);">BIO-OS 2090 · AUDIT</div>
                     </div>
@@ -1739,7 +1779,7 @@ const PIANO_B_DB=[
 {title:'Carne rossa',dish:'tofu_piastra_amaro',limit:'Risparmia quota rossa'},{title:'Verdura cotta finita',dish:'pb_verdura',limit:'Illimitata'}];
 </script>
     <script>
-        const APP_VERSION = "v4.2.8-styles";
+        const APP_VERSION = "v4.2.9-photo-meals";
         const PRO_STORAGE_KEY = "piano_invernale_pro_v1";
         let qsCurrentStep = 1;
 
@@ -2710,12 +2750,42 @@ const PIANO_B_DB=[
 
             const labels = { colazione:'Colazione', pranzo:'Pranzo', cena:'Cena' };
             const portions = GOAL_TARGETS[state.goal].portions;
+            function mealPhotoIds(eff) {
+                if (!eff || eff.legacy || !eff.dish || eff.dish === 'if_finestra' || eff.dish === 'pasto_libero') return [];
+                const ids = [];
+                if (typeof photoIdSet !== 'undefined' && photoIdSet.has(eff.dish)) ids.push(eff.dish);
+                const dd = (typeof getDish === 'function') ? getDish(eff.dish) : null;
+                if (dd && Array.isArray(dd.items)) {
+                    for (const it of dd.items) {
+                        const fid = it[0];
+                        if (fid && photoIdSet.has(fid) && ids.indexOf(fid) < 0) ids.push(fid);
+                        if (ids.length >= 4) break;
+                    }
+                }
+                // fallback: seed ingredient names guessed from dish items even if not yet in photoIdSet (seeder may be pending)
+                if (!ids.length && dd && Array.isArray(dd.items)) {
+                    for (const it of dd.items) {
+                        if (it[0] && ids.indexOf(it[0]) < 0) ids.push(it[0]);
+                        if (ids.length >= 3) break;
+                    }
+                }
+                return ids.slice(0, 4);
+            }
+            function mealPhotosHtml(eff) {
+                const ids = mealPhotoIds(eff);
+                if (!ids.length) return '';
+                return `<div class="meal-photos" aria-hidden="true">${ids.map(id =>
+                    `<div class="photo-thumb placeholder" data-photo-id="${esc(id)}">·</div>`
+                ).join('')}</div>`;
+            }
             document.getElementById('day-meals-container').innerHTML = ['colazione','pranzo','cena'].map(m => {
                 const k = `${state.selectedDay}-${m}`, eff = getEffectiveMeal(state.selectedDay, m);
                 const done = !!state.completedMeals[k], skip = !!state.skippedMeals[k];
                 const por = portions[eff.cat] || '';
+                const photos = mealPhotosHtml(eff);
                 return `<div class="panel stack meal-card">
                     <div class="row" style="align-items:flex-start;gap:8px;">
+                        ${photos}
                         <div class="stack" style="gap:4px;flex:1;min-width:0;">
                             <div class="row-gap" style="gap:5px;">
                                 <span class="font-mono" style="font-size:var(--fs-xs);font-weight:800;color:var(--cyan);text-transform:uppercase;">${labels[m]}</span>
@@ -2741,6 +2811,20 @@ const PIANO_B_DB=[
                     </div>
                 </div>`;
             }).join('');
+            // Hydrate meal photo thumbs
+            document.querySelectorAll('#day-meals-container [data-photo-id]').forEach(el => {
+                const id = el.getAttribute('data-photo-id');
+                if (!id) return;
+                getPhotoUrl(id).then(url => {
+                    if (!url || !el.isConnected) return;
+                    const img = document.createElement('img');
+                    img.className = 'photo-thumb';
+                    img.alt = '';
+                    img.loading = 'lazy';
+                    img.src = url;
+                    el.replaceWith(img);
+                }).catch(() => {});
+            });
 
             // Week overview: card per day, compact meal rows, IF shortened
             function weekMealLabel(eff) {
