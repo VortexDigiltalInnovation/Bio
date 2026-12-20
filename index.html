@@ -785,6 +785,32 @@
         #dish-list { max-height: 36vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
         .nbar { height: 8px; border-radius: 99px; background: var(--border-subtle); overflow: hidden; }
         .nbar > i { display: block; height: 100%; border-radius: 99px; }
+
+        /* === v4.2: foto ingredienti / ricette (IndexedDB) === */
+        .photo-thumb {
+            width: 44px; height: 44px; border-radius: 12px; object-fit: cover;
+            flex-shrink: 0; background: var(--border-subtle);
+            border: 1px solid var(--border);
+        }
+        .photo-thumb.placeholder {
+            display: flex; align-items: center; justify-content: center;
+            font-size: 11px; color: var(--muted); font-family: inherit;
+        }
+        .photo-preview-box {
+            display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+            padding: 10px; border-radius: 14px; border: 1px dashed var(--border);
+            background: rgba(2,10,8,0.22);
+        }
+        .photo-preview-box img {
+            width: 72px; height: 72px; border-radius: 12px; object-fit: cover;
+            border: 1px solid var(--border);
+        }
+        .photo-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+        .photo-actions .btn { padding: 5px 10px; font-size: var(--fs-xs); }
+        .food-row-with-photo { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--border-subtle); }
+        .food-row-with-photo .meta { flex: 1; min-width: 0; }
+        .dish-row .photo-thumb { margin-right: 2px; align-self: center; }
+        #photo-quota { font-size: var(--fs-xs); }
     </style>
     <link rel="icon" type="image/png" sizes="64x64" href="./favicon-64.png">
 </head>
@@ -815,7 +841,7 @@
                     <div>
                         <div class="row-gap" style="gap:4px;align-items:baseline;">
                             <h1 style="font-size:16px;font-weight:800;">Piano Invernale</h1>
-                            <span class="ver-tag font-mono">v4.1.5-hub</span>
+                            <span class="ver-tag font-mono">v4.2.3-photos</span>
                         </div>
                         <div class="muted font-mono" style="font-size:var(--fs-xs);">BIO-OS 2090 · AUDIT</div>
                     </div>
@@ -1126,10 +1152,21 @@
 <input id="nf-f" class="input" type="number" inputmode="decimal" min="0" placeholder="Grassi g">
 <input id="nf-fi" class="input" type="number" inputmode="decimal" min="0" placeholder="Fibre g">
 </div>
+<div class="photo-preview-box" id="nf-photo-box">
+  <div id="nf-photo-preview" class="photo-thumb placeholder">foto</div>
+  <div class="photo-actions">
+    <label class="btn font-mono" style="cursor:pointer;">
+      Scegli foto
+      <input type="file" id="nf-photo-input" accept="image/*" capture="environment" style="display:none;" onchange="onPendingPhotoChange('food', this)">
+    </label>
+    <button type="button" class="btn font-mono" id="nf-photo-clear" onclick="clearPendingPhoto('food')" style="display:none;">Rimuovi</button>
+  </div>
+</div>
 <button type="button" class="btn btn-accent font-mono" onclick="saveCustomFood()">Salva ingrediente</button>
 </div>
 </details>
 <div class="muted" style="font-size:var(--fs-xs);">Valori indicativi per 100 g (tabelle tipo CREA/USDA, arrotondati), da verificare sull’etichetta dei prodotti che usi.</div>
+<div id="photo-quota" class="muted font-mono" style="margin-top:6px;"></div>
 </div>
 
 <!-- BANNER PROPOSTA INSTALLAZIONE PWA (SE APP NON PRESENTE) -->
@@ -1288,6 +1325,16 @@
                         <button type="button" class="btn font-mono" onclick="addBuilderItem()">Aggiungi ingrediente</button>
                         <div id="nd-items" class="stack" style="gap:4px;"></div>
                         <div id="nd-total" class="muted font-mono" style="font-size:var(--fs-sm);"></div>
+                        <div class="photo-preview-box" id="nd-photo-box">
+                          <div id="nd-photo-preview" class="photo-thumb placeholder">foto</div>
+                          <div class="photo-actions">
+                            <label class="btn font-mono" style="cursor:pointer;">
+                              Scegli foto
+                              <input type="file" id="nd-photo-input" accept="image/*" capture="environment" style="display:none;" onchange="onPendingPhotoChange('dish', this)">
+                            </label>
+                            <button type="button" class="btn font-mono" id="nd-photo-clear" onclick="clearPendingPhoto('dish')" style="display:none;">Rimuovi</button>
+                          </div>
+                        </div>
                         <button type="button" class="btn btn-accent font-mono" onclick="saveBuilderDish()">Salva e usa</button>
                     </div>
                 </details>
@@ -1526,9 +1573,316 @@ const PIANO_B_DB=[
 {title:'Carne rossa',dish:'tofu_piastra_amaro',limit:'Risparmia quota rossa'},{title:'Verdura cotta finita',dish:'pb_verdura',limit:'Illimitata'}];
 </script>
     <script>
-        const APP_VERSION = "v4.1.5-hub";
+        const APP_VERSION = "v4.2.3-photos";
         const PRO_STORAGE_KEY = "piano_invernale_pro_v1";
         let qsCurrentStep = 1;
+
+        /* === PHOTO STORE (IndexedDB) — robust media layer for ingredients & dishes === */
+        const PHOTO_DB_NAME = 'bio_media_v1';
+        const PHOTO_STORE = 'photos';
+        const PHOTO_MAX_SIDE = 512;
+        const PHOTO_QUALITY = 0.74;
+        /* Seed photos shipped with the app (base ingredients). Key = food id.
+           Aesthetic: clean natural-light food photography, close-ups or simple presentations. */
+        const SEED_PHOTOS = [
+          /* legumi & proteine vegetali */
+          'ceci','lenticchie','cannellini','borlotti','tofu','tempeh','hummus',
+          /* cereali */
+          'avena','farro','orzo','pasta_int','riso_int','pane_int',
+          /* verdure */
+          'finocchi','carote','broccoli','cavolfiore','verza','cavolo_nero','cappuccio',
+          'spinaci','bietole','cicoria','radicchio','porro','insalata','zucca',
+          /* frutta */
+          'mela','pera','arancia','limone',
+          /* latticini / base */
+          'yogurt_greco','skyr','yogurt_soia','fiocchi_latte','uova','noci','mandorle',
+          /* pesce & carne */
+          'merluzzo','nasello','sgombro','alici','sarde','tonno_nat',
+          'pollo','tacchino','bresaola','manzo'
+        ];
+        let photoDbPromise = null;
+        const photoUrlCache = new Map(); // id -> objectURL
+        const photoIdSet = new Set();   // ids known to have a photo
+        let pendingFoodPhoto = null;    // Blob after processing
+        let pendingDishPhoto = null;
+
+        function openPhotoDb() {
+            if (photoDbPromise) return photoDbPromise;
+            photoDbPromise = new Promise((resolve, reject) => {
+                const req = indexedDB.open(PHOTO_DB_NAME, 1);
+                req.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(PHOTO_STORE)) {
+                        db.createObjectStore(PHOTO_STORE, { keyPath: 'id' });
+                    }
+                };
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error || new Error('IndexedDB open failed'));
+            });
+            return photoDbPromise;
+        }
+
+        async function putPhoto(id, blob, meta = {}) {
+            const db = await openPhotoDb();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(PHOTO_STORE, 'readwrite');
+                tx.objectStore(PHOTO_STORE).put({
+                    id,
+                    blob,
+                    mime: blob.type || 'image/jpeg',
+                    size: blob.size,
+                    updatedAt: Date.now(),
+                    ...meta
+                });
+                tx.oncomplete = () => {
+                    photoIdSet.add(id);
+                    // refresh URL cache
+                    if (photoUrlCache.has(id)) {
+                        URL.revokeObjectURL(photoUrlCache.get(id));
+                        photoUrlCache.delete(id);
+                    }
+                    resolve();
+                };
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        async function getPhotoRecord(id) {
+            const db = await openPhotoDb();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(PHOTO_STORE, 'readonly');
+                const req = tx.objectStore(PHOTO_STORE).get(id);
+                req.onsuccess = () => resolve(req.result || null);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function getPhotoUrl(id) {
+            if (!id) return null;
+            if (photoUrlCache.has(id)) return photoUrlCache.get(id);
+            try {
+                const rec = await getPhotoRecord(id);
+                if (!rec || !rec.blob) return null;
+                const url = URL.createObjectURL(rec.blob);
+                photoUrlCache.set(id, url);
+                photoIdSet.add(id);
+                return url;
+            } catch (_) { return null; }
+        }
+
+        async function deletePhoto(id) {
+            if (!id) return;
+            try {
+                const db = await openPhotoDb();
+                await new Promise((resolve, reject) => {
+                    const tx = db.transaction(PHOTO_STORE, 'readwrite');
+                    tx.objectStore(PHOTO_STORE).delete(id);
+                    tx.oncomplete = resolve;
+                    tx.onerror = () => reject(tx.error);
+                });
+            } catch (_) {}
+            if (photoUrlCache.has(id)) {
+                URL.revokeObjectURL(photoUrlCache.get(id));
+                photoUrlCache.delete(id);
+            }
+            photoIdSet.delete(id);
+        }
+
+        async function loadAllPhotoIds() {
+            try {
+                const db = await openPhotoDb();
+                const ids = await new Promise((resolve, reject) => {
+                    const tx = db.transaction(PHOTO_STORE, 'readonly');
+                    const req = tx.objectStore(PHOTO_STORE).getAllKeys();
+                    req.onsuccess = () => resolve(req.result || []);
+                    req.onerror = () => reject(req.error);
+                });
+                photoIdSet.clear();
+                ids.forEach(id => photoIdSet.add(id));
+            } catch (e) {
+                console.warn('photo ids load', e);
+            }
+        }
+
+        /** One-time (or catch-up) seed of base ingredient photos shipped in ./photos/ */
+        async function seedBasePhotos() {
+            const missing = SEED_PHOTOS.filter(id => !photoIdSet.has(id));
+            if (!missing.length) return 0;
+            let ok = 0;
+            for (const id of missing) {
+                try {
+                    const res = await fetch('./photos/' + id + '.jpg');
+                    if (!res.ok) continue;
+                    const blob = await res.blob();
+                    if (!blob || blob.size < 1000) continue;
+                    await putPhoto(id, blob, { seeded: true });
+                    ok++;
+                } catch (e) {
+                    console.warn('seed photo', id, e);
+                }
+            }
+            return ok;
+        }
+
+        async function estimatePhotoQuota() {
+            try {
+                const db = await openPhotoDb();
+                const all = await new Promise((resolve, reject) => {
+                    const tx = db.transaction(PHOTO_STORE, 'readonly');
+                    const req = tx.objectStore(PHOTO_STORE).getAll();
+                    req.onsuccess = () => resolve(req.result || []);
+                    req.onerror = () => reject(req.error);
+                });
+                const bytes = all.reduce((s, r) => s + (r.size || (r.blob && r.blob.size) || 0), 0);
+                return { count: all.length, bytes };
+            } catch (_) { return { count: 0, bytes: 0 }; }
+        }
+
+        function processImageFile(file) {
+            return new Promise((resolve, reject) => {
+                if (!file || !file.type.startsWith('image/')) {
+                    reject(new Error('File non valido'));
+                    return;
+                }
+                const img = new Image();
+                const url = URL.createObjectURL(file);
+                img.onload = () => {
+                    URL.revokeObjectURL(url);
+                    let w = img.naturalWidth || img.width;
+                    let h = img.naturalHeight || img.height;
+                    if (w < 1 || h < 1) { reject(new Error('Immagine non leggibile')); return; }
+                    const scale = Math.min(1, PHOTO_MAX_SIDE / Math.max(w, h));
+                    w = Math.round(w * scale);
+                    h = Math.round(h * scale);
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    canvas.toBlob((blob) => {
+                        if (!blob) { reject(new Error('Compressione fallita')); return; }
+                        resolve(blob);
+                    }, 'image/jpeg', PHOTO_QUALITY);
+                };
+                img.onerror = () => {
+                    URL.revokeObjectURL(url);
+                    reject(new Error('Caricamento immagine fallito'));
+                };
+                img.src = url;
+            });
+        }
+
+        function onPendingPhotoChange(kind, input) {
+            const file = input && input.files && input.files[0];
+            if (!file) return;
+            processImageFile(file).then((blob) => {
+                if (kind === 'food') pendingFoodPhoto = blob;
+                else pendingDishPhoto = blob;
+                const previewId = kind === 'food' ? 'nf-photo-preview' : 'nd-photo-preview';
+                const clearId = kind === 'food' ? 'nf-photo-clear' : 'nd-photo-clear';
+                const el = document.getElementById(previewId);
+                if (el) {
+                    if (el.tagName === 'IMG') {
+                        URL.revokeObjectURL(el.src);
+                        el.src = URL.createObjectURL(blob);
+                    } else {
+                        const img = document.createElement('img');
+                        img.id = previewId;
+                        img.className = 'photo-thumb';
+                        img.alt = 'Anteprima';
+                        img.src = URL.createObjectURL(blob);
+                        el.replaceWith(img);
+                    }
+                }
+                const clr = document.getElementById(clearId);
+                if (clr) clr.style.display = '';
+                toast('Foto pronta (' + Math.round(blob.size / 1024) + ' KB)');
+            }).catch((e) => {
+                toast('Foto non utilizzabile: ' + (e.message || e));
+                input.value = '';
+            });
+        }
+
+        function clearPendingPhoto(kind) {
+            if (kind === 'food') {
+                pendingFoodPhoto = null;
+                const input = document.getElementById('nf-photo-input');
+                if (input) input.value = '';
+                const prev = document.getElementById('nf-photo-preview');
+                if (prev) {
+                    if (prev.tagName === 'IMG') URL.revokeObjectURL(prev.src);
+                    const ph = document.createElement('div');
+                    ph.id = 'nf-photo-preview';
+                    ph.className = 'photo-thumb placeholder';
+                    ph.textContent = 'foto';
+                    prev.replaceWith(ph);
+                }
+                const clr = document.getElementById('nf-photo-clear');
+                if (clr) clr.style.display = 'none';
+            } else {
+                pendingDishPhoto = null;
+                const input = document.getElementById('nd-photo-input');
+                if (input) input.value = '';
+                const prev = document.getElementById('nd-photo-preview');
+                if (prev) {
+                    if (prev.tagName === 'IMG') URL.revokeObjectURL(prev.src);
+                    const ph = document.createElement('div');
+                    ph.id = 'nd-photo-preview';
+                    ph.className = 'photo-thumb placeholder';
+                    ph.textContent = 'foto';
+                    prev.replaceWith(ph);
+                }
+                const clr = document.getElementById('nd-photo-clear');
+                if (clr) clr.style.display = 'none';
+            }
+        }
+
+        async function attachPhotoToId(id, blob) {
+            if (!id || !blob) return;
+            await putPhoto(id, blob);
+        }
+
+        async function refreshPhotoQuotaUI() {
+            const el = document.getElementById('photo-quota');
+            if (!el) return;
+            const q = await estimatePhotoQuota();
+            const kb = (q.bytes / 1024).toFixed(1);
+            el.textContent = q.count
+                ? `Foto locali: ${q.count} · ~${kb} KB (IndexedDB, restano sul dispositivo)`
+                : 'Nessuna foto salvata. Le immagini restano sul dispositivo (IndexedDB).';
+        }
+
+        // Add or replace photo on an existing custom item
+        window.managePhotoFor = function(id, kind) {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.capture = 'environment';
+            input.onchange = async () => {
+                const file = input.files && input.files[0];
+                if (!file) return;
+                try {
+                    const blob = await processImageFile(file);
+                    await putPhoto(id, blob);
+                    toast('Foto aggiornata (' + Math.round(blob.size / 1024) + ' KB)');
+                    if (kind === 'food') renderFoodDb();
+                    else if (typeof renderDishList === 'function') renderDishList();
+                    refreshPhotoQuotaUI();
+                } catch (e) {
+                    toast('Errore foto: ' + (e.message || e));
+                }
+            };
+            input.click();
+        };
+
+        window.removePhotoFor = async function(id, kind) {
+            if (!confirm('Rimuovere la foto da questo elemento?')) return;
+            await deletePhoto(id);
+            toast('Foto rimossa');
+            if (kind === 'food') renderFoodDb();
+            else if (typeof renderDishList === 'function') renderDishList();
+            refreshPhotoQuotaUI();
+        };
 
         function loadProProfile() {
             try {
@@ -3046,10 +3400,29 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
       var hay=(dd.name+' '+dd.items.map(function(it){var f=getFood(it[0]);return f?f.name:'';}).join(' ')).toLowerCase();
       return q.split(/\s+/).every(function(w){return hay.indexOf(w)>=0;});
     }).sort(function(a,b){return a.name.localeCompare(b.name,'it');}).slice(0,40);
-    document.getElementById('dish-list').innerHTML=list.length?list.map(function(dd){
+    var listEl=document.getElementById('dish-list');
+    listEl.innerHTML=list.length?list.map(function(dd){
       var n=dishNutri(dd,pickPortion),own=dd.id.indexOf('x_')===0;
-      return '<div class="dish-row"><button type="button" class="btn stack" style="text-align:left;align-items:flex-start;padding:10px 12px;border-radius:14px;flex:1;" onclick="pickDish(\''+dd.id+'\')"><span style="font-size:14px;font-weight:700;">'+esc(dd.name)+'</span><span class="muted font-mono" style="font-size:var(--fs-xs);">'+chip(n)+'</span></button>'+(own?'<button type="button" class="btn icon-btn btn-danger" onclick="delCustomDish(\''+dd.id+'\')" aria-label="Elimina piatto">✕</button>':'')+'</div>';
+      var thumb='<div class="photo-thumb placeholder" data-photo-id="'+esc(dd.id)+'" style="align-self:center;">·</div>';
+      var actions=own
+        ? '<div class="row-gap" style="gap:4px;align-self:center;">'+(photoIdSet.has(dd.id)?'<button type="button" class="btn icon-btn" onclick="event.stopPropagation();removePhotoFor(\''+dd.id+'\',\'dish\')" title="Rimuovi foto" aria-label="Rimuovi foto">⊗</button>':'')+'<button type="button" class="btn icon-btn" onclick="event.stopPropagation();managePhotoFor(\''+dd.id+'\',\'dish\')" title="Aggiungi o cambia foto" aria-label="Gestisci foto">📷</button><button type="button" class="btn icon-btn btn-danger" onclick="event.stopPropagation();delCustomDish(\''+dd.id+'\')" aria-label="Elimina piatto">✕</button></div>'
+        : '';
+      return '<div class="dish-row">'+thumb+'<button type="button" class="btn stack" style="text-align:left;align-items:flex-start;padding:10px 12px;border-radius:14px;flex:1;" onclick="pickDish(\''+dd.id+'\')"><span style="font-size:14px;font-weight:700;">'+esc(dd.name)+'</span><span class="muted font-mono" style="font-size:var(--fs-xs);">'+chip(n)+'</span></button>'+actions+'</div>';
     }).join(''):'<div class="muted" style="font-size:var(--fs-sm);">Nessun piatto trovato. Creane uno dagli ingredienti qui sotto.</div>';
+    listEl.querySelectorAll('[data-photo-id]').forEach(function(el){
+      var id=el.getAttribute('data-photo-id');
+      if(!photoIdSet.has(id)) return;
+      getPhotoUrl(id).then(function(url){
+        if(!url||!el.isConnected) return;
+        var img=document.createElement('img');
+        img.className='photo-thumb';
+        img.alt='';
+        img.src=url;
+        img.style.alignSelf='center';
+        img.setAttribute('data-photo-id',id);
+        el.replaceWith(img);
+      });
+    });
   };
   function renderPb(){
     document.getElementById('swap-options').innerHTML=PIANO_B_DB.filter(function(it){var dd=getDish(it.dish);return dd&&(!vegOnly()||isVegDish(dd));}).map(function(it){
@@ -3062,7 +3435,11 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
     if(!swapTarget)return;setSwap(swapTarget.day,swapTarget.meal,id,portion||1);
     saveState();closeSwapModal();renderPlan();renderKPIs();toast('Pasto salvato');
   };
-  window.delCustomDish=function(id){state.customDishes=(state.customDishes||[]).filter(function(d){return d.id!==id;});saveState();renderMealEditor();renderPlan();renderKPIs();toast('Piatto eliminato');};
+  window.delCustomDish=async function(id){
+    state.customDishes=(state.customDishes||[]).filter(function(d){return d.id!==id;});
+    await deletePhoto(id);
+    saveState();renderMealEditor();renderPlan();renderKPIs();toast('Piatto eliminato');
+  };
 
   /* Creazione piatto da ingredienti */
   window.addBuilderItem=function(){
@@ -3077,12 +3454,17 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
     el.innerHTML=builder.map(function(it,i){var f=getFood(it[0]);return '<div class="row"><span style="font-size:var(--fs-sm);">'+esc(f?f.name:it[0])+' · '+it[1]+' g</span><button type="button" class="btn icon-btn" onclick="rmBuilderItem('+i+')" aria-label="Rimuovi">✕</button></div>';}).join('');
     document.getElementById('nd-total').textContent=builder.length?chip(sumItems(builder,1)):'Aggiungi almeno un ingrediente';
   }
-  window.saveBuilderDish=function(){
+  window.saveBuilderDish=async function(){
     var name=document.getElementById('nd-name').value.trim();
     if(!name||!builder.length){toast('Serve un nome e almeno un ingrediente');return;}
     var id='x_'+Date.now().toString(36);
     state.customDishes=[{id:id,name:name.slice(0,60),cat:document.getElementById('nd-cat').value||'legumi',items:builder.slice()}].concat(state.customDishes||[]).slice(0,40);
-    builder=[];document.getElementById('nd-name').value='';saveState();applyMealSwap(id,1);
+    if(pendingDishPhoto){
+      try{ await attachPhotoToId(id, pendingDishPhoto); }catch(e){ console.warn(e); toast('Piatto salvato, foto non caricata'); }
+      clearPendingPhoto('dish');
+    }
+    builder=[];document.getElementById('nd-name').value='';
+    saveState();applyMealSwap(id,1);
   };
 
   /* Archivio ingredienti (scheda Altro) */
@@ -3090,20 +3472,51 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
   window.renderFoodDb=function(){
     var box=document.getElementById('food-table');if(!box)return;fillFoodList();
     var q=(document.getElementById('food-search').value||'').toLowerCase().trim();
-    var list=foods().filter(function(f){return !q||f.name.toLowerCase().indexOf(q)>=0||f.g.indexOf(q)>=0;}),shown=q?list:list.slice(0,10);
-    box.innerHTML=shown.map(function(f){return '<div class="row" style="padding:8px 0;border-bottom:1px solid var(--border-subtle);align-items:flex-start;"><div class="stack" style="gap:2px;flex:1;"><span style="font-weight:700;">'+esc(f.name)+'</span><span class="muted font-mono" style="font-size:var(--fs-xs);">'+r(f.kcal)+' kcal · P '+r1(f.p)+' · C '+r1(f.c)+' · G '+r1(f.f)+' · Fibre '+r1(f.fi)+'</span></div>'+(f.id.indexOf('x_')===0?'<button type="button" class="btn icon-btn btn-danger" onclick="delCustomFood(\''+f.id+'\')" aria-label="Elimina">✕</button>':'<span class="badge font-mono">'+esc(f.g)+'</span>')+'</div>';}).join('')+
+    var list=foods().filter(function(f){return !q||f.name.toLowerCase().indexOf(q)>=0||(f.g&&f.g.indexOf(q)>=0);}),shown=q?list:list.slice(0,10);
+    box.innerHTML=shown.map(function(f){
+      var isCustom=f.id.indexOf('x_')===0;
+      var thumb='<div class="photo-thumb placeholder" data-photo-id="'+esc(f.id)+'">·</div>';
+      var actions=isCustom
+        ? '<div class="row-gap" style="gap:4px;">'+(photoIdSet.has(f.id)?'<button type="button" class="btn icon-btn" onclick="removePhotoFor(\''+f.id+'\',\'food\')" title="Rimuovi foto" aria-label="Rimuovi foto">⊗</button>':'')+'<button type="button" class="btn icon-btn" onclick="managePhotoFor(\''+f.id+'\',\'food\')" title="Aggiungi o cambia foto" aria-label="Gestisci foto">📷</button><button type="button" class="btn icon-btn btn-danger" onclick="delCustomFood(\''+f.id+'\')" aria-label="Elimina">✕</button></div>'
+        : '<span class="badge font-mono">'+esc(f.g)+'</span>';
+      return '<div class="food-row-with-photo">'+thumb+'<div class="meta stack" style="gap:2px;"><span style="font-weight:700;">'+esc(f.name)+'</span><span class="muted font-mono" style="font-size:var(--fs-xs);">'+r(f.kcal)+' kcal · P '+r1(f.p)+' · C '+r1(f.c)+' · G '+r1(f.f)+' · Fibre '+r1(f.fi)+'</span></div>'+actions+'</div>';
+    }).join('')+
       (!q&&list.length>10?'<div class="muted" style="font-size:var(--fs-sm);padding-top:8px;">Altri '+(list.length-10)+' ingredienti: usa la ricerca.</div>':'')+(!list.length?'<div class="muted">Nessun ingrediente trovato.</div>':'');
     document.getElementById('food-count').textContent=foods().length+' ingredienti · '+dishes().length+' piatti · valori per 100 g';
+    // resolve thumbnails asynchronously
+    box.querySelectorAll('[data-photo-id]').forEach(function(el){
+      var id=el.getAttribute('data-photo-id');
+      if(!photoIdSet.has(id)) return;
+      getPhotoUrl(id).then(function(url){
+        if(!url||!el.isConnected) return;
+        var img=document.createElement('img');
+        img.className='photo-thumb';
+        img.alt='';
+        img.src=url;
+        img.setAttribute('data-photo-id',id);
+        el.replaceWith(img);
+      });
+    });
+    refreshPhotoQuotaUI();
   };
-  window.saveCustomFood=function(){
+  window.saveCustomFood=async function(){
     function v(id){return parseFloat(document.getElementById(id).value);}
     var name=document.getElementById('nf-name').value.trim(),kcal=v('nf-kcal'),p=v('nf-p'),c=v('nf-c'),f=v('nf-f'),fi=v('nf-fi')||0;
     if(!name||!(kcal>=0)||!(p>=0)||!(c>=0)||!(f>=0)){toast('Compila nome, kcal, proteine, carboidrati e grassi (per 100 g)');return;}
-    state.customFoods=[{id:'x_f'+Date.now().toString(36),name:name.slice(0,50),g:'personale',kcal:kcal,p:p,c:c,f:f,fi:fi}].concat(state.customFoods||[]).slice(0,60);
+    var id='x_f'+Date.now().toString(36);
+    state.customFoods=[{id:id,name:name.slice(0,50),g:'personale',kcal:kcal,p:p,c:c,f:f,fi:fi}].concat(state.customFoods||[]).slice(0,60);
+    if(pendingFoodPhoto){
+      try{ await attachPhotoToId(id, pendingFoodPhoto); }catch(e){ console.warn(e); toast('Ingrediente salvato, foto non caricata'); }
+      clearPendingPhoto('food');
+    }
     ['nf-name','nf-kcal','nf-p','nf-c','nf-f','nf-fi'].forEach(function(i){document.getElementById(i).value='';});
-    saveState();renderFoodDb();toast('Ingrediente aggiunto');
+    saveState();renderFoodDb();toast('Ingrediente aggiunto'+(photoIdSet.has(id)?' con foto':''));
   };
-  window.delCustomFood=function(id){state.customFoods=(state.customFoods||[]).filter(function(f){return f.id!==id;});saveState();renderFoodDb();renderPlan();renderKPIs();};
+  window.delCustomFood=async function(id){
+    state.customFoods=(state.customFoods||[]).filter(function(f){return f.id!==id;});
+    await deletePhoto(id);
+    saveState();renderFoodDb();renderPlan();renderKPIs();
+  };
 
   /* Nutrienti nelle schede pasto, nel giorno e nella settimana */
   window.mealDetailHtml=function(eff){
@@ -3142,7 +3555,16 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
   var _rp=window.renderPlan;window.renderPlan=function(){_rp.apply(this,arguments);renderDayNutri();};
   var _rk=window.renderKPIs;window.renderKPIs=function(){_rk.apply(this,arguments);renderNutriKpi();};
   var _re=window.renderEvo;if(typeof _re==='function')window.renderEvo=function(){_re.apply(this,arguments);renderDayNutri();};
-  window.addEventListener('DOMContentLoaded',function(){renderFoodDb();});
+  window.addEventListener('DOMContentLoaded',function(){
+    loadAllPhotoIds()
+      .then(function(){ return seedBasePhotos(); })
+      .then(function(n){
+        if (n > 0) console.info('[Bio] Seeded', n, 'base ingredient photos');
+        renderFoodDb();
+        refreshPhotoQuotaUI();
+      })
+      .catch(function(){ renderFoodDb(); });
+  });
 })();
 </script>
 <script>
