@@ -1,11 +1,13 @@
-/* Bio PWA Service Worker — v4.2.4-week
+/* Bio PWA Service Worker — v4.2.8-styles
  * - HTML / navigations: network-first → cache fallback (shell)
  * - Static assets: cache-first
  * - Update UX: postMessage BIO_SW_UPDATE / BIO_SW_ACTIVATED
  * - App can send { type: 'SKIP_WAITING' } after user confirms
  * - Seed photos (./photos/*.jpg) precached; runtime photos live in IndexedDB
+ * - Bottom nav always visible on mobile
+ * - Multi-style UI skins (cyber / botanical / frost / terracotta)
  */
-const CACHE_NAME = 'bio-pwa-v4.2.4-week';
+const CACHE_NAME = 'bio-pwa-v4.2.8-styles';
 const PRECACHE = [
   './',
   './index.html',

@@ -79,6 +79,126 @@
             --glow-strong: 0 6px 18px -6px rgba(197, 134, 44, 0.42);
         }
 
+        /* === STILI GRAFICI ROTABILI (data-style) === */
+        /* cyber = default tokens sopra */
+
+        html[data-style="botanical"].dark, html[data-style="botanical"]:not(.dark).dark {
+            --bg: #0c1612;
+            --bg-elev: rgba(18, 40, 28, 0.88);
+            --panel: linear-gradient(155deg, rgba(22, 48, 34, 0.92), rgba(12, 28, 20, 0.95));
+            --panel-strong: rgba(14, 32, 22, 0.96);
+            --border: rgba(120, 180, 110, 0.28);
+            --border-strong: rgba(140, 200, 130, 0.48);
+            --border-subtle: rgba(120, 160, 130, 0.14);
+            --text: #eef6ee;
+            --muted: #8fad96;
+            --accent: #8fd18a;
+            --accent-2: #3d8f6e;
+            --cyan: #6bc4a0;
+            --amber: #c4b06a;
+            --rose: #d08078;
+            --grid: rgba(120, 180, 110, 0.05);
+            --glow: 0 0 22px rgba(143, 209, 138, 0.16);
+            --glow-strong: 0 0 16px rgba(143, 209, 138, 0.32);
+        }
+        html[data-style="botanical"]:not(.dark) {
+            --bg: #eef5ee;
+            --bg-elev: rgba(255, 255, 255, 0.88);
+            --panel: linear-gradient(155deg, rgba(255, 255, 255, 0.95), rgba(232, 244, 234, 0.94));
+            --panel-strong: rgba(255, 255, 255, 0.97);
+            --border: rgba(60, 120, 70, 0.22);
+            --border-strong: rgba(50, 110, 60, 0.4);
+            --border-subtle: rgba(20, 40, 25, 0.1);
+            --text: #14241a;
+            --muted: #4a6b52;
+            --accent: #2f8a48;
+            --accent-2: #1f6b4a;
+            --cyan: #1a7a5c;
+            --amber: #9a7a28;
+            --rose: #b05048;
+            --grid: rgba(47, 138, 72, 0.06);
+            --glow: 0 10px 28px -18px rgba(47, 138, 72, 0.28);
+            --glow-strong: 0 6px 16px -6px rgba(47, 138, 72, 0.35);
+        }
+
+        html[data-style="frost"].dark {
+            --bg: #0a121c;
+            --bg-elev: rgba(16, 28, 42, 0.88);
+            --panel: linear-gradient(155deg, rgba(20, 36, 54, 0.92), rgba(10, 20, 32, 0.95));
+            --panel-strong: rgba(12, 24, 38, 0.96);
+            --border: rgba(120, 170, 220, 0.28);
+            --border-strong: rgba(140, 190, 240, 0.48);
+            --border-subtle: rgba(120, 150, 190, 0.14);
+            --text: #e8f0fa;
+            --muted: #8aa0b8;
+            --accent: #7eb6e8;
+            --accent-2: #4a7aaa;
+            --cyan: #6aa8d8;
+            --amber: #b8a878;
+            --rose: #d09098;
+            --grid: rgba(120, 170, 220, 0.05);
+            --glow: 0 0 22px rgba(126, 182, 232, 0.16);
+            --glow-strong: 0 0 16px rgba(126, 182, 232, 0.32);
+        }
+        html[data-style="frost"]:not(.dark) {
+            --bg: #eef3f8;
+            --bg-elev: rgba(255, 255, 255, 0.9);
+            --panel: linear-gradient(155deg, rgba(255, 255, 255, 0.96), rgba(232, 240, 248, 0.94));
+            --panel-strong: rgba(255, 255, 255, 0.98);
+            --border: rgba(70, 110, 150, 0.22);
+            --border-strong: rgba(50, 100, 150, 0.4);
+            --border-subtle: rgba(20, 40, 60, 0.1);
+            --text: #122033;
+            --muted: #4a6478;
+            --accent: #2a6eaa;
+            --accent-2: #1a5a8a;
+            --cyan: #1a6a9a;
+            --amber: #8a7030;
+            --rose: #a84850;
+            --grid: rgba(42, 110, 170, 0.06);
+            --glow: 0 10px 28px -18px rgba(42, 110, 170, 0.28);
+            --glow-strong: 0 6px 16px -6px rgba(42, 110, 170, 0.35);
+        }
+
+        html[data-style="terracotta"].dark {
+            --bg: #1a1210;
+            --bg-elev: rgba(42, 28, 24, 0.88);
+            --panel: linear-gradient(155deg, rgba(52, 34, 28, 0.92), rgba(28, 18, 14, 0.95));
+            --panel-strong: rgba(32, 22, 18, 0.96);
+            --border: rgba(210, 140, 100, 0.3);
+            --border-strong: rgba(230, 160, 120, 0.5);
+            --border-subtle: rgba(180, 140, 120, 0.14);
+            --text: #f6efe8;
+            --muted: #b09888;
+            --accent: #e08a5a;
+            --accent-2: #a06040;
+            --cyan: #c87860;
+            --amber: #d4a060;
+            --rose: #d07070;
+            --grid: rgba(210, 140, 100, 0.05);
+            --glow: 0 0 22px rgba(224, 138, 90, 0.16);
+            --glow-strong: 0 0 16px rgba(224, 138, 90, 0.32);
+        }
+        html[data-style="terracotta"]:not(.dark) {
+            --bg: #f7f0e8;
+            --bg-elev: rgba(255, 255, 255, 0.9);
+            --panel: linear-gradient(155deg, rgba(255, 252, 248, 0.96), rgba(245, 232, 220, 0.94));
+            --panel-strong: rgba(255, 255, 255, 0.98);
+            --border: rgba(160, 100, 60, 0.24);
+            --border-strong: rgba(150, 90, 50, 0.42);
+            --border-subtle: rgba(40, 25, 15, 0.1);
+            --text: #2a1a12;
+            --muted: #6a5040;
+            --accent: #b85a2a;
+            --accent-2: #8a4020;
+            --cyan: #9a5030;
+            --amber: #a07020;
+            --rose: #a04038;
+            --grid: rgba(184, 90, 42, 0.06);
+            --glow: 0 10px 28px -18px rgba(184, 90, 42, 0.28);
+            --glow-strong: 0 6px 16px -6px rgba(184, 90, 42, 0.35);
+        }
+
         html, body {
             margin: 0; padding: 0; min-height: 100vh;
             width: 100%;
@@ -168,61 +288,23 @@
         }
 
 
-        /* === BARRA INFERIORE A SCOMPARSA === */
+        /* === BARRA INFERIORE SEMPRE VISIBILE (mobile) === */
         .bottom-nav {
-            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
-            will-change: transform, opacity;
+            /* nessuna animazione di scomparsa */
+            transform: none !important;
+            opacity: 1 !important;
+            pointer-events: auto !important;
         }
         .bottom-nav.collapsed {
-            transform: translateY(calc(100% + 22px));
-            opacity: 0;
-            pointer-events: none;
+            /* disabilitato: resta sempre a vista */
+            transform: none !important;
+            opacity: 1 !important;
+            pointer-events: auto !important;
         }
-        .bottom-nav-toggle {
-            position: fixed;
-            right: 14px;
-            bottom: 14px;
-            z-index: 35;
-            display: none;
-            align-items: center;
-            gap: 6px;
-            padding: 9px 14px;
-            border-radius: 999px;
-            background: var(--panel-strong);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid var(--border-strong);
-            color: var(--accent);
-            font-size:var(--fs-xs);
-            font-weight: 800;
-            box-shadow: 0 12px 28px -8px rgba(0,0,0,0.75), var(--glow);
-            transition: transform 0.2s ease, opacity 0.2s ease;
-        }
-        .bottom-nav-toggle.visible {
-            display: inline-flex;
-        }
-        .bottom-nav-toggle:active {
-            transform: scale(0.95);
-        }
+        .bottom-nav-toggle,
+        .bottom-nav-toggle.visible,
         .bottom-nav-collapse-btn {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 6px 8px;
-            margin-left: 2px;
-            border-radius: 14px;
-            border: 1px solid var(--border-subtle);
-            background: rgba(148, 163, 184, 0.08);
-            color: var(--muted);
-            font-size:var(--fs-xs);
-            font-weight: 800;
-            line-height: 1.1;
-            flex-shrink: 0;
-        }
-        .bottom-nav-collapse-btn:hover {
-            border-color: var(--accent);
-            color: var(--accent);
+            display: none !important;
         }
         @media (min-width: 860px) {
             .bottom-nav-toggle { display: none !important; }
@@ -293,6 +375,34 @@
         .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
         .row-gap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
         .stack { display: flex; flex-direction: column; gap: 12px; }
+
+        /* === Mobile density: meno aria, meno ridondanza === */
+        @media (max-width: 859px) {
+            .container { gap: 8px; }
+            .stack { gap: 8px; }
+            .panel { padding: 10px 12px; border-radius: 16px; }
+            .row { gap: 6px; }
+            .row-gap { gap: 6px; }
+            .badge { padding: 2px 8px; }
+            .coach-alert { padding: 8px 10px; border-radius: 12px; }
+            .day-strip { padding-bottom: 2px; margin-bottom: 0; }
+            .day-chip { padding: 7px 12px; min-height: 36px; }
+            #day-meals-container.stack { gap: 8px; }
+            .meal-card { gap: 8px !important; }
+            .meal-card .meal-title { font-size: 14px !important; line-height: 1.3 !important; }
+            .meal-card .input { padding: 7px 10px !important; font-size: var(--fs-sm) !important; }
+            .meal-card .meal-actions { padding-top: 6px !important; gap: 6px !important; }
+            .meal-card .meal-actions .btn { padding: 5px 9px !important; }
+            .bento-hero { gap: 12px !important; }
+            #day-nutri.panel { padding: 10px 12px; }
+            #day-nutri .stack { gap: 6px; }
+            .progress-track { height: 6px; }
+            .check-box { width: 28px; height: 28px; }
+        }
+        @media (max-width: 400px) {
+            .panel { padding: 9px 10px; }
+            .badge { font-size: 10px; }
+        }
         .grid-2, .grid-3 {
             display: grid;
             grid-template-columns: 1fr;
@@ -403,11 +513,11 @@
         }
 
         .check-box {
-            width: 38px; height: 38px; border-radius: 14px; flex-shrink: 0;
+            width: 32px; height: 32px; border-radius: 11px; flex-shrink: 0;
             display: flex; align-items: center; justify-content: center;
             border: 2px solid var(--border-strong);
             background: rgba(52, 211, 153, 0.06);
-            font-size: 16px; font-weight: 900; color: var(--accent);
+            font-size: 14px; font-weight: 900; color: var(--accent);
             transition: 0.15s ease;
         }
         .check-box.done {
@@ -901,7 +1011,7 @@
                     <div>
                         <div class="row-gap" style="gap:4px;align-items:baseline;">
                             <h1 style="font-size:16px;font-weight:800;">Piano Invernale</h1>
-                            <span class="ver-tag font-mono">v4.2.4-week</span>
+                            <span class="ver-tag font-mono">v4.2.8-styles</span>
                         </div>
                         <div class="muted font-mono" style="font-size:var(--fs-xs);">BIO-OS 2090 · AUDIT</div>
                     </div>
@@ -912,6 +1022,9 @@
                 <button type="button" id="pwa-install-btn" class="btn btn-accent font-mono hidden" onclick="triggerPwaInstall()">⬇️ Installa App</button>
                 <button type="button" class="btn font-mono" onclick="openQuickStart(3)">📖 Guida PWA &amp; Uso</button>
                 <button type="button" class="btn font-mono" onclick="window.print()">🖨️ Stampa / PDF</button>
+                <button type="button" class="btn font-mono row" onclick="cycleUiStyle()" title="Cambia stile grafico">
+                    <span id="style-lbl-d">◈ Stile · Cyber</span>
+                </button>
                 <button type="button" class="btn font-mono row" onclick="toggleTheme()">
                     <span id="theme-lbl-d">☀️ Cryo-Glass Light</span>
                     <span class="muted">MODE</span>
@@ -932,7 +1045,10 @@
                     <div class="muted" style="font-size:var(--fs-xs);">Piano alimentare</div>
                 </div>
             </div>
-            <div class="row-gap" style="gap:5px;"><button type="button" class="btn btn-accent icon-btn" id="theme-btn-m" onclick="toggleTheme()" aria-label="Tema">☀️</button></div>
+            <div class="row-gap" style="gap:5px;">
+                <button type="button" class="btn icon-btn" id="style-btn-m" onclick="cycleUiStyle()" aria-label="Cambia stile" title="Stile grafico">◈</button>
+                <button type="button" class="btn btn-accent icon-btn" id="theme-btn-m" onclick="toggleTheme()" aria-label="Tema">☀️</button>
+            </div>
         </header>
 
         <!-- MAIN -->
@@ -1031,23 +1147,23 @@
                     <div id="plan-week-view" class="hidden panel" style="padding:0;overflow:hidden;">
                         <div id="week-cards"></div>
                     </div>
-                <div class="panel no-print stack">
-                        <div class="row">
-                            <div>
-                                <div class="font-mono" style="font-size:var(--fs-sm);font-weight:800;color:var(--accent);">Olio EVO · <span id="evo-day-lbl">Lun</span></div>
-                                <div id="evo-sub" class="muted" style="font-size:var(--fs-sm);">Tetto giornaliero: 2 cucchiai</div>
+                <div class="panel no-print stack" style="gap:8px;">
+                        <div class="row" style="align-items:center;">
+                            <div style="min-width:0;">
+                                <div class="font-mono" style="font-size:var(--fs-sm);font-weight:800;color:var(--accent);">EVO · <span id="evo-day-lbl">Lun</span></div>
+                                <div id="evo-sub" class="muted" style="font-size:var(--fs-xs);">Tetto: 2 cucchiai</div>
                             </div>
-                            <div class="row-gap">
-                                <button type="button" class="btn icon-btn font-mono" style="font-size:18px;" onclick="updateEvo(-1)">−</button>
-                                <span id="evo-count" class="font-mono" style="width:28px;text-align:center;font-size:20px;font-weight:900;color:var(--accent);">0</span>
-                                <button type="button" class="btn btn-accent icon-btn font-mono" style="font-size:18px;" onclick="updateEvo(1)">+</button>
+                            <div class="row-gap" style="gap:6px;">
+                                <button type="button" class="btn icon-btn font-mono" style="font-size:16px;" onclick="updateEvo(-1)">−</button>
+                                <span id="evo-count" class="font-mono" style="width:24px;text-align:center;font-size:18px;font-weight:900;color:var(--accent);">0</span>
+                                <button type="button" class="btn btn-accent icon-btn font-mono" style="font-size:16px;" onclick="updateEvo(1)">+</button>
                             </div>
                         </div>
                         <div class="progress-track"><div id="evo-bar" class="progress-fill" style="width:0%"></div></div>
-                        <div id="evo-warn" class="hidden font-mono" style="font-size:var(--fs-xs);color:var(--rose);">⚠️ Hai superato il tetto giornaliero consigliato per l'olio EVO.</div>
-                        <div class="row" style="padding-top:4px;">
-                            <span id="goal-summary" class="muted font-mono" style="font-size:var(--fs-xs);"></span>
-                            <button type="button" class="btn font-mono" onclick="openActions()">⋯ Azioni</button>
+                        <div id="evo-warn" class="hidden font-mono" style="font-size:var(--fs-xs);color:var(--rose);">Tetto EVO superato</div>
+                        <div class="row" style="padding-top:0;">
+                            <span id="goal-summary" class="muted font-mono" style="font-size:10px;"></span>
+                            <button type="button" class="btn font-mono" style="padding:5px 10px;" onclick="openActions()">Azioni</button>
                         </div>
                     </div>
 
@@ -1576,6 +1692,7 @@ const DISHES=[
 ['porridge_noci','Porridge di avena, mela e noci','jolly',[['avena',50],['mela',150],['noci',15]]],
 ['skyr100','Skyr 100 g (5:2)','jolly',[['skyr',100]]],
 ['if_finestra','Digiuno: colazione accorpata nella finestra','jolly',[]],
+['pasto_libero','Pasto libero (jolly)','jolly',[]],
 ['ceci_finocchi_carote','Ciotola tiepida di ceci, finocchi e carote','legumi',[['ceci',150],['finocchi',100],['carote',80]]],
 ['zuppa_lenticchie_spinaci','Zuppa di lenticchie e spinaci','legumi',[['lenticchie',150],['spinaci',150],['porro',40]]],
 ['farro_pollo_broccoli','Farro con pollo e broccoli','bianca',[['farro',60],['pollo',120],['broccoli',200]]],
@@ -1615,13 +1732,14 @@ Ven:{colazione:'yogurt_avena_mela',pranzo:'insalata_cannellini_arancia',cena:'sa
 Sab:{colazione:'yogurt_avena_mela',pranzo:'ciotola_legumi_verza',cena:'manzo_cicoria'},
 Dom:{colazione:'yogurt_avena_mela',pranzo:'pasta_fagioli',cena:'avanzi_batch'}};
 const PIANO_B_DB=[
+{title:'Pasto libero',dish:'pasto_libero',limit:'Jolly · senza conteggio nutrienti'},
 {title:'Pesce fresco',dish:'pb_tonno_spinaci',limit:'2–3 volte/sett.'},{title:'Pesce fresco (alt.)',dish:'pb_sgombro_amaro',limit:'2–3 volte/sett.'},
 {title:'Legumi da cuocere',dish:'pb_legumi_vetro',limit:'Legumi in vetro'},{title:'Legumi da cuocere (alt.)',dish:'uova_amaro',limit:'Uova max 2–4/sett.'},
 {title:'Carne bianca',dish:'pb_bresaola',limit:'Affettati max 1/sett.'},{title:'Carne bianca (alt.)',dish:'pb_fiocchi',limit:'Proteine veloci'},
 {title:'Carne rossa',dish:'tofu_piastra_amaro',limit:'Risparmia quota rossa'},{title:'Verdura cotta finita',dish:'pb_verdura',limit:'Illimitata'}];
 </script>
     <script>
-        const APP_VERSION = "v4.2.4-week";
+        const APP_VERSION = "v4.2.8-styles";
         const PRO_STORAGE_KEY = "piano_invernale_pro_v1";
         let qsCurrentStep = 1;
 
@@ -2125,7 +2243,7 @@ const PIANO_B_DB=[
             dimagrimento: { label: 'Dimagrimento (sedentario)', evoMax: 2, portions: { legumi:'150 g cotti', pesce:'140–150 g', bianca:'100–120 g', rossa:'max 100 g', jolly:'Porzione leggera' } },
             mantenimento: { label: 'Mantenimento (sedentario)', evoMax: 3, portions: { legumi:'200 g cotti', pesce:'160–180 g', bianca:'130–150 g', rossa:'max 100 g', jolly:'Porzione standard' } }
         };
-        const BADGE_LABELS = { legumi:'Vegetale / Legumi', pesce:'Pesce', bianca:'Carne Bianca', rossa:'Carne Rossa', jolly:'Colazione / Jolly' };
+        const BADGE_LABELS = { legumi:'Legumi', pesce:'Pesce', bianca:'Bianca', rossa:'Rossa', jolly:'Jolly' };
         const DIETS = {
             standard: { label:'Standard (Base Invernale)', isVeg:false, ifMode:null, note:'Base invernale mediterranea: 2–3 pesce, 1–2 carne bianca, max 1 rossa, legumi frequenti.' },
             vegetariana: { label:'Vegetariana (Ovo-Lacto)', isVeg:true, ifMode:null, note:'0 carne/pesce. Focus B12, ferro non-eme + vitamina C (limone/arance), zinco (semi/legumi) e omega-3.' },
@@ -2191,8 +2309,14 @@ const PIANO_B_DB=[
         /* === STATO & MIGRAZIONE === */
         const STORAGE_KEY = 'piano_invernale_v2';
         function todayShort() { return ['Dom','Lun','Mar','Mer','Gio','Ven','Sab'][new Date().getDay()]; }
+        const UI_STYLES = [
+            { id: 'cyber', label: 'Cyber' },
+            { id: 'botanical', label: 'Botanica' },
+            { id: 'frost', label: 'Gelo' },
+            { id: 'terracotta', label: 'Terracotta' }
+        ];
         const defaultState = {
-            theme:'dark', activeTab:'settimana', goal:'dimagrimento', dietMode:'standard',
+            theme:'dark', uiStyle:'cyber', activeTab:'settimana', goal:'dimagrimento', dietMode:'standard',
             ifWindow:{ start:'12:00', end:'20:00' }, if52Days:['Mar','Gio'],
             selectedDay:todayShort(), planView:'day',
             completedMeals:{}, skippedMeals:{}, mealNotes:{}, mealSwaps:{}, customMealPresets:[], customDishes:[], customFoods:[],
@@ -2213,6 +2337,7 @@ const PIANO_B_DB=[
                 const src = (p && p.data && typeof p.data === 'object') ? p.data : p;
                 return {
                     theme: src.theme === 'light' ? 'light' : 'dark',
+                    uiStyle: UI_STYLES.some(s => s.id === src.uiStyle) ? src.uiStyle : 'cyber',
                     activeTab: NAV_ITEMS.some(n => n.id === src.activeTab) ? src.activeTab : 'settimana',
                     goal: GOAL_TARGETS[src.goal] ? src.goal : 'dimagrimento',
                     dietMode: DIETS[src.dietMode] ? src.dietMode : 'standard',
@@ -2265,14 +2390,42 @@ const PIANO_B_DB=[
             });
         }
 
-        /* === TEMA & RETE === */
+        /* === TEMA, STILE GRAFICO & RETE === */
+        function currentStyleMeta() {
+            return UI_STYLES.find(s => s.id === state.uiStyle) || UI_STYLES[0];
+        }
         function applyTheme() {
             const dark = state.theme !== 'light';
+            const styleId = currentStyleMeta().id;
             document.documentElement.classList.toggle('dark', dark);
-            document.getElementById('theme-lbl-d').textContent = dark ? '☀️ Cryo-Glass Light' : '🌙 Bio-OS Dark';
-            document.getElementById('theme-btn-m').textContent = dark ? '☀️' : '🌙';
+            document.documentElement.setAttribute('data-style', styleId);
+            const themeLbl = document.getElementById('theme-lbl-d');
+            const themeBtn = document.getElementById('theme-btn-m');
+            const styleLbl = document.getElementById('style-lbl-d');
+            const styleBtn = document.getElementById('style-btn-m');
+            if (themeLbl) themeLbl.textContent = dark ? '☀️ Cryo-Glass Light' : '🌙 Bio-OS Dark';
+            if (themeBtn) themeBtn.textContent = dark ? '☀️' : '🌙';
+            if (styleLbl) styleLbl.textContent = '◈ Stile · ' + currentStyleMeta().label;
+            if (styleBtn) styleBtn.title = 'Stile: ' + currentStyleMeta().label;
+            // theme-color meta
+            try {
+                const m = document.querySelector('meta[name="theme-color"]');
+                if (m) {
+                    const cs = getComputedStyle(document.documentElement);
+                    m.setAttribute('content', cs.getPropertyValue('--bg').trim() || (dark ? '#0b191c' : '#f4f1ea'));
+                }
+            } catch (_) {}
         }
         function toggleTheme() { state.theme = state.theme === 'light' ? 'dark' : 'light'; saveState(); applyTheme(); }
+        function cycleUiStyle() {
+            const idx = UI_STYLES.findIndex(s => s.id === state.uiStyle);
+            const next = UI_STYLES[(idx + 1) % UI_STYLES.length];
+            state.uiStyle = next.id;
+            saveState();
+            applyTheme();
+            toast('Stile · ' + next.label);
+        }
+        window.cycleUiStyle = cycleUiStyle;
         function updateNet() {
             const on = navigator.onLine;
             document.getElementById('net-lbl-d').textContent = on ? 'ONLINE' : 'OFFLINE';
@@ -2560,30 +2713,31 @@ const PIANO_B_DB=[
             document.getElementById('day-meals-container').innerHTML = ['colazione','pranzo','cena'].map(m => {
                 const k = `${state.selectedDay}-${m}`, eff = getEffectiveMeal(state.selectedDay, m);
                 const done = !!state.completedMeals[k], skip = !!state.skippedMeals[k];
-                return `<div class="panel stack">
-                    <div class="row" style="align-items:flex-start;">
-                        <div class="stack" style="gap:6px;flex:1;">
-                            <div class="row-gap">
+                const por = portions[eff.cat] || '';
+                return `<div class="panel stack meal-card">
+                    <div class="row" style="align-items:flex-start;gap:8px;">
+                        <div class="stack" style="gap:4px;flex:1;min-width:0;">
+                            <div class="row-gap" style="gap:5px;">
                                 <span class="font-mono" style="font-size:var(--fs-xs);font-weight:800;color:var(--cyan);text-transform:uppercase;">${labels[m]}</span>
                                 <span class="badge badge-${eff.cat}">${BADGE_LABELS[eff.cat] || eff.cat}</span>
-                                <span class="badge font-mono">${esc(portions[eff.cat] || '')}</span>
+                                ${por ? `<span class="badge font-mono">${esc(por)}</span>` : ''}
                                 ${eff.adapted ? `<span class="badge badge-pesce font-mono">${esc(eff.tags.join(' · '))}</span>` : ''}
-                                ${eff.swapped ? '<span class="badge badge-bianca font-mono">MODIFICATO</span>' : ''}
-                                ${skip ? '<span class="badge badge-bianca font-mono">SALTATA</span>' : ''}
+                                ${eff.swapped ? '<span class="badge badge-bianca font-mono">mod</span>' : ''}
+                                ${skip ? '<span class="badge badge-bianca font-mono">salta</span>' : ''}
                             </div>
-                            <div style="font-size:15px;font-weight:600;line-height:1.35;${(done||skip)?'text-decoration:line-through;opacity:0.55;':''}">${esc(eff.text)}</div>${mealDetailHtml(eff)}
+                            <div class="meal-title" style="font-size:14.5px;font-weight:650;line-height:1.3;${(done||skip)?'text-decoration:line-through;opacity:0.5;':''}">${esc(eff.text)}</div>
+                            ${mealDetailHtml(eff)}
                         </div>
-                        <button type="button" class="check-box ${done?'done':''}" onclick="toggleDone('${k}')" aria-label="Completato">${done?'✓':''}</button>
+                        <button type="button" class="check-box ${done?'done':''}" onclick="toggleDone('${k}')" aria-label="${done?'Completato':'Segna completato'}">${done?'✓':''}</button>
                     </div>
-                    <input type="text" class="input font-mono" style="padding:8px 12px;font-size:var(--fs-sm);" value="${esc(state.mealNotes[k]||'')}" onchange="saveNote('${k}',this.value)" placeholder="Nota opzionale...">
-                    <div class="row font-mono" style="padding-top:8px;border-top:1px solid var(--border-subtle);font-size:var(--fs-sm);">
-                        <div class="row-gap">
-                            <button type="button" class="btn" style="padding:5px 11px;color:var(--cyan);" onclick="openSwapModal('${state.selectedDay}','${m}','edit')">✏️ Modifica</button>
-                            <button type="button" class="btn" style="padding:5px 11px;color:var(--accent);" onclick="openSwapModal('${state.selectedDay}','${m}','swap')">⇄ Piano B</button>
-                            ${eff.swapped ? `<button type="button" class="btn btn-danger" style="padding:5px 11px;" onclick="resetMealSwapDirect('${state.selectedDay}','${m}')">↺ Ripristina</button>` : ''}
-                            ${m==='cena' ? `<button type="button" class="btn" style="padding:5px 11px;" onclick="toggleSkip('${k}')">${skip?'Ripristina cena':'Salta la cena'}</button>` : ''}
+                    <input type="text" class="input font-mono" value="${esc(state.mealNotes[k]||'')}" onchange="saveNote('${k}',this.value)" placeholder="Nota…">
+                    <div class="row meal-actions font-mono" style="padding-top:6px;border-top:1px solid var(--border-subtle);font-size:var(--fs-sm);">
+                        <div class="row-gap" style="gap:5px;">
+                            <button type="button" class="btn" style="padding:5px 9px;color:var(--cyan);" onclick="openSwapModal('${state.selectedDay}','${m}','edit')">Modifica</button>
+                            <button type="button" class="btn" style="padding:5px 9px;color:var(--accent);" onclick="openSwapModal('${state.selectedDay}','${m}','swap')">Piano B</button>
+                            ${eff.swapped ? `<button type="button" class="btn btn-danger" style="padding:5px 9px;" onclick="resetMealSwapDirect('${state.selectedDay}','${m}')">↺</button>` : ''}
+                            ${m==='cena' ? `<button type="button" class="btn" style="padding:5px 9px;" onclick="toggleSkip('${k}')">${skip?'Ripristina':'Salta'}</button>` : ''}
                         </div>
-                        <span class="muted" style="font-size:var(--fs-xs);">${done?'COMPLETATO ✓':skip?'NO_RECOVERY':'DA FARE'}</span>
                     </div>
                 </div>`;
             }).join('');
@@ -2593,6 +2747,7 @@ const PIANO_B_DB=[
                 if (!eff) return '—';
                 const isIf = (eff.dish === 'if_finestra') || (eff.text && /Finestra IF|colazione accorpata|Digiuno/i.test(eff.text));
                 if (isIf) return { name: 'IF · nella finestra', isIf: true, kcal: null };
+                if (eff.dish === 'pasto_libero') return { name: 'Pasto libero (jolly)', isIf: true, kcal: null, swapped: !!eff.swapped };
                 const kcal = (!eff.legacy && eff.n && eff.n.kcal) ? Math.round(eff.n.kcal) : null;
                 return { name: eff.text || '—', isIf: false, kcal: kcal, swapped: !!eff.swapped };
             }
@@ -2937,7 +3092,8 @@ const PIANO_B_DB=[
             { label:'⚡ Auto-Bilancia Settimana', fn:()=>autoBalanceWeek() },
             { label:'🩺 Esporta Cartella Audit', fn:()=>exportClinicalFolder() },
             { label:'Stampa / PDF', fn:()=>window.print() },
-            { label:'Cambia tema', fn:()=>toggleTheme() }
+            { label:'Cambia tema', fn:()=>toggleTheme() },
+            { label:'Cambia stile grafico', fn:()=>cycleUiStyle() }
         ];
         function openPalette() { document.getElementById('palette-modal').classList.add('open'); const i=document.getElementById('palette-input'); i.value=''; renderPalette(); i.focus(); }
         function closePalette() { document.getElementById('palette-modal').classList.remove('open'); }
@@ -3301,21 +3457,17 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
   var _apply=window.applyQuickStartSetup;
   if(typeof _apply==='function')window.applyQuickStartSetup=function(){var r=_apply.apply(this,arguments);markQsDone();return r;};
 
-  /* Barra inferiore fissa ma a scomparsa */
-  window.setBottomNavCollapsed=function(c,isManual){
-    if(!nav)return; c=!!c;
-    if(!c)manual=false; else if(isManual)manual=true;
-    nav.classList.toggle('collapsed',c);
-    if(tgl)tgl.classList.toggle('visible',c&&manual);
-    try{localStorage.setItem('bio_nav_manual',manual?'1':'0');}catch(e){}
+  /* Barra inferiore sempre a vista: collapse disabilitato */
+  window.setBottomNavCollapsed=function(){
+    if(!nav)return;
+    nav.classList.remove('collapsed');
+    if(tgl)tgl.classList.remove('visible');
+    try{localStorage.removeItem('bio_nav_manual');}catch(e){}
   };
-  try{if(localStorage.getItem('bio_nav_manual')==='1')window.setBottomNavCollapsed(true,true);}catch(e){}
-  var lastY=window.scrollY;
-  window.addEventListener('scroll',function(){
-    var y=window.scrollY,d=y-lastY; if(Math.abs(d)<10)return; lastY=y; if(manual)return;
-    var atEnd=(window.innerHeight+y)>=document.documentElement.scrollHeight-8;
-    if(d>0&&y>80&&!atEnd)window.setBottomNavCollapsed(true); else if(d<0||atEnd)window.setBottomNavCollapsed(false);
-  },{passive:true});
+  // Pulisce eventuale stato collassato salvato in passato
+  try{localStorage.removeItem('bio_nav_manual');}catch(e){}
+  if(nav)nav.classList.remove('collapsed');
+  if(tgl)tgl.classList.remove('visible');
 
   /* Tasto/gesto indietro Android: chiude pannelli, poi torna a "Oggi" */
   var _sw=window.switchTab;
@@ -3366,9 +3518,8 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
   }
   document.addEventListener('touchend',function(e){
     var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy,dt=Date.now()-st;
-    if(kind==='nav'&&dy>36&&Math.abs(dy)>Math.abs(dx)){window.setBottomNavCollapsed(true,true);}
-    else if(kind==='edge'&&dy<-30&&Math.abs(dy)>Math.abs(dx)){window.setBottomNavCollapsed(false);}
-    else if(kind==='content'){
+    // barra sempre a vista: niente collapse da gesture
+    if(kind==='content'){
       if(axis==='x'&&!blockX&&Math.abs(dx)>70&&Math.abs(dx)>1.5*Math.abs(dy)&&dt<700)swipe(dx<0?1:-1);
       else if(axis==='y'&&atTop&&pull>100){
         ptr.classList.add('spin');ptr.style.opacity=1;ptr.style.transform='translateY(40px)';
@@ -3399,7 +3550,12 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
   function r1(n){return (Math.round(n*10)/10).toString().replace('.',',');}
   function chip(n){return r(n.kcal)+' kcal · P '+r(n.p)+' · C '+r(n.c)+' · G '+r(n.f)+' · Fibre '+r(n.fi);}
   function pStr(p){return String(p).replace('.',',');}
-  function dishText(id){var dd=getDish(id);if(!dd)return 'Piatto non trovato';if(id==='if_finestra')return 'Finestra IF ('+state.ifWindow.start+'–'+state.ifWindow.end+'): colazione accorpata ai pasti';return dd.name;}
+  function dishText(id){
+    var dd=getDish(id);if(!dd)return 'Piatto non trovato';
+    if(id==='if_finestra')return 'Finestra IF ('+state.ifWindow.start+'–'+state.ifWindow.end+'): colazione accorpata ai pasti';
+    if(id==='pasto_libero')return 'Pasto libero (jolly)';
+    return dd.name;
+  }
   function setSwap(d,m,id,portion){var dd=getDish(id);state.mealSwaps[d+'-'+m]={dish:id,portion:portion||1,text:dishText(id),cat:dd.cat};}
 
   /* Adattamento al protocollo (vegetariano, digiuno 16:8 e 5:2) sui piatti del database */
@@ -3470,7 +3626,7 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
   function catMatch(dd){if(pickCat==='all')return true;if(pickCat==='carne')return dd.cat==='bianca'||dd.cat==='rossa';return dd.cat===pickCat;}
   window.renderDishList=function(){
     var q=(document.getElementById('dish-search').value||'').toLowerCase().trim(),veg=vegOnly();
-    var CATS=[['all','Tutti'],['legumi','Vegetale'],['pesce','Pesce'],['carne','Carne'],['jolly','Colazione']];
+    var CATS=[['all','Tutti'],['legumi','Vegetale'],['pesce','Pesce'],['carne','Carne'],['jolly','Jolly']];
     document.getElementById('dish-filters').innerHTML=CATS.map(function(c){return '<button type="button" class="pill-btn'+(pickCat===c[0]?' active':'')+'" onclick="setDishFilter(\''+c[0]+'\')">'+c[1]+'</button>';}).join('');
     var list=dishes().filter(function(dd){
       if(dd.id==='if_finestra'||(veg&&!isVegDish(dd))||!catMatch(dd))return false;
@@ -3481,11 +3637,12 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
     var listEl=document.getElementById('dish-list');
     listEl.innerHTML=list.length?list.map(function(dd){
       var n=dishNutri(dd,pickPortion),own=dd.id.indexOf('x_')===0;
+      var nutLabel=dd.id==='pasto_libero'?'Jolly · senza conteggio':chip(n);
       var thumb='<div class="photo-thumb placeholder" data-photo-id="'+esc(dd.id)+'" style="align-self:center;">·</div>';
       var actions=own
         ? '<div class="row-gap" style="gap:4px;align-self:center;">'+(photoIdSet.has(dd.id)?'<button type="button" class="btn icon-btn" onclick="event.stopPropagation();removePhotoFor(\''+dd.id+'\',\'dish\')" title="Rimuovi foto" aria-label="Rimuovi foto">⊗</button>':'')+'<button type="button" class="btn icon-btn" onclick="event.stopPropagation();managePhotoFor(\''+dd.id+'\',\'dish\')" title="Aggiungi o cambia foto" aria-label="Gestisci foto">📷</button><button type="button" class="btn icon-btn btn-danger" onclick="event.stopPropagation();delCustomDish(\''+dd.id+'\')" aria-label="Elimina piatto">✕</button></div>'
         : '';
-      return '<div class="dish-row">'+thumb+'<button type="button" class="btn stack" style="text-align:left;align-items:flex-start;padding:10px 12px;border-radius:14px;flex:1;" onclick="pickDish(\''+dd.id+'\')"><span style="font-size:14px;font-weight:700;">'+esc(dd.name)+'</span><span class="muted font-mono" style="font-size:var(--fs-xs);">'+chip(n)+'</span></button>'+actions+'</div>';
+      return '<div class="dish-row">'+thumb+'<button type="button" class="btn stack" style="text-align:left;align-items:flex-start;padding:10px 12px;border-radius:14px;flex:1;" onclick="pickDish(\''+dd.id+'\')"><span style="font-size:14px;font-weight:700;">'+esc(dd.name)+'</span><span class="muted font-mono" style="font-size:var(--fs-xs);">'+nutLabel+'</span></button>'+actions+'</div>';
     }).join(''):'<div class="muted" style="font-size:var(--fs-sm);">Nessun piatto trovato. Creane uno dagli ingredienti qui sotto.</div>';
     listEl.querySelectorAll('[data-photo-id]').forEach(function(el){
       var id=el.getAttribute('data-photo-id');
@@ -3598,10 +3755,11 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
 
   /* Nutrienti nelle schede pasto, nel giorno e nella settimana */
   window.mealDetailHtml=function(eff){
-    if(eff.legacy)return '<div class="coach-alert warn" style="font-size:var(--fs-sm);">Voce libera: scegli un piatto dal database per vedere i nutrienti.</div>';
-    var dd=getDish(eff.dish);if(!dd||!dd.items.length)return '<div class="muted font-mono" style="font-size:var(--fs-sm);">Digiuno · 0 kcal</div>';
+    if(eff.legacy)return '<div class="muted" style="font-size:var(--fs-xs);">Voce libera · senza nutrienti</div>';
+    if(eff.dish==='pasto_libero')return '<div class="muted" style="font-size:var(--fs-xs);">Jolly · nutrienti non calcolati</div>';
+    var dd=getDish(eff.dish);if(!dd||!dd.items.length)return '<div class="muted font-mono" style="font-size:var(--fs-xs);">Digiuno · 0 kcal</div>';
     var comp=dd.items.map(function(it){var f=getFood(it[0]);return f?esc(f.name)+' '+r(it[1]*eff.k)+' g':'';}).filter(Boolean).join(' · ');
-    return '<div class="muted" style="font-size:var(--fs-sm);line-height:1.4;">'+comp+(eff.portion!==1?' · porzione ×'+pStr(eff.portion):'')+(eff.k!==eff.portion?' · mantenimento ×'+pStr(Math.round(eff.k/eff.portion*100)/100):'')+'</div><div class="font-mono" style="font-size:var(--fs-sm);color:var(--accent);">'+chip(eff.n)+'</div>';
+    return '<div class="muted" style="font-size:var(--fs-xs);line-height:1.35;">'+comp+(eff.portion!==1?' · ×'+pStr(eff.portion):'')+(eff.k!==eff.portion?' · mant. ×'+pStr(Math.round(eff.k/eff.portion*100)/100):'')+'</div><div class="font-mono" style="font-size:var(--fs-xs);color:var(--accent);margin-top:2px;">'+chip(eff.n)+'</div>';
   };
   window.weekMealKcal=function(eff){return (eff.legacy||!eff.n.kcal)?'':'<div class="muted font-mono" style="font-size:var(--fs-xs);">'+r(eff.n.kcal)+' kcal</div>';};
   function dayTotals(d){
@@ -3611,16 +3769,16 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
     t.kcal+=evo*8.84;t.f+=evo;done+=tracked*8.84;
     return {t:t,done:done,evo:evo,tracked:tracked,legacy:legacy};
   }
-  function nbar(l,g,pc,col){return '<div class="stack" style="gap:3px;"><div class="row font-mono" style="font-size:var(--fs-sm);"><span>'+l+'</span><span>'+r(g)+' g · '+pc+'%</span></div><div class="nbar"><i style="width:'+Math.min(100,pc)+'%;background:'+col+';"></i></div></div>';}
+  function nbar(l,g,pc,col){return '<div class="stack" style="gap:2px;"><div class="row font-mono" style="font-size:var(--fs-xs);"><span>'+l+'</span><span>'+r(g)+' g · '+pc+'%</span></div><div class="nbar"><i style="width:'+Math.min(100,pc)+'%;background:'+col+';"></i></div></div>';}
   window.renderDayNutri=function(){
     var el=document.getElementById('day-nutri');if(!el)return;
     var d=state.selectedDay,x=dayTotals(d),t=x.t,E=(t.p*4+t.c*4+t.f*9)||1;
     function pc(v){return r(v/E*100);}
-    el.innerHTML='<div class="row"><div><div class="font-mono" style="font-size:var(--fs-xs);font-weight:800;color:var(--cyan);text-transform:uppercase;">Nutrienti · '+esc(DAY_NAMES[d])+'</div><div style="font-size:26px;font-weight:900;color:var(--accent);">'+r(t.kcal)+' <span class="muted" style="font-size:var(--fs-md);font-weight:700;">kcal pianificate</span></div></div><div class="muted font-mono" style="font-size:var(--fs-sm);text-align:right;">Completate<br><strong style="color:var(--text);">'+r(x.done)+' kcal</strong></div></div>'+
+    el.innerHTML='<div class="row" style="align-items:baseline;"><div><div class="font-mono" style="font-size:var(--fs-xs);font-weight:800;color:var(--cyan);text-transform:uppercase;">Nutrienti · '+esc(DAY_NAMES[d])+'</div><div style="font-size:22px;font-weight:900;color:var(--accent);line-height:1.15;">'+r(t.kcal)+' <span class="muted" style="font-size:var(--fs-sm);font-weight:700;">kcal</span></div></div><div class="muted font-mono" style="font-size:var(--fs-xs);text-align:right;">fatte <strong style="color:var(--text);">'+r(x.done)+'</strong></div></div>'+
       nbar('Proteine',t.p,pc(t.p*4),'var(--accent)')+nbar('Carboidrati',t.c,pc(t.c*4),'var(--cyan)')+nbar('Grassi',t.f,pc(t.f*9),'#e0a85a')+
-      '<div class="row font-mono" style="font-size:var(--fs-sm);"><span>Fibre</span><span>'+r1(t.fi)+' g</span></div>'+
-      (x.legacy?'<div class="coach-alert warn" style="font-size:var(--fs-sm);">'+x.legacy+' pasto/i senza dati: scegli un piatto dal database.</div>':'')+
-      '<div class="muted" style="font-size:var(--fs-xs);">Percentuali sull’energia dei macronutrienti. Include l’olio EVO della quota giornaliera ('+x.evo+' g, 1 cucchiaio ≈ '+EVO_G+' g, o quanto registrato se di più) ed esclude i pasti saltati. Valori indicativi da tabelle nutrizionali: non sostituiscono il parere di un professionista.</div>';
+      '<div class="row font-mono" style="font-size:var(--fs-xs);"><span>Fibre</span><span>'+r1(t.fi)+' g</span></div>'+
+      (x.legacy?'<div class="muted" style="font-size:var(--fs-xs);">'+x.legacy+' pasto/i senza dati database</div>':'')+
+      '<div class="muted" style="font-size:10px;line-height:1.3;margin-top:2px;">Include EVO ('+x.evo+' g). Valori indicativi.</div>';
   };
   window.renderNutriKpi=function(){
     var el=document.getElementById('kpi-nutri');if(!el)return;
