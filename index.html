@@ -763,13 +763,73 @@
         .mob-nav-btn .nav-ico { font-size: 20px; }
         .mob-nav-btn.active { background: color-mix(in srgb, var(--accent) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 42%, transparent); }
         @media (max-width: 859px) { .main { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); } }
-        @media (max-width: 599px) {
-            #plan-week-view .table-scroll { overflow: visible; }
-            #plan-week-view table, #plan-week-view tbody, #plan-week-view tr, #plan-week-view td { display: block; min-width: 0; width: 100%; }
-            #plan-week-view thead { display: none; }
-            #plan-week-view tr { padding: 12px 14px; border-bottom: 1px solid var(--border-subtle); }
-            #plan-week-view td { padding: 4px 0; border: 0; white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
-            #plan-week-view td[data-l]::before { content: attr(data-l); display: block; font-size: var(--fs-xs); font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+        /* Week view is card-based on all breakpoints (table removed) */
+        .week-day-card {
+            padding: 14px 14px 10px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .week-day-card:last-child { border-bottom: 0; }
+        .week-day-card.is-today {
+            background: color-mix(in srgb, var(--accent) 7%, transparent);
+        }
+        .week-day-head {
+            display: flex; align-items: baseline; justify-content: space-between;
+            gap: 10px; margin-bottom: 10px;
+        }
+        .week-day-name {
+            font-weight: 800; font-size: 15px; color: var(--accent);
+            letter-spacing: -0.02em;
+        }
+        .week-day-kcal {
+            font-family: inherit; font-variant-numeric: tabular-nums;
+            font-size: var(--fs-sm); color: var(--muted); font-weight: 600;
+        }
+        .week-meal-row {
+            display: grid;
+            grid-template-columns: 52px 1fr auto;
+            gap: 8px 10px;
+            align-items: start;
+            padding: 7px 0;
+            border-top: 1px solid var(--border-subtle);
+            cursor: pointer;
+            border-radius: 0;
+        }
+        .week-meal-row:active { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+        .week-meal-label {
+            font-size: 11px; font-weight: 800; letter-spacing: 0.04em;
+            text-transform: uppercase; color: var(--cyan); padding-top: 2px;
+        }
+        .week-meal-name {
+            font-size: 13.5px; font-weight: 600; line-height: 1.35;
+            overflow-wrap: anywhere;
+        }
+        .week-meal-name.is-if {
+            font-weight: 500; color: var(--muted); font-style: normal;
+        }
+        .week-meal-kcal {
+            font-family: inherit; font-variant-numeric: tabular-nums;
+            font-size: var(--fs-xs); color: var(--muted); white-space: nowrap;
+            padding-top: 2px; text-align: right; min-width: 52px;
+        }
+        .week-meal-meta {
+            grid-column: 2 / -1;
+            font-size: var(--fs-xs); color: var(--muted);
+            margin-top: -2px;
+        }
+        @media (min-width: 720px) {
+            #week-cards {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .week-day-card {
+                border: 1px solid var(--border-subtle);
+                border-radius: 16px;
+                margin: 6px;
+                border-bottom: 1px solid var(--border-subtle);
+            }
+        }
+        @media (min-width: 1100px) {
+            #week-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         }
         @media (prefers-reduced-motion: reduce) { .tab-section:not(.hidden) { animation: none; } .btn, .mob-nav-btn { transition: none; } }
     
@@ -841,7 +901,7 @@
                     <div>
                         <div class="row-gap" style="gap:4px;align-items:baseline;">
                             <h1 style="font-size:16px;font-weight:800;">Piano Invernale</h1>
-                            <span class="ver-tag font-mono">v4.2.3-photos</span>
+                            <span class="ver-tag font-mono">v4.2.4-week</span>
                         </div>
                         <div class="muted font-mono" style="font-size:var(--fs-xs);">BIO-OS 2090 · AUDIT</div>
                     </div>
@@ -969,19 +1029,7 @@
                     </div>
 
                     <div id="plan-week-view" class="hidden panel" style="padding:0;overflow:hidden;">
-                        <div class="table-scroll">
-                            <table style="min-width:560px;">
-                                <thead>
-                                    <tr>
-                                        <th style="width:76px;">Giorno</th>
-                                        <th>Colazione</th>
-                                        <th>Pranzo</th>
-                                        <th>Cena</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="week-table-body"></tbody>
-                            </table>
-                        </div>
+                        <div id="week-cards"></div>
                     </div>
                 <div class="panel no-print stack">
                         <div class="row">
@@ -1573,7 +1621,7 @@ const PIANO_B_DB=[
 {title:'Carne rossa',dish:'tofu_piastra_amaro',limit:'Risparmia quota rossa'},{title:'Verdura cotta finita',dish:'pb_verdura',limit:'Illimitata'}];
 </script>
     <script>
-        const APP_VERSION = "v4.2.3-photos";
+        const APP_VERSION = "v4.2.4-week";
         const PRO_STORAGE_KEY = "piano_invernale_pro_v1";
         let qsCurrentStep = 1;
 
@@ -2540,14 +2588,44 @@ const PIANO_B_DB=[
                 </div>`;
             }).join('');
 
-            document.getElementById('week-table-body').innerHTML = DAYS.map(d => {
-                const c = getEffectiveMeal(d,'colazione'), p = getEffectiveMeal(d,'pranzo'), ce = getEffectiveMeal(d,'cena');
-                return `<tr>
-                    <td class="font-mono" style="font-weight:800;color:var(--accent);">${d}</td>
-                    <td class="editable-cell" data-l="Colazione" onclick="openSwapModal('${d}','colazione','edit')">${esc(c.text)}${weekMealKcal(c)}${c.swapped?' ✎':''}</td>
-                    <td class="editable-cell" data-l="Pranzo" onclick="openSwapModal('${d}','pranzo','edit')">${esc(p.text)}${weekMealKcal(p)}${p.swapped?' ✎':''}</td>
-                    <td class="editable-cell" data-l="Cena" onclick="openSwapModal('${d}','cena','edit')">${esc(ce.text)}${weekMealKcal(ce)}${ce.swapped?' ✎':''}</td>
-                </tr>`;
+            // Week overview: card per day, compact meal rows, IF shortened
+            function weekMealLabel(eff) {
+                if (!eff) return '—';
+                const isIf = (eff.dish === 'if_finestra') || (eff.text && /Finestra IF|colazione accorpata|Digiuno/i.test(eff.text));
+                if (isIf) return { name: 'IF · nella finestra', isIf: true, kcal: null };
+                const kcal = (!eff.legacy && eff.n && eff.n.kcal) ? Math.round(eff.n.kcal) : null;
+                return { name: eff.text || '—', isIf: false, kcal: kcal, swapped: !!eff.swapped };
+            }
+            function dayKcalTotal(meals) {
+                return meals.reduce((s, e) => s + ((!e.legacy && e.n && e.n.kcal) ? e.n.kcal : 0), 0);
+            }
+            const shortMeal = { colazione: 'Col', pranzo: 'Pranzo', cena: 'Cena' };
+            document.getElementById('week-cards').innerHTML = DAYS.map(d => {
+                const c = getEffectiveMeal(d,'colazione');
+                const p = getEffectiveMeal(d,'pranzo');
+                const ce = getEffectiveMeal(d,'cena');
+                const rows = [
+                    { key: 'colazione', eff: c },
+                    { key: 'pranzo', eff: p },
+                    { key: 'cena', eff: ce }
+                ];
+                const total = Math.round(dayKcalTotal([c, p, ce]));
+                const isToday = d === todayShort();
+                return `<article class="week-day-card${isToday ? ' is-today' : ''}">
+                    <div class="week-day-head">
+                        <div class="week-day-name">${d}${isToday ? ' · oggi' : ''}</div>
+                        <div class="week-day-kcal">${total ? total + ' kcal' : '—'}</div>
+                    </div>
+                    ${rows.map(r => {
+                        const info = weekMealLabel(r.eff);
+                        const kcalTxt = info.kcal != null ? info.kcal + ' kcal' : (info.isIf ? '—' : '');
+                        return `<div class="week-meal-row" onclick="openSwapModal('${d}','${r.key}','edit')" role="button" tabindex="0">
+                            <div class="week-meal-label">${shortMeal[r.key]}</div>
+                            <div class="week-meal-name${info.isIf ? ' is-if' : ''}">${esc(info.name)}${info.swapped ? ' ·' : ''}</div>
+                            <div class="week-meal-kcal">${kcalTxt}</div>
+                        </div>`;
+                    }).join('')}
+                </article>`;
             }).join('');
         }
 
