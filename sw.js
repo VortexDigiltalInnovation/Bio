@@ -1,4 +1,4 @@
-/* Bio PWA Service Worker — v4.2.9-photo-meals
+/* Bio PWA Service Worker — v4.2.10-photo-fix
  * - HTML / navigations: network-first → cache fallback (shell)
  * - Static assets: cache-first
  * - Update UX: postMessage BIO_SW_UPDATE / BIO_SW_ACTIVATED
@@ -7,8 +7,9 @@
  * - Bottom nav always visible on mobile
  * - Multi-style UI skins (cyber / botanical / frost / terracotta)
  * - Photographic meal cards with ingredient thumbs
+ * - Corrected duplicate seed photos (rev 2)
  */
-const CACHE_NAME = 'bio-pwa-v4.2.9-photo-meals';
+const CACHE_NAME = 'bio-pwa-v4.2.10-photo-fix';
 const PRECACHE = [
   './',
   './index.html',

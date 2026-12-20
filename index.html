@@ -1051,7 +1051,7 @@
                     <div>
                         <div class="row-gap" style="gap:4px;align-items:baseline;">
                             <h1 style="font-size:16px;font-weight:800;">Piano Invernale</h1>
-                            <span class="ver-tag font-mono">v4.2.9-photo-meals</span>
+                            <span class="ver-tag font-mono">v4.2.10-photo-fix</span>
                         </div>
                         <div class="muted font-mono" style="font-size:var(--fs-xs);">BIO-OS 2090 · AUDIT</div>
                     </div>
@@ -1779,7 +1779,7 @@ const PIANO_B_DB=[
 {title:'Carne rossa',dish:'tofu_piastra_amaro',limit:'Risparmia quota rossa'},{title:'Verdura cotta finita',dish:'pb_verdura',limit:'Illimitata'}];
 </script>
     <script>
-        const APP_VERSION = "v4.2.9-photo-meals";
+        const APP_VERSION = "v4.2.10-photo-fix";
         const PRO_STORAGE_KEY = "piano_invernale_pro_v1";
         let qsCurrentStep = 1;
 
@@ -1806,6 +1806,9 @@ const PIANO_B_DB=[
           'merluzzo','nasello','sgombro','alici','sarde','tonno_nat',
           'pollo','tacchino','bresaola','manzo'
         ];
+        // Bump when shipped photos are corrected; forces overwrite of listed ids in IndexedDB
+        const SEED_PHOTOS_REV = 2;
+        const SEED_PHOTOS_FORCE = ['finocchi','orzo','noci','yogurt_soia','sarde','zucca'];
         let photoDbPromise = null;
         const photoUrlCache = new Map(); // id -> objectURL
         const photoIdSet = new Set();   // ids known to have a photo
@@ -1912,21 +1915,34 @@ const PIANO_B_DB=[
 
         /** One-time (or catch-up) seed of base ingredient photos shipped in ./photos/ */
         async function seedBasePhotos() {
+            let force = [];
+            try {
+                const rev = Number(localStorage.getItem('bio_seed_photos_rev') || 0);
+                if (rev < SEED_PHOTOS_REV) force = SEED_PHOTOS_FORCE.slice();
+            } catch (_) { force = SEED_PHOTOS_FORCE.slice(); }
             const missing = SEED_PHOTOS.filter(id => !photoIdSet.has(id));
-            if (!missing.length) return 0;
+            const todo = Array.from(new Set(missing.concat(force)));
+            if (!todo.length) return 0;
             let ok = 0;
-            for (const id of missing) {
+            for (const id of todo) {
                 try {
-                    const res = await fetch('./photos/' + id + '.jpg');
+                    // bust SW cache when forcing corrected assets
+                    const res = await fetch('./photos/' + id + '.jpg', { cache: force.indexOf(id) >= 0 ? 'reload' : 'default' });
                     if (!res.ok) continue;
                     const blob = await res.blob();
                     if (!blob || blob.size < 1000) continue;
-                    await putPhoto(id, blob, { seeded: true });
+                    // clear old object URL so UI picks up the new blob
+                    if (photoUrlCache.has(id)) {
+                        try { URL.revokeObjectURL(photoUrlCache.get(id)); } catch (_) {}
+                        photoUrlCache.delete(id);
+                    }
+                    await putPhoto(id, blob, { seeded: true, rev: SEED_PHOTOS_REV });
                     ok++;
                 } catch (e) {
                     console.warn('seed photo', id, e);
                 }
             }
+            try { localStorage.setItem('bio_seed_photos_rev', String(SEED_PHOTOS_REV)); } catch (_) {}
             return ok;
         }
 
