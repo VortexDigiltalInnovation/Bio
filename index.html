@@ -815,7 +815,7 @@
                     <div>
                         <div class="row-gap" style="gap:4px;align-items:baseline;">
                             <h1 style="font-size:16px;font-weight:800;">Piano Invernale</h1>
-                            <span class="ver-tag font-mono">v4.1.2</span>
+                            <span class="ver-tag font-mono">v4.1.5-hub</span>
                         </div>
                         <div class="muted font-mono" style="font-size:var(--fs-xs);">BIO-OS 2090 · AUDIT</div>
                     </div>
@@ -1526,7 +1526,7 @@ const PIANO_B_DB=[
 {title:'Carne rossa',dish:'tofu_piastra_amaro',limit:'Risparmia quota rossa'},{title:'Verdura cotta finita',dish:'pb_verdura',limit:'Illimitata'}];
 </script>
     <script>
-        const APP_VERSION = "v4.1.2";
+        const APP_VERSION = "v4.1.5-hub";
         const PRO_STORAGE_KEY = "piano_invernale_pro_v1";
         let qsCurrentStep = 1;
 
@@ -3195,43 +3195,97 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
   window.renderPlan=function(){_rp.apply(this,arguments);renderGrocery();};
 })();
 </script>
-<script>/* Super AI Hub — ponte con Jarvis (v1): riepilogo in sola lettura e azioni che aprono solo schermate */
+<script>/* Super AI Hub — ponte con Jarvis (v2): riepilogo in sola lettura e azioni che aprono solo schermate */
 (function(){
 (function () {
   "use strict";
-  var NS = "hub:";
+  if (window.HubBridge && window.HubBridge.v >= 2) return;
+  var NS = "hub:", MAX_SNAP = 8000, HEARTBEAT = 60000, DEBOUNCE = 2000, RETRIES = 8, RETRY_MS = 500;
+  var has = Object.prototype.hasOwnProperty;
+  function clean(v, d) {
+    d = d || 0;
+    var t = typeof v;
+    if (v == null) return null;
+    if (t === "string") return v.slice(0, 200);
+    if (t === "boolean") return v;
+    if (t === "number") return isFinite(v) ? v : null;
+    if (d >= 2) return null;
+    if (Array.isArray(v)) return v.slice(0, 20).map(function (x) { return clean(x, d + 1); });
+    if (t === "object") {
+      var o = {};
+      Object.keys(v).slice(0, 20).forEach(function (k) {
+        if (k === "__proto__" || k === "constructor" || k === "prototype") return;
+        o[k.slice(0, 40)] = clean(v[k], d + 1);
+      });
+      return o;
+    }
+    return null;
+  }
+  function put(key, obj) { try { localStorage.setItem(NS + HB.app + ":" + key, JSON.stringify(obj)); } catch (e) {} }
   var HB = (window.HubBridge = {
-    app: null, handlers: {}, snap: null,
+    v: 2, app: null, appVersion: null, handlers: {}, snap: null, _last: "", _lastT: 0, _timer: 0, _hooked: false,
     register: function (app, opts) {
       opts = opts || {};
-      HB.app = app; HB.handlers = opts.actions || {}; HB.snap = opts.snapshot || null;
-      HB.publish();
-      document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") HB.publish(); });
-      window.addEventListener("pagehide", HB.publish);
-      setInterval(HB.publish, 30000);
+      HB.app = app; HB.appVersion = opts.version || null;
+      HB.handlers = opts.actions || {}; HB.snap = opts.snapshot || null;
+      put("manifest", { v: 2, t: Date.now(), app: app, appVersion: HB.appVersion, actions: Object.keys(HB.handlers) });
+      HB.publish(true);
+      HB.hook();
+      document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") HB.publish(true); });
+      window.addEventListener("pagehide", function () { HB.publish(true); });
+      setInterval(function () { HB.publish(false); }, 15000);
       HB.runFromURL();
     },
-    publish: function () {
+    publish: function (force) {
       try {
         if (!HB.app || typeof HB.snap !== "function") return;
-        localStorage.setItem(NS + HB.app + ":snapshot", JSON.stringify({ t: Date.now(), data: HB.snap() }));
+        var data = HB.snap(), s = JSON.stringify(data), now = Date.now();
+        if (s.length > MAX_SNAP) { console.warn("[hub-bridge] riepilogo troppo grande (" + s.length + " B): non pubblicato"); return; }
+        if (!force && s === HB._last && now - HB._lastT < HEARTBEAT) return;
+        HB._last = s; HB._lastT = now;
+        put("snapshot", { v: 2, t: now, app: HB.app, appVersion: HB.appVersion, data: data });
       } catch (e) {}
+    },
+    touch: function () { clearTimeout(HB._timer); HB._timer = setTimeout(function () { HB.publish(false); }, DEBOUNCE); },
+    hook: function () {
+      if (HB._hooked) return; HB._hooked = true;
+      try {
+        var P = Storage.prototype, setI = P.setItem, remI = P.removeItem;
+        P.setItem = function (k) { var r = setI.apply(this, arguments); if (this === window.localStorage && String(k).indexOf(NS) !== 0) HB.touch(); return r; };
+        P.removeItem = function (k) { var r = remI.apply(this, arguments); if (this === window.localStorage && String(k).indexOf(NS) !== 0) HB.touch(); return r; };
+      } catch (e) {}
+    },
+    report: function (a, p, ok, err) {
+      put("last_action", { t: Date.now(), action: a, params: p, ok: !!ok, error: err || null });
+      try { window.dispatchEvent(new CustomEvent("hub:action", { detail: { action: a, params: p, ok: !!ok, error: err || null } })); } catch (e) {}
+      if (!ok) console.warn("[hub-bridge]", a, err);
+    },
+    dispatch: function (a, p, done) {
+      var n = 0, fin = function () { if (typeof done === "function") { try { done(); } catch (e) {} } };
+      (function attempt() {
+        var h = has.call(HB.handlers, a) ? HB.handlers[a] : null;
+        if (typeof h !== "function") { HB.report(a, p, false, "azione sconosciuta"); return fin(); }
+        var res;
+        try { res = h(p); }
+        catch (e) { if (++n < RETRIES) return setTimeout(attempt, RETRY_MS); HB.report(a, p, false, String((e && e.message) || e)); return fin(); }
+        if (res === false) { if (++n < RETRIES) return setTimeout(attempt, RETRY_MS); HB.report(a, p, false, "app non pronta"); return fin(); }
+        HB.report(a, p, true); fin();
+      })();
     },
     runFromURL: function () {
       var q = new URLSearchParams(location.search), a = q.get("hub_action");
       if (!a) return;
-      var p = {};
-      try { p = JSON.parse(q.get("hub_params") || "{}"); } catch (e) {}
-      try {
-        var u = new URL(location.href);
-        u.searchParams.delete("hub_action"); u.searchParams.delete("hub_params");
-        history.replaceState(null, "", u.pathname + u.search + u.hash);
-      } catch (e) {}
-      var run = function () {
-        var h = HB.handlers[a];
-        if (typeof h === "function") { try { h(p); } catch (e) { console.warn("[hub-bridge]", e); } }
-        else console.warn("[hub-bridge] azione sconosciuta:", a);
+      var raw = q.get("hub_params") || "{}", p = {};
+      if (raw.length <= 2000) { try { p = clean(JSON.parse(raw)) || {}; } catch (e) {} }
+      // i parametri si tolgono dall'URL solo a azione conclusa: se l'app si ricarica prima (es. il service worker prende il controllo), l'azione riparte
+      var strip = function () {
+        try {
+          var u = new URL(location.href);
+          u.searchParams.delete("hub_action"); u.searchParams.delete("hub_params");
+          history.replaceState(null, "", u.pathname + u.search + u.hash);
+        } catch (e) {}
       };
+      var run = function () { HB.dispatch(a, p, strip); };
       if (document.readyState === "complete") setTimeout(run, 300);
       else window.addEventListener("load", function () { setTimeout(run, 300); });
     }
@@ -3240,6 +3294,7 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
 
   function J(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
   HubBridge.register("bio",{
+    version:(typeof APP_VERSION!=="undefined"?APP_VERSION:null),
     snapshot:function(){
       var s=J("piano_invernale_v2",{}),cm=s.completedMeals||{},oggi=["Dom","Lun","Mar","Mer","Gio","Ven","Sab"][new Date().getDay()],tot=0,hoy=0,k;
       for(k in cm){if(cm[k]){tot++;if(k.indexOf(oggi+"-")===0)hoy++;}}
@@ -3248,8 +3303,13 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
     },
     actions:{
       log_checkin:function(){switchTab("kpi");},
-      open_plan:function(){switchTab("settimana");},
-      open_grocery:function(){switchTab("spesa");}
+      open_plan:function(p){
+        switchTab("settimana");
+        var d=p&&typeof p.day==="string"?p.day:"";
+        if(d&&DAYS.indexOf(d)>=0){if(typeof selectDay!=="function")return false;selectDay(d);}
+      },
+      open_grocery:function(){switchTab("spesa");},
+      open_rules:function(){switchTab("regole");}
     }
   });
 })();
