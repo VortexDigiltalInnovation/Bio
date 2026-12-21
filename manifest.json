@@ -15,8 +15,8 @@
     "browser"
   ],
   "orientation": "portrait-primary",
-  "background_color": "#0b191c",
-  "theme_color": "#0b191c",
+  "background_color": "#f1e4c3",
+  "theme_color": "#f1e4c3",
   "categories": [
     "health",
     "food",

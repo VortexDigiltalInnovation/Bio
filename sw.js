@@ -1,4 +1,4 @@
-/* Bio PWA Service Worker — v4.2.10-photo-fix
+/* Bio PWA Service Worker — v4.3.0-ukiyo
  * - HTML / navigations: network-first → cache fallback (shell)
  * - Static assets: cache-first
  * - Update UX: postMessage BIO_SW_UPDATE / BIO_SW_ACTIVATED
@@ -8,8 +8,9 @@
  * - Multi-style UI skins (cyber / botanical / frost / terracotta)
  * - Photographic meal cards with ingredient thumbs
  * - Corrected duplicate seed photos (rev 2)
+ * - Skin Ukiyo-e (default)
  */
-const CACHE_NAME = 'bio-pwa-v4.2.10-photo-fix';
+const CACHE_NAME = 'bio-pwa-v4.3.0-ukiyo';
 const PRECACHE = [
   './',
   './index.html',

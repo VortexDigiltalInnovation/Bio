@@ -1021,6 +1021,74 @@
                 width: 48px; height: 48px;
             }
         }
+
+/* === v4.3.0: STILE UKIYO-E (carta washi, cornici doppie, onde e nuvole) === */
+html[data-style="ukiyo"]:not(.dark){--bg:#f1e4c3;--bg-elev:#f7edd3;--panel:#f6ebd0;--panel-strong:#f6ebd0;--border:rgba(63,60,52,.5);--border-strong:#3f3c34;--border-subtle:rgba(63,60,52,.2);--text:#2c2b27;--muted:#6b6354;--accent:#c4503c;--accent-2:#3f7f86;--cyan:#2f4f66;--amber:#a8691a;--rose:#b8402f;--ink:#3f3c34;--sky1:#86a9bd;--sky2:#f1e4c3;--band:#e8b9a8;--grid:transparent;--glow:none;--glow-strong:none;--frame:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cpath d='M4.5 1H25.5A3.5 3.5 0 0 0 29 4.5V25.5A3.5 3.5 0 0 0 25.5 29H4.5A3.5 3.5 0 0 0 1 25.5V4.5A3.5 3.5 0 0 0 4.5 1Z' fill='%23f6ebd0' stroke='%233f3c34' stroke-width='1.4'/%3E%3Cpath d='M5.5 4H24.5A2.5 2.5 0 0 0 26 5.5V24.5A2.5 2.5 0 0 0 24.5 26H5.5A2.5 2.5 0 0 0 4 24.5V5.5A2.5 2.5 0 0 0 5.5 4Z' fill='none' stroke='%233f3c34' stroke-opacity='.55' stroke-width='.9'/%3E%3C/svg%3E")}
+html[data-style="ukiyo"].dark{--bg:#1b2430;--bg-elev:#2a2e36;--panel:#2b2e35;--panel-strong:#2b2e35;--border:rgba(214,196,150,.5);--border-strong:#d6c496;--border-subtle:rgba(214,196,150,.2);--text:#f0e6cf;--muted:#b3a78b;--accent:#ee7a64;--accent-2:#6fb0b4;--cyan:#9fc3d6;--amber:#e3ad55;--rose:#ee8a78;--ink:#d6c496;--sky1:#1f3447;--sky2:#242a35;--band:#4a3236;--grid:transparent;--glow:none;--glow-strong:none;--frame:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cpath d='M4.5 1H25.5A3.5 3.5 0 0 0 29 4.5V25.5A3.5 3.5 0 0 0 25.5 29H4.5A3.5 3.5 0 0 0 1 25.5V4.5A3.5 3.5 0 0 0 4.5 1Z' fill='%232b2e35' stroke='%23d6c496' stroke-width='1.4'/%3E%3Cpath d='M5.5 4H24.5A2.5 2.5 0 0 0 26 5.5V24.5A2.5 2.5 0 0 0 24.5 26H5.5A2.5 2.5 0 0 0 4 24.5V5.5A2.5 2.5 0 0 0 5.5 4Z' fill='none' stroke='%23d6c496' stroke-opacity='.55' stroke-width='.9'/%3E%3C/svg%3E")}
+html[data-style="ukiyo"]{--frame-gold:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cpath d='M4.5 1H25.5A3.5 3.5 0 0 0 29 4.5V25.5A3.5 3.5 0 0 0 25.5 29H4.5A3.5 3.5 0 0 0 1 25.5V4.5A3.5 3.5 0 0 0 4.5 1Z' fill='%23f2b84f' stroke='%23b9561c' stroke-width='1.4'/%3E%3Cpath d='M5.5 4H24.5A2.5 2.5 0 0 0 26 5.5V24.5A2.5 2.5 0 0 0 24.5 26H5.5A2.5 2.5 0 0 0 4 24.5V5.5A2.5 2.5 0 0 0 5.5 4Z' fill='none' stroke='%23b9561c' stroke-opacity='.55' stroke-width='.9'/%3E%3C/svg%3E");background-image:none}
+html[data-style="ukiyo"] body{background:none}
+html[data-style="ukiyo"] body::before{z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .32 0 0 0 0 .2 0 0 0 .45 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E"),linear-gradient(180deg,var(--sky1) 0,color-mix(in srgb,var(--sky1) 45%,var(--sky2)) 13%,var(--sky2) 34%,var(--sky2) 52%,var(--band) 66%,var(--sky2) 84%)}
+html[data-style="ukiyo"] .topbar-mobile{background-color:var(--panel-strong);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24' width='24' height='24'%3E%3Cg fill='%23f4a6b4' stroke='%23b4566a' stroke-width='1'%3E%3Cellipse cx='0' cy='-5.5' rx='3.8' ry='5.2' transform='rotate(0)'/%3E%3Cellipse cx='0' cy='-5.5' rx='3.8' ry='5.2' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-5.5' rx='3.8' ry='5.2' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-5.5' rx='3.8' ry='5.2' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-5.5' rx='3.8' ry='5.2' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='2' fill='%23f2c14e' stroke='%23b4566a' stroke-width='.6'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 40' width='96' height='40' fill='%23f6ebd0' stroke='%234a483f' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 30c-5-1-5-9 2-9 0-7 11-9 14-2 4-6 14-4 14 3 6-3 11 3 7 8z'/%3E%3Cpath d='M52 24c0-5 6-6 9-2 3-4 10-1 8 4 5-1 7 5 2 6H50c-4-1-4-7 2-8z'/%3E%3Cpath d='M30 36c8 2 20 2 28 0M72 32c6 0 12 1 18-1' fill='none'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 40' width='96' height='40' fill='%23f6ebd0' stroke='%234a483f' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 30c-5-1-5-9 2-9 0-7 11-9 14-2 4-6 14-4 14 3 6-3 11 3 7 8z'/%3E%3Cpath d='M52 24c0-5 6-6 9-2 3-4 10-1 8 4 5-1 7 5 2 6H50c-4-1-4-7 2-8z'/%3E%3Cpath d='M30 36c8 2 20 2 28 0M72 32c6 0 12 1 18-1' fill='none'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24' width='24' height='24'%3E%3Cg fill='%238fb2dc' stroke='%234f74a6' stroke-width='1'%3E%3Cellipse cx='0' cy='-5.5' rx='3.8' ry='5.2' transform='rotate(0)'/%3E%3Cellipse cx='0' cy='-5.5' rx='3.8' ry='5.2' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-5.5' rx='3.8' ry='5.2' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-5.5' rx='3.8' ry='5.2' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-5.5' rx='3.8' ry='5.2' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='2' fill='%23f2c14e' stroke='%234f74a6' stroke-width='.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:22px,84px,64px,22px;background-position:3% 18%,100% 0,46% 108%,80% 88%;border-bottom:3px double var(--ink);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+html[data-style="ukiyo"] .logo-orb{border-radius:50%;background:var(--panel-strong);border:2px solid var(--ink);box-shadow:0 0 0 2px var(--panel-strong),0 0 0 3px var(--ink)}
+html[data-style="ukiyo"] #theme-btn-m{width:60px;font-size:0;background:none;border:0;box-shadow:none;position:relative;color:transparent}
+html[data-style="ukiyo"] #theme-btn-m::before{content:"";position:absolute;left:2px;right:2px;top:6px;bottom:6px;border-radius:999px;background:var(--bg-elev);border:1.5px solid var(--ink);box-shadow:inset 0 2px 4px rgba(0,0,0,.18)}
+html[data-style="ukiyo"] #theme-btn-m::after{content:"";position:absolute;top:9px;left:5px;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ink);background:var(--panel-strong) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z' fill='%23e8b44c' stroke='%233f3c34' stroke-width='1.6'/%3E%3C/svg%3E") center/16px no-repeat;transition:left .2s}
+html[data-style="ukiyo"].dark #theme-btn-m::after{left:29px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='4.5' fill='%23e8b44c' stroke='%23d6c496' stroke-width='1.6'/%3E%3C/svg%3E")}
+html[data-style="ukiyo"] #style-btn-m{border-radius:10px}
+html[data-style="ukiyo"] .panel{position:relative;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border:8px solid transparent;border-image:var(--frame) 10 fill/8px;border-radius:0;padding:4px 6px !important;filter:drop-shadow(0 3px 0 rgba(60,40,10,.10))}
+html[data-style="ukiyo"] .bento-hero{background:none;grid-template-columns:1fr}
+html[data-style="ukiyo"] .bento-ring-wrap{width:auto;height:auto;margin:0;display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:center;filter:none}
+html[data-style="ukiyo"] .bento-ring-wrap>svg{width:56px;height:56px}
+html[data-style="ukiyo"] .bento-ring-wrap>div{position:static !important;inset:auto;display:flex !important;flex-direction:row !important;flex-wrap:wrap;align-items:baseline !important;justify-content:flex-start !important;text-align:left !important;gap:0 8px}
+html[data-style="ukiyo"] #home-pct{font-size:24px !important;color:var(--text) !important}
+html[data-style="ukiyo"] .bento-ring-wrap>div span:first-of-type{font-size:22px;font-weight:800;color:var(--text)}
+html[data-style="ukiyo"] .bento-ring-wrap>div span:last-of-type{flex-basis:100%;font-size:16px}
+html[data-style="ukiyo"] .bento-pill{background:#d3e4cc;border:1px solid #7aa267;color:#3f6a3a;border-radius:999px}
+html[data-style="ukiyo"] .progress-track,html[data-style="ukiyo"] .nbar{background:#ddd0b0;border:0;height:8px}
+html[data-style="ukiyo"].dark .progress-track,html[data-style="ukiyo"].dark .nbar{background:#454a52}
+html[data-style="ukiyo"] .progress-fill{background:var(--accent-2);box-shadow:none}
+html[data-style="ukiyo"] .btn{background:#ecdcb4;color:var(--text);border:1px solid var(--ink);border-radius:9px;box-shadow:0 1px 0 rgba(0,0,0,.12);backdrop-filter:none}
+html[data-style="ukiyo"].dark .btn{background:#3a3d45}
+html[data-style="ukiyo"] .btn-accent,html[data-style="ukiyo"] .pill-btn.active{background:linear-gradient(#f0bd5e,#e3a13d);color:#3a2a10;border:1.5px solid #b9561c}
+html[data-style="ukiyo"] .btn-danger{background:#f3c9c0;color:#8a2f26;border-color:#c0604f}
+html[data-style="ukiyo"] .icon-btn{border-radius:10px}
+html[data-style="ukiyo"] .input{background:#fbf4e0;border:1px solid #cbbd98;border-radius:9px;color:var(--text)}
+html[data-style="ukiyo"].dark .input{background:#23262c;border-color:#5a5a52}
+html[data-style="ukiyo"] .badge{background:#efe0b8;border:1px solid #cdb77f;color:#5a4b2e;border-radius:999px}
+html[data-style="ukiyo"].dark .badge{background:#3a3d45;border-color:#6d6a58;color:#e6dcc0}
+html[data-style="ukiyo"] .badge-legumi{background:#d3e4cc;border-color:#7aa267;color:#3f6a3a}
+html[data-style="ukiyo"] .badge-pesce{background:#cfe0e8;border-color:#6f95a8;color:#2f5f78}
+html[data-style="ukiyo"] .badge-bianca{background:#f2deb0;border-color:#c9a04a;color:#7a5412}
+html[data-style="ukiyo"] .badge-rossa{background:#f3c9c0;border-color:#c0604f;color:#8a2f26}
+html[data-style="ukiyo"] .day-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;overflow:visible;margin:0;padding:2px 0 4px}
+html[data-style="ukiyo"] .day-chip{min-height:44px;padding:0;border:7px solid transparent;border-image:var(--frame) 10 fill/7px;border-radius:0;background:transparent;box-shadow:none;color:var(--text);font-weight:600;text-align:center}
+html[data-style="ukiyo"] .day-chip.active{border-image:var(--frame-gold) 10 fill/7px;color:#3a2a10;font-weight:800}
+html[data-style="ukiyo"] .check-box{border-radius:7px;border:1.5px solid var(--ink);background:var(--bg-elev);box-shadow:none;color:var(--accent-2)}
+html[data-style="ukiyo"] .check-box.done{background:#d3e4cc;color:#3f6a3a}
+html[data-style="ukiyo"] .meal-photos{display:none}
+.mc-art,.evo-art{display:none}
+html[data-style="ukiyo"] .mc-art{display:block;position:absolute;right:50px;top:-18px;width:100px;height:70px;z-index:2;pointer-events:none;filter:drop-shadow(0 2px 0 rgba(0,0,0,.14))}
+html[data-style="ukiyo"] .meal-card[data-art] .meal-title,html[data-style="ukiyo"] .meal-card[data-art] .row-gap{padding-right:96px}
+html[data-style="ukiyo"] .meal-card::after{content:"";position:absolute;right:4px;bottom:3px;width:58px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cg stroke='%233f7f86' stroke-width='1.2'%3E%3Ccircle cx='10' cy='10' r='10' fill='%23cfe1df'/%3E%3Ccircle cx='10' cy='10' r='7' fill='%23f6ebd0'/%3E%3Ccircle cx='10' cy='10' r='4' fill='%23cfe1df'/%3E%3Ccircle cx='30' cy='10' r='10' fill='%23cfe1df'/%3E%3Ccircle cx='30' cy='10' r='7' fill='%23f6ebd0'/%3E%3Ccircle cx='30' cy='10' r='4' fill='%23cfe1df'/%3E%3Ccircle cx='0' cy='20' r='10' fill='%23cfe1df'/%3E%3Ccircle cx='0' cy='20' r='7' fill='%23f6ebd0'/%3E%3Ccircle cx='0' cy='20' r='4' fill='%23cfe1df'/%3E%3Ccircle cx='20' cy='20' r='10' fill='%23cfe1df'/%3E%3Ccircle cx='20' cy='20' r='7' fill='%23f6ebd0'/%3E%3Ccircle cx='20' cy='20' r='4' fill='%23cfe1df'/%3E%3Ccircle cx='40' cy='20' r='10' fill='%23cfe1df'/%3E%3Ccircle cx='40' cy='20' r='7' fill='%23f6ebd0'/%3E%3Ccircle cx='40' cy='20' r='4' fill='%23cfe1df'/%3E%3C/g%3E%3C/svg%3E");opacity:.5;-webkit-mask:linear-gradient(135deg,transparent 35%,#000);mask:linear-gradient(135deg,transparent 35%,#000);pointer-events:none}
+html[data-style="ukiyo"] #if-control-box{border:8px solid transparent !important;border-image:var(--frame) 10 fill/8px !important;background:none !important;border-radius:0 !important;padding:2px 6px !important;position:relative;overflow:hidden}
+html[data-style="ukiyo"] #if-control-box::before{content:"";position:absolute;top:0;right:0;width:118px;height:40px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cg stroke='%233f7f86' stroke-width='1.2'%3E%3Ccircle cx='10' cy='10' r='10' fill='%23cfe1df'/%3E%3Ccircle cx='10' cy='10' r='7' fill='%23f6ebd0'/%3E%3Ccircle cx='10' cy='10' r='4' fill='%23cfe1df'/%3E%3Ccircle cx='30' cy='10' r='10' fill='%23cfe1df'/%3E%3Ccircle cx='30' cy='10' r='7' fill='%23f6ebd0'/%3E%3Ccircle cx='30' cy='10' r='4' fill='%23cfe1df'/%3E%3Ccircle cx='0' cy='20' r='10' fill='%23cfe1df'/%3E%3Ccircle cx='0' cy='20' r='7' fill='%23f6ebd0'/%3E%3Ccircle cx='0' cy='20' r='4' fill='%23cfe1df'/%3E%3Ccircle cx='20' cy='20' r='10' fill='%23cfe1df'/%3E%3Ccircle cx='20' cy='20' r='7' fill='%23f6ebd0'/%3E%3Ccircle cx='20' cy='20' r='4' fill='%23cfe1df'/%3E%3Ccircle cx='40' cy='20' r='10' fill='%23cfe1df'/%3E%3Ccircle cx='40' cy='20' r='7' fill='%23f6ebd0'/%3E%3Ccircle cx='40' cy='20' r='4' fill='%23cfe1df'/%3E%3C/g%3E%3C/svg%3E");border-bottom-left-radius:44px;opacity:.9;pointer-events:none}
+html[data-style="ukiyo"] #if-control-box::after{content:"";position:absolute;right:0;top:50px;width:54px;height:20px;border-radius:12px 0 0 12px;background:repeating-linear-gradient(0deg,#df8878 0 3px,#f1b5a4 3px 6px);pointer-events:none}
+html[data-style="ukiyo"] #if-live-timer{color:var(--accent);font-size:clamp(17px,5vw,21px)}
+html[data-style="ukiyo"] #if-start,html[data-style="ukiyo"] #if-end{border:1.5px solid var(--ink);border-radius:8px;color:#2c2b27;font-weight:700}
+html[data-style="ukiyo"] #if-start{background:#e9a493}
+html[data-style="ukiyo"] #if-end{background:#86b3b4}
+html[data-style="ukiyo"] .section-label,html[data-style="ukiyo"] .week-meal-label,html[data-style="ukiyo"] .week-day-name{color:var(--cyan)}
+.ukiyo-pair{display:contents}
+html[data-style="ukiyo"] .ukiyo-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:stretch}
+html[data-style="ukiyo"] .evo-art{display:block;position:absolute;right:4px;top:-4px;width:34px;height:48px;pointer-events:none}
+html[data-style="ukiyo"] #day-nutri{min-width:0}
+html[data-style="ukiyo"] .modal{background:rgba(30,24,14,.6);backdrop-filter:none}
+html[data-style="ukiyo"] .bottom-nav{width:min(calc(100% - 20px),560px);padding:6px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--panel-strong);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:inset 0 0 0 4px var(--panel-strong),inset 0 0 0 5px color-mix(in srgb,var(--ink) 45%,transparent),0 4px 0 rgba(60,40,10,.12)}
+html[data-style="ukiyo"] .mob-nav-btn,html[data-style="ukiyo"] .mob-nav-btn.active{background:transparent;box-shadow:none;border-radius:14px;gap:2px;color:var(--muted)}
+html[data-style="ukiyo"] .mob-nav-btn.active{color:var(--accent)}
+html[data-style="ukiyo"] .mob-nav-btn svg{width:24px;height:24px}
+html[data-style="ukiyo"] #toast{border-radius:10px}
+@media (max-width:380px){html[data-style="ukiyo"] .mc-art{width:80px;height:56px;right:44px}html[data-style="ukiyo"] .meal-card[data-art] .meal-title,html[data-style="ukiyo"] .meal-card[data-art] .row-gap{padding-right:76px}}
     </style>
     <link rel="icon" type="image/png" sizes="64x64" href="./favicon-64.png">
 </head>
@@ -1051,7 +1119,7 @@
                     <div>
                         <div class="row-gap" style="gap:4px;align-items:baseline;">
                             <h1 style="font-size:16px;font-weight:800;">Piano Invernale</h1>
-                            <span class="ver-tag font-mono">v4.2.10-photo-fix</span>
+                            <span class="ver-tag font-mono">v4.3.0-ukiyo</span>
                         </div>
                         <div class="muted font-mono" style="font-size:var(--fs-xs);">BIO-OS 2090 · AUDIT</div>
                     </div>
@@ -1181,16 +1249,12 @@
                 <div id="plan-day-view" class="stack">
                         <div id="day-selector" class="day-strip"></div>
                         <div id="day-meals-container" class="stack"></div>
+                    <div class="ukiyo-pair">
                     <div id="day-nutri" class="panel stack"></div>
-                    </div>
-
-                    <div id="plan-week-view" class="hidden panel" style="padding:0;overflow:hidden;">
-                        <div id="week-cards"></div>
-                    </div>
-                <div class="panel no-print stack" style="gap:8px;">
+                    <div class="panel no-print stack" style="gap:8px;"><svg class="evo-art" viewBox="0 0 50 70" aria-hidden="true"><rect x="20" y="2" width="10" height="7" rx="2" fill="#8a5a3c" stroke="#4a3426" stroke-width="1.8"/><path d="M19 9h12v4l-2 2v6c10 4 14 12 14 22v14c0 4-3 6-7 6H14c-4 0-7-2-7-6V43c0-10 4-18 14-22v-6l-2-2z" fill="#d9c35c" stroke="#4a483f" stroke-width="2"/><rect x="16" y="32" width="18" height="16" fill="#f6ebd0" stroke="#4a483f" stroke-width="1.5"/><path d="M25 35c3 2 3 7 0 9-3-2-3-7 0-9z" fill="#7a9a4a"/></svg>
                         <div class="row" style="align-items:center;">
                             <div style="min-width:0;">
-                                <div class="font-mono" style="font-size:var(--fs-sm);font-weight:800;color:var(--accent);">EVO · <span id="evo-day-lbl">Lun</span></div>
+                                <div class="font-mono" style="font-size:var(--fs-sm);font-weight:800;color:var(--accent);">Olio EVO · <span id="evo-day-lbl">Lun</span></div>
                                 <div id="evo-sub" class="muted" style="font-size:var(--fs-xs);">Tetto: 2 cucchiai</div>
                             </div>
                             <div class="row-gap" style="gap:6px;">
@@ -1205,6 +1269,12 @@
                             <span id="goal-summary" class="muted font-mono" style="font-size:10px;"></span>
                             <button type="button" class="btn font-mono" style="padding:5px 10px;" onclick="openActions()">Azioni</button>
                         </div>
+                    </div>
+                    </div>
+                    </div>
+
+                    <div id="plan-week-view" class="hidden panel" style="padding:0;overflow:hidden;">
+                        <div id="week-cards"></div>
                     </div>
 
                     </section>
@@ -1779,7 +1849,7 @@ const PIANO_B_DB=[
 {title:'Carne rossa',dish:'tofu_piastra_amaro',limit:'Risparmia quota rossa'},{title:'Verdura cotta finita',dish:'pb_verdura',limit:'Illimitata'}];
 </script>
     <script>
-        const APP_VERSION = "v4.2.10-photo-fix";
+        const APP_VERSION = "v4.3.0-ukiyo";
         const PRO_STORAGE_KEY = "piano_invernale_pro_v1";
         let qsCurrentStep = 1;
 
@@ -2365,14 +2435,19 @@ const PIANO_B_DB=[
         /* === STATO & MIGRAZIONE === */
         const STORAGE_KEY = 'piano_invernale_v2';
         function todayShort() { return ['Dom','Lun','Mar','Mer','Gio','Ven','Sab'][new Date().getDay()]; }
+        const UKI_ART = {"legumi": "<svg class=\"mc-art\" viewBox=\"0 0 100 70\" aria-hidden=\"true\"><path d='M8 36h84c0 20-16 30-42 30S8 56 8 36z' fill='#9c6a45' stroke='#4a3426' stroke-width='2'/><ellipse cx='50' cy='36' rx='42' ry='9' fill='#d9b98a' stroke='#4a3426' stroke-width='2'/><g stroke='#4a3426' stroke-width='1.2'><circle cx='24' cy='35' r='4.2' fill='#f1d9b5'/><circle cx='34' cy='38' r='4.2' fill='#b86f4a'/><circle cx='44' cy='34' r='4.2' fill='#e8c58f'/><circle cx='29' cy='30' r='4' fill='#c98b57'/><circle cx='41' cy='41' r='4' fill='#f1d9b5'/></g><path d='M58 34c-2-14 8-24 20-24 12 2 14 14 8 24-6 6-22 6-28 0z' fill='#a6d584' stroke='#3f6a3a' stroke-width='2'/><path d='M62 32c6-8 14-12 20-16M70 34c4-6 8-9 14-12' stroke='#3f6a3a' fill='none' stroke-width='1.2'/></svg>", "rossa": "<svg class=\"mc-art\" viewBox=\"0 0 100 70\" aria-hidden=\"true\"><path d='M8 44l60-8 24 8-60 12z' fill='#d3a35f' stroke='#6a4a24' stroke-width='2'/><path d='M8 44v8l32 12v-8z' fill='#b5803f' stroke='#6a4a24' stroke-width='2'/><path d='M40 56l52-12v8L40 64z' fill='#b5803f' stroke='#6a4a24' stroke-width='2'/><g fill='#9b3a34' stroke='#4a1d1a' stroke-width='1.6'><path d='M22 42l14-16 12 3-5 17z'/><path d='M42 40l14-16 12 3-5 17z'/><path d='M62 38l12-14 12 4-4 14z'/></g></svg>", "pesce": "<svg class=\"mc-art\" viewBox=\"0 0 100 70\" aria-hidden=\"true\"><ellipse cx='50' cy='46' rx='44' ry='16' fill='#f4ecd8' stroke='#4a483f' stroke-width='2'/><path d='M16 44c14-18 38-20 56-6l14-8v22l-14-8c-18 12-42 10-56 0z' fill='#8fb4c8' stroke='#2f5f78' stroke-width='2'/><circle cx='26' cy='42' r='2' fill='#2f5f78'/><path d='M40 36c4 6 4 12 0 16M52 34c4 7 4 14 0 20' stroke='#2f5f78' fill='none' stroke-width='1.4'/></svg>", "bianca": "<svg class=\"mc-art\" viewBox=\"0 0 100 70\" aria-hidden=\"true\"><path d='M8 52l60-8 24 8-60 10z' fill='#d3a35f' stroke='#6a4a24' stroke-width='2'/><path d='M22 38c-2-16 18-24 32-14 10 7 8 22-4 26-8 2-16-1-20-6z' fill='#d99a52' stroke='#6a3f1a' stroke-width='2'/><path d='M52 46l24 10' stroke='#6a3f1a' stroke-width='8' stroke-linecap='round'/><path d='M52 46l24 10' stroke='#f4ecd8' stroke-width='4.5' stroke-linecap='round'/><circle cx='80' cy='57' r='3.5' fill='#f4ecd8' stroke='#6a3f1a' stroke-width='1.6'/></svg>"};
+        function ukiArt(c) { return UKI_ART[c] || ''; }
+        const UKI_ICONS = {"settimana": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15\" rx=\"2.5\"/><path d=\"M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2\"/></svg>", "kpi": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"11\" width=\"4.5\" height=\"9\" rx=\"1\"/><rect x=\"9.8\" y=\"5\" width=\"4.5\" height=\"15\" rx=\"1\"/><rect x=\"16\" y=\"9\" width=\"4.5\" height=\"11\" rx=\"1\"/></svg>", "spesa": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 4h2.5l2.2 10.5h10.3l2-7.5H6.5\"/><circle cx=\"9.5\" cy=\"19\" r=\"1.5\"/><circle cx=\"17\" cy=\"19\" r=\"1.5\"/></svg>", "regole": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1\"/></svg>"};
+        function ukiyoMig() { try { if (localStorage.getItem('bio_ukiyo_v1')) return false; localStorage.setItem('bio_ukiyo_v1', '1'); return true; } catch (e) { return false; } }
         const UI_STYLES = [
+            { id: 'ukiyo', label: 'Ukiyo-e' },
             { id: 'cyber', label: 'Cyber' },
             { id: 'botanical', label: 'Botanica' },
             { id: 'frost', label: 'Gelo' },
             { id: 'terracotta', label: 'Terracotta' }
         ];
         const defaultState = {
-            theme:'dark', uiStyle:'cyber', activeTab:'settimana', goal:'dimagrimento', dietMode:'standard',
+            theme:'light', uiStyle:'ukiyo', activeTab:'settimana', goal:'dimagrimento', dietMode:'standard',
             ifWindow:{ start:'12:00', end:'20:00' }, if52Days:['Mar','Gio'],
             selectedDay:todayShort(), planView:'day',
             completedMeals:{}, skippedMeals:{}, mealNotes:{}, mealSwaps:{}, customMealPresets:[], customDishes:[], customFoods:[],
@@ -2392,8 +2467,8 @@ const PIANO_B_DB=[
                 const p = JSON.parse(raw);
                 const src = (p && p.data && typeof p.data === 'object') ? p.data : p;
                 return {
-                    theme: src.theme === 'light' ? 'light' : 'dark',
-                    uiStyle: UI_STYLES.some(s => s.id === src.uiStyle) ? src.uiStyle : 'cyber',
+                    theme: (window._ukm = ukiyoMig()) ? 'light' : (src.theme === 'light' ? 'light' : 'dark'),
+                    uiStyle: window._ukm ? 'ukiyo' : (UI_STYLES.some(s => s.id === src.uiStyle) ? src.uiStyle : 'ukiyo'),
                     activeTab: NAV_ITEMS.some(n => n.id === src.activeTab) ? src.activeTab : 'settimana',
                     goal: GOAL_TARGETS[src.goal] ? src.goal : 'dimagrimento',
                     dietMode: DIETS[src.dietMode] ? src.dietMode : 'standard',
@@ -2435,7 +2510,7 @@ const PIANO_B_DB=[
         }
         function objOrEmpty(o) { return (o && typeof o === 'object' && !Array.isArray(o)) ? { ...o } : {}; }
         function structuredCloneFallback(o) { return JSON.parse(JSON.stringify(o)); }
-        function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { showDiag('Salvataggio locale non riuscito'); } }
+        function saveState() { try { localStorage.setItem('bio_ukiyo_v1', '1'); localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { showDiag('Salvataggio locale non riuscito'); } }
 
         function toast(msg) {
             safe(() => {
@@ -2463,6 +2538,7 @@ const PIANO_B_DB=[
             if (themeBtn) themeBtn.textContent = dark ? '☀️' : '🌙';
             if (styleLbl) styleLbl.textContent = '◈ Stile · ' + currentStyleMeta().label;
             if (styleBtn) styleBtn.title = 'Stile: ' + currentStyleMeta().label;
+            try { renderNav(); } catch (_) {}
             // theme-color meta
             try {
                 const m = document.querySelector('meta[name="theme-color"]');
@@ -2497,7 +2573,7 @@ const PIANO_B_DB=[
                 </button>`).join('');
             document.getElementById('mobile-nav').innerHTML = NAV_ITEMS.map(n => `
                 <button type="button" class="mob-nav-btn ${state.activeTab===n.id?'active':''}" onclick="switchTab('${n.id}')">
-                    <span style="font-size:16px;">${n.icon}</span><span>${esc(n.short)}</span>
+                    <span class="nav-ico" style="font-size:16px;">${state.uiStyle==='ukiyo' ? (UKI_ICONS[n.id] || n.icon) : n.icon}</span><span>${esc(n.short)}</span>
                 </button>`).join('');
         }
         function switchTab(id) {
@@ -2799,7 +2875,7 @@ const PIANO_B_DB=[
                 const done = !!state.completedMeals[k], skip = !!state.skippedMeals[k];
                 const por = portions[eff.cat] || '';
                 const photos = mealPhotosHtml(eff);
-                return `<div class="panel stack meal-card">
+                return `<div class="panel stack meal-card" data-cat="${esc(eff.cat)}"${ukiArt(eff.cat) ? ' data-art="1"' : ''}>${ukiArt(eff.cat)}
                     <div class="row" style="align-items:flex-start;gap:8px;">
                         ${photos}
                         <div class="stack" style="gap:4px;flex:1;min-width:0;">
