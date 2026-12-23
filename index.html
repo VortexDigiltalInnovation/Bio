@@ -1119,7 +1119,7 @@ html[data-style="ukiyo"] #toast{border-radius:10px}
                     <div>
                         <div class="row-gap" style="gap:4px;align-items:baseline;">
                             <h1 style="font-size:16px;font-weight:800;">Piano Invernale</h1>
-                            <span class="ver-tag font-mono">v4.3.0-ukiyo</span>
+                            <span class="ver-tag font-mono">v4.3.2-ukiyo</span>
                         </div>
                         <div class="muted font-mono" style="font-size:var(--fs-xs);">BIO-OS 2090 · AUDIT</div>
                     </div>
@@ -1849,7 +1849,7 @@ const PIANO_B_DB=[
 {title:'Carne rossa',dish:'tofu_piastra_amaro',limit:'Risparmia quota rossa'},{title:'Verdura cotta finita',dish:'pb_verdura',limit:'Illimitata'}];
 </script>
     <script>
-        const APP_VERSION = "v4.3.0-ukiyo";
+        const APP_VERSION = "v4.3.2-ukiyo";
         const PRO_STORAGE_KEY = "piano_invernale_pro_v1";
         let qsCurrentStep = 1;
 
@@ -4133,7 +4133,21 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
       var s=J("piano_invernale_v2",{}),cm=s.completedMeals||{},oggi=["Dom","Lun","Mar","Mer","Gio","Ven","Sab"][new Date().getDay()],tot=0,hoy=0,k;
       for(k in cm){if(cm[k]){tot++;if(k.indexOf(oggi+"-")===0)hoy++;}}
       var evo=0,e=s.evoCount||{};for(k in e)evo+=e[k]||0;
-      return {protocollo:s.dietMode||"standard",aderenza_settimana:tot+"/21",pasti_completati_oggi:hoy+"/3",evo_medio_giorno:(evo/7).toFixed(1)};
+      var settimana={},spesa=[];
+      try{DAYS.forEach(function(d){settimana[d]=["colazione","pranzo","cena"].map(function(m){var k=d+"-"+m;return [m,String(getEffectiveMeal(d,m).text).slice(0,160),state.completedMeals[k]?1:state.skippedMeals[k]?-1:0];});});}catch(x){}
+      try{groceryGroups().forEach(function(g){g.items.forEach(function(i){if(!state.groceryChecked[i.id])spesa.push(i.name+" · "+fmtGroc(i,state.peopleCount));});});
+        (state.customGroceries||[]).forEach(function(c){if(!c.checked)spesa.unshift(String(c.name));});}catch(x){}
+      var giorni={},PZ={uova:50,mela:150,pera:150,arancia:130,limone:40};
+      try{DAYS.forEach(function(d){var tot={};["colazione","pranzo","cena"].forEach(function(m){
+          if(state.skippedMeals[d+"-"+m])return;var e=getEffectiveMeal(d,m),dd=!e.legacy&&e.dish&&getDish(e.dish);if(!dd)return;
+          dd.items.forEach(function(it){tot[it[0]]=(tot[it[0]]||0)+it[1]*e.k;});});
+        giorni[d]=Object.keys(tot).map(function(id){var f=getFood(id);if(!f)return null;
+          var q=PZ[id]?Math.ceil(tot[id]*state.peopleCount/PZ[id])+" pz":fmtGroc({unit:"g",qty:tot[id]},state.peopleCount);
+          return (f.name+" · "+q).slice(0,60)+(state.groceryChecked["g_"+id]?" ✓":"");}).filter(Boolean).sort();});}catch(x){}
+      var out={spesa_giorni:giorni,piatti_settimana:settimana,spesa_totale:spesa.length,lista_spesa:spesa.slice(0,60).map(function(v){return v.slice(0,60);}),protocollo:s.dietMode||"standard",aderenza_settimana:tot+"/21",pasti_completati_oggi:hoy+"/3",evo_medio_giorno:(evo/7).toFixed(1)};
+      while(JSON.stringify(out).length>7800&&out.lista_spesa.length)out.lista_spesa.pop();
+      if(JSON.stringify(out).length>7800){DAYS.forEach(function(d){settimana[d].forEach(function(m){m[1]=m[1].slice(0,80);});});}
+      return out;
     },
     actions:{
       log_checkin:function(){switchTab("kpi");},
