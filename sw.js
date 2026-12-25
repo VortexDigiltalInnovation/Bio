@@ -1,4 +1,4 @@
-/* Bio PWA Service Worker — v4.3.2-ukiyo
+/* Bio PWA Service Worker — v4.7.0-ukiyo
  * - HTML / navigations: network-first → cache fallback (shell)
  * - Static assets: cache-first
  * - Update UX: postMessage BIO_SW_UPDATE / BIO_SW_ACTIVATED
@@ -10,7 +10,7 @@
  * - Corrected duplicate seed photos (rev 2)
  * - Skin Ukiyo-e (default)
  */
-const CACHE_NAME = 'bio-pwa-v4.3.2-ukiyo';
+const CACHE_NAME = 'bio-pwa-v4.7.0-ukiyo';
 const PRECACHE = [
   './',
   './index.html',
@@ -21,52 +21,27 @@ const PRECACHE = [
   './apple-touch-icon.png',
   './favicon-64.png',
   './favicon-32.png',
-  './photos/alici.jpg',
   './photos/arancia.jpg',
   './photos/avena.jpg',
-  './photos/bietole.jpg',
-  './photos/borlotti.jpg',
-  './photos/bresaola.jpg',
   './photos/broccoli.jpg',
-  './photos/cannellini.jpg',
-  './photos/cappuccio.jpg',
   './photos/carote.jpg',
-  './photos/cavolfiore.jpg',
-  './photos/cavolo_nero.jpg',
   './photos/ceci.jpg',
-  './photos/cicoria.jpg',
-  './photos/farro.jpg',
+  './photos/ceci_secchi.jpg',
+  './photos/lenticchie_rosse.jpg',
   './photos/finocchi.jpg',
-  './photos/fiocchi_latte.jpg',
   './photos/hummus.jpg',
   './photos/insalata.jpg',
-  './photos/lenticchie.jpg',
   './photos/limone.jpg',
-  './photos/mandorle.jpg',
-  './photos/manzo.jpg',
   './photos/mela.jpg',
-  './photos/merluzzo.jpg',
-  './photos/nasello.jpg',
   './photos/noci.jpg',
   './photos/orzo.jpg',
   './photos/pane_int.jpg',
   './photos/pasta_int.jpg',
   './photos/pera.jpg',
-  './photos/pollo.jpg',
-  './photos/porro.jpg',
-  './photos/radicchio.jpg',
   './photos/riso_int.jpg',
   './photos/sarde.jpg',
-  './photos/sgombro.jpg',
-  './photos/skyr.jpg',
   './photos/spinaci.jpg',
-  './photos/tacchino.jpg',
-  './photos/tempeh.jpg',
-  './photos/tofu.jpg',
-  './photos/tonno_nat.jpg',
   './photos/uova.jpg',
-  './photos/verza.jpg',
-  './photos/yogurt_greco.jpg',
   './photos/yogurt_soia.jpg',
   './photos/zucca.jpg'
 ];
