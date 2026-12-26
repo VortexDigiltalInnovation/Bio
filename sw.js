@@ -1,4 +1,4 @@
-/* Bio PWA Service Worker — v4.9.0-ukiyo
+/* Bio PWA Service Worker — v5.0.0-ukiyo
  * - HTML / navigations: network-first → cache fallback (shell)
  * - Static assets: cache-first
  * - Update UX: postMessage BIO_SW_UPDATE / BIO_SW_ACTIVATED
@@ -10,25 +10,26 @@
  * - Corrected duplicate seed photos (rev 2)
  * - Skin Ukiyo-e (default)
  */
-const CACHE_NAME = 'bio-pwa-v4.9.0-ukiyo';
+const CACHE_NAME = 'bio-pwa-v5.0.0-ukiyo';
 const PRECACHE = [
   './',
   './index.html',
-  './css/app.css?v=4.9.0',
-  './js/01-alimenti.js?v=4.9.0',
-  './js/02-stagioni.js?v=4.9.0',
-  './js/03-app.js?v=4.9.0',
-  './js/04-modulo.js?v=4.9.0',
-  './js/05-modulo.js?v=4.9.0',
-  './js/06-modulo.js?v=4.9.0',
-  './js/07-piatti.js?v=4.9.0',
-  './js/08-sport.js?v=4.9.0',
-  './js/09-foto.js?v=4.9.0',
-  './js/10-misure.js?v=4.9.0',
-  './js/11-spesa.js?v=4.9.0',
-  './js/12-interfaccia.js?v=4.9.0',
-  './js/13-oggi-backup.js?v=4.9.0',
-  './js/14-hub.js?v=4.9.0',
+  './css/app.css?v=5.0.0',
+  './js/01-alimenti.js?v=5.0.0',
+  './js/02-stagioni.js?v=5.0.0',
+  './js/03-ricette.js?v=5.0.0',
+  './js/04-app.js?v=5.0.0',
+  './js/05-modulo.js?v=5.0.0',
+  './js/06-modulo.js?v=5.0.0',
+  './js/07-modulo.js?v=5.0.0',
+  './js/08-piatti.js?v=5.0.0',
+  './js/09-sport.js?v=5.0.0',
+  './js/10-foto.js?v=5.0.0',
+  './js/11-misure.js?v=5.0.0',
+  './js/12-spesa.js?v=5.0.0',
+  './js/13-interfaccia.js?v=5.0.0',
+  './js/14-oggi-backup.js?v=5.0.0',
+  './js/15-hub.js?v=5.0.0',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',

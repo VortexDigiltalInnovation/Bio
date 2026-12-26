@@ -16,7 +16,7 @@
     <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 
-    <link rel="stylesheet" href="css/app.css?v=4.9.0">
+    <link rel="stylesheet" href="css/app.css?v=5.0.0">
 
     <link rel="icon" type="image/png" sizes="64x64" href="./favicon-64.png">
 
@@ -49,7 +49,7 @@
                     <div>
                         <div class="row-gap" style="gap:4px;align-items:baseline;">
                             <h1 style="font-size:16px;font-weight:800;" data-season>Piano</h1>
-                            <span class="ver-tag font-mono">v4.9.0-ukiyo</span>
+                            <span class="ver-tag font-mono">v5.0.0-ukiyo</span>
                         </div>
                         <div class="muted font-mono" style="font-size:var(--fs-xs);">BIO-OS 2090 · AUDIT</div>
                     </div>
@@ -147,6 +147,7 @@
                     </div>
 
                     <div id="home-status" class="stack no-print">
+<div id="measure-reminder" class="panel hidden"><div style="font-size:var(--fs-sm);">È passata più di una settimana dalle ultime misure.</div><div class="row-gap" style="margin-top:8px;"><button type="button" class="btn btn-accent" onclick="openMeasures()">Aggiorna ora</button><button type="button" class="btn" onclick="snoozeMeasures()">Più tardi</button></div></div>
                     <!-- Pannello IF 16:8 / 5:2 -->
                     <div id="if-control-box" class="hidden stack" style="padding:12px;border-radius:16px;border:1px solid var(--border);background:rgba(2,10,8,0.38);">
                         <div class="row" style="align-items:flex-start;">
@@ -528,7 +529,7 @@
         <div class="panel modal-card stack">
             <div class="row">
                 <div>
-                    <div class="font-mono" style="font-size:var(--fs-xs);color:var(--cyan);text-transform:uppercase;">Scegli un altro piatto</div>
+                    <div class="font-mono" style="font-size:var(--fs-xs);color:var(--cyan);text-transform:uppercase;"></div>
                     <h3 id="swap-title" style="font-size:16px;font-weight:800;">Modifica pasto</h3>
                     <div id="swap-sub" class="muted font-mono" style="font-size:var(--fs-xs);"></div>
                 </div>
@@ -537,7 +538,7 @@
 
             <div class="stack" style="gap:10px;">
                 <div id="meal-current" class="stack" style="padding:12px;border-radius:16px;border:1px solid var(--border);background:rgba(2,10,8,0.28);"></div>
-                <div class="font-mono" style="font-size:var(--fs-xs);color:var(--cyan);">Scegli un piatto</div>
+                <div class="font-mono" style="font-size:var(--fs-xs);color:var(--cyan);">Scegli un altro piatto</div>
                 <input id="dish-search" type="search" class="input" placeholder="Cerca piatto o ingrediente…" oninput="renderDishList()" autocomplete="off">
                 <div id="dish-filters" class="pill-group"></div>
                 <div id="dish-list" class="stack"></div>
@@ -566,8 +567,7 @@
                 <datalist id="food-list"></datalist>
             </div>
 
-            <div class="font-mono" style="font-size:var(--fs-xs);color:var(--cyan);">Idee pronte in meno di 10 minuti</div>
-            <div id="swap-options" class="stack"></div>
+            <details class="panel" style="padding:12px;"><summary style="font-size:var(--fs-sm);font-weight:800;cursor:pointer;">Idee pronte in meno di 10 minuti</summary><div id="swap-options" class="stack" style="margin-top:10px;"></div></details>
 
             <div class="row" style="padding-top:8px;border-top:1px solid var(--border-subtle);">
                 <button type="button" class="btn font-mono" onclick="resetMealSwap()">↺ Ripristina originale</button>
@@ -606,26 +606,26 @@
         <div class="panel modal-card stack" style="max-width:680px;">
             <div class="row">
                 <div>
-                    <div class="font-mono" style="font-size:var(--fs-xs);color:var(--cyan);text-transform:uppercase;">Onboarding · Scheda Professionale</div>
-                    <h3 style="font-size:17px;font-weight:800;">Avvio Rapido — Bio</h3>
+                    
+                    <h3 style="font-size:17px;font-weight:800;">Iniziamo</h3>
                 </div>
                 <button type="button" class="btn icon-btn" onclick="closeQuickStart()">✕</button>
             </div>
 
             <div class="pill-group" style="width:100%;justify-content:space-between;">
-                <button type="button" id="qs-tab-1" class="pill-btn active" style="flex:1;" onclick="setQsStep(1)">1. Protocollo</button>
-                <button type="button" id="qs-tab-2" class="pill-btn" style="flex:1;" onclick="setQsStep(2)">2. Info Pro</button>
-                <button type="button" id="qs-tab-3" class="pill-btn" style="flex:1;" onclick="setQsStep(3)">3. Installa &amp; Export</button>
+                <button type="button" id="qs-tab-1" class="pill-btn active" style="flex:1;" onclick="setQsStep(1)">1. Dieta</button>
+                <button type="button" id="qs-tab-2" class="pill-btn" style="flex:1;" onclick="setQsStep(2)">2. Medico</button>
+                <button type="button" id="qs-tab-3" class="pill-btn" style="flex:1;" onclick="setQsStep(3)">3. Installa</button>
             </div>
 
             <!-- Step 1 -->
             <div id="qs-step-1" class="stack">
                 <div class="qs-step">
-                    <span class="qs-num font-mono">1</span>
+                    <span class="qs-num">1</span>
                     <div class="stack" style="gap:6px;flex:1;">
-                        <strong>Protocollo &amp; Obiettivo</strong>
+                        <strong>Che dieta vuoi seguire?</strong>
                         <div class="row-gap">
-                            <select id="qs-diet" class="input font-mono" style="flex:1;">
+                            <select id="qs-diet" class="input" style="flex:1;">
                                 <option value="standard">Mediterranea</option>
                                 <option value="vegetariana">Vegetariana</option>
                                 <option value="if_16_8">Digiuno 16:8</option>
@@ -633,7 +633,7 @@
                                 <option value="veg_if_16_8">Vegetariana + digiuno 16:8</option>
                                 <option value="sport">Per sportivi</option>
                             </select>
-                            <select id="qs-goal" class="input font-mono" style="flex:1;">
+                            <select id="qs-goal" class="input" style="flex:1;">
                                 <option value="dimagrimento">Dimagrimento</option>
                                 <option value="mantenimento">Mantenimento</option>
                             </select>
@@ -641,81 +641,81 @@
                     </div>
                 </div>
                 <div class="qs-step">
-                    <span class="qs-num font-mono">2</span>
+                    <span class="qs-num">2</span>
                     <div class="stack" style="gap:6px;flex:1;">
-                        <strong>Persone &amp; Budget Spesa</strong>
+                        <strong>Per quante persone fai la spesa?</strong>
                         <div class="row-gap">
-                            <label class="font-mono" style="font-size:var(--fs-xs);flex:1;">Persone (1–4)
+                            <label style="font-size:var(--fs-xs);flex:1;">Persone (1-4)
                                 <input type="number" id="qs-pax" class="input" min="1" max="4">
                             </label>
-                            <label class="font-mono" style="font-size:var(--fs-xs);flex:1;">Budget (€)
+                            <label style="font-size:var(--fs-xs);flex:1;">Budget settimanale (€)
                                 <input type="number" id="qs-budget" class="input" min="0" step="5">
                             </label>
                         </div>
                     </div>
                 </div>
                 <div class="row">
-                    <button type="button" class="btn font-mono" onclick="applyQuickStartSetup(true)">Applica &amp; Auto-Bilancia</button>
-                    <button type="button" class="btn btn-accent font-mono" onclick="setQsStep(2)">Avanti: Info Pro →</button>
+                    <button type="button" class="btn" onclick="setQsStep(2)">Scheda per il medico</button>
+                    <button type="button" class="btn btn-accent" onclick="applyQuickStartSetup(false);closeQuickStart()">Salva e inizia</button>
                 </div>
             </div>
 
             <!-- Step 2: Richieste info professionali -->
             <div id="qs-step-2" class="stack hidden">
-                <div class="muted" style="font-size:var(--fs-sm);">Compila i campi da condividere con medico o nutrizionista (restano salvati in locale, zero invio esterno).</div>
+                <div class="muted" style="font-size:var(--fs-sm);">Facoltativo. Serve solo se vuoi preparare una scheda per il medico. Se attivi il backup automatico, viene salvata cifrata insieme al resto.</div>
                 <div class="qs-grid">
-                    <label class="font-mono" style="font-size:var(--fs-xs);">Sesso biologico (BMR)
+                    <label style="font-size:var(--fs-xs);">Sesso
                         <select id="pro-sex" class="input"><option value="F">F</option><option value="M">M</option></select>
                     </label>
-                    <label class="font-mono" style="font-size:var(--fs-xs);">Età
+                    <label style="font-size:var(--fs-xs);">Età
                         <input type="number" id="pro-age" class="input" placeholder="es. 45">
                     </label>
-                    <label class="font-mono" style="font-size:var(--fs-xs);">Peso (kg)
+                    <label style="font-size:var(--fs-xs);">Peso (kg)
                         <input type="number" id="pro-weight" class="input" step="0.1" placeholder="es. 65">
                     </label>
-                    <label class="font-mono" style="font-size:var(--fs-xs);">Altezza (cm)
+                    <label style="font-size:var(--fs-xs);">Altezza (cm)
                         <input type="number" id="pro-height" class="input" placeholder="es. 165">
                     </label>
-                    <label class="font-mono" style="font-size:var(--fs-xs);">Livello attività (LAF)
+                    <label style="font-size:var(--fs-xs);">Attività (1,2 poca - 1,9 molta)
                         <input type="number" id="pro-laf" class="input" step="0.05" placeholder="es. 1.35">
                     </label>
-                    <label class="font-mono" style="font-size:var(--fs-xs);">Esami / Micronutrienti chiave
+                    <label style="font-size:var(--fs-xs);">Esami recenti
                         <input type="text" id="pro-labs" class="input" placeholder="B12, ferritina, vit. D, lipidi">
                     </label>
                 </div>
-                <label class="font-mono" style="font-size:var(--fs-xs);">Patologie, intolleranze o allergie
+                <label style="font-size:var(--fs-xs);">Malattie, intolleranze o allergie
                     <textarea id="pro-conditions" rows="2" class="input" placeholder="Indica eventuali condizioni cliniche o intolleranze..."></textarea>
                 </label>
-                <label class="font-mono" style="font-size:var(--fs-xs);">Farmaci / Integratori in corso
+                <label style="font-size:var(--fs-xs);">Farmaci e integratori
                     <textarea id="pro-meds" rows="2" class="input" placeholder="Terapie, dosaggi, compatibilità con digiuno 16:8 o 5:2..."></textarea>
                 </label>
                 <div class="row">
-                    <button type="button" class="btn font-mono" onclick="saveProIntake()">Salva scheda pro</button>
-                    <button type="button" class="btn btn-accent font-mono" onclick="exportProIntake()">Esporta Cartella + Scheda</button>
+                    <button type="button" class="btn" onclick="saveProIntake()">Salva</button>
+                    <button type="button" class="btn btn-accent" onclick="exportProIntake()">Salva ed esporta</button>
                 </div>
             </div>
 
             <!-- Step 3: Installazione PWA & Diagnostica -->
             <div id="qs-step-3" class="stack hidden">
-                <div class="coach-alert ok font-mono" id="qs-pwa-status">Verifica stato PWA in corso...</div>
+                <div class="coach-alert ok" id="qs-pwa-status">Verifica stato PWA in corso...</div>
                 <div class="qs-step">
-                    <span class="qs-num font-mono">A</span>
+                    <span class="qs-num">A</span>
                     <div class="stack" style="gap:4px;">
                         <strong>Android / Chrome / Edge</strong>
-                        <span class="muted" style="font-size:var(--fs-sm);">Servi la cartella su HTTPS o localhost, poi usa <strong>Installa App</strong> o il menu browser → <em>Installa app</em>.</span>
+                        <span class="muted" style="font-size:var(--fs-sm);">Tocca <strong>Installa</strong>, oppure apri il menu del browser e scegli <em>Installa app</em>.</span>
                     </div>
                 </div>
                 <div class="qs-step">
-                    <span class="qs-num font-mono">B</span>
+                    <span class="qs-num">B</span>
                     <div class="stack" style="gap:4px;">
                         <strong>iPhone / Safari</strong>
-                        <span class="muted" style="font-size:var(--fs-sm);">Apri in Safari su HTTPS e tocca <strong>Condividi → Aggiungi a Home</strong> per usare <code>apple-touch-icon.png</code>.</span>
+                        <span class="muted" style="font-size:var(--fs-sm);">Apri in Safari, tocca <strong>Condividi</strong> e poi <strong>Aggiungi a Home</strong>.</span>
                     </div>
                 </div>
                 <div class="row">
-                    <button type="button" class="btn btn-accent font-mono" onclick="triggerPwaInstall()">Installa App Ora</button>
-                    <button type="button" class="btn font-mono" onclick="exportBackup()">Backup JSON</button>
-                    <button type="button" class="btn font-mono" onclick="closeQuickStart()">Chiudi</button>
+                    <button type="button" class="btn btn-accent" onclick="triggerPwaInstall()">Installa</button>
+                    <button type="button" class="btn" onclick="exportBackup()">Salva backup</button>
+                    <button type="button" class="btn" onclick="closeQuickStart()">Chiudi</button>
                 </div>
             </div>
         </div>
@@ -723,20 +723,22 @@
 
     <div id="toast" class="hidden"></div>
 
-    <script src="js/01-alimenti.js?v=4.9.0"></script>
-<script src="js/02-stagioni.js?v=4.9.0"></script>
+    <script src="js/01-alimenti.js?v=5.0.0"></script>
+<script src="js/02-stagioni.js?v=5.0.0"></script>
+<script src="js/03-ricette.js?v=5.0.0"></script>
 
-    <script src="js/03-app.js?v=4.9.0"></script>
-    <script src="js/04-modulo.js?v=4.9.0"></script>
-<script src="js/05-modulo.js?v=4.9.0"></script>
-<script src="js/06-modulo.js?v=4.9.0"></script>
-<script src="js/07-piatti.js?v=4.9.0"></script>
-<script src="js/08-sport.js?v=4.9.0"></script>
-<script src="js/09-foto.js?v=4.9.0"></script>
-<script src="js/10-misure.js?v=4.9.0"></script>
-<script src="js/11-spesa.js?v=4.9.0"></script>
-<script src="js/12-interfaccia.js?v=4.9.0"></script>
-<script src="js/13-oggi-backup.js?v=4.9.0"></script>
-<script src="js/14-hub.js?v=4.9.0"></script>
+
+    <script src="js/04-app.js?v=5.0.0"></script>
+    <script src="js/05-modulo.js?v=5.0.0"></script>
+<script src="js/06-modulo.js?v=5.0.0"></script>
+<script src="js/07-modulo.js?v=5.0.0"></script>
+<script src="js/08-piatti.js?v=5.0.0"></script>
+<script src="js/09-sport.js?v=5.0.0"></script>
+<script src="js/10-foto.js?v=5.0.0"></script>
+<script src="js/11-misure.js?v=5.0.0"></script>
+<script src="js/12-spesa.js?v=5.0.0"></script>
+<script src="js/13-interfaccia.js?v=5.0.0"></script>
+<script src="js/14-oggi-backup.js?v=5.0.0"></script>
+<script src="js/15-hub.js?v=5.0.0"></script>
 </body>
 </html>
