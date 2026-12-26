@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Bio — Piano Invernale",
+  "name": "Bio — Piano alimentare",
   "short_name": "Bio",
-  "description": "Piano alimentare invernale mediterraneo con KPI, batch cooking, lista della spesa e digiuno intermittente. Funziona offline.",
+  "description": "Piano alimentare mediterraneo di stagione con KPI, batch cooking, lista della spesa e digiuno intermittente. Funziona offline.",
   "lang": "it",
   "dir": "ltr",
   "start_url": "./index.html?source=pwa",
